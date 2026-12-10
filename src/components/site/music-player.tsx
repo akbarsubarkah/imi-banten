@@ -18,8 +18,12 @@ export function MusicPlayer() {
     try {
       audio.muted = false;
       audio.volume = DEFAULT_VOL;
-      if (resetToStart) {
-        audio.currentTime = 0;
+      if (resetToStart && audio.readyState >= 1 && audio.currentTime > 0.1) {
+        try {
+          audio.currentTime = 0;
+        } catch {
+          // Abaikan jika browser belum siap seek
+        }
       }
       if (audio.paused) {
         await audio.play();
@@ -90,7 +94,13 @@ export function MusicPlayer() {
     if (audio) {
       audio.muted = false;
       audio.volume = DEFAULT_VOL;
-      audio.currentTime = 0;
+      if (audio.readyState >= 1 && audio.currentTime > 0.1) {
+        try {
+          audio.currentTime = 0;
+        } catch {
+          // Abaikan jika browser belum siap seek
+        }
+      }
       void audio.play().catch(() => {});
     }
     try {
@@ -164,7 +174,7 @@ export function MusicPlayer() {
               type="button"
               onClick={handleEnter}
               autoFocus
-              className="btn btn-lg mt-8 cursor-pointer px-8 py-4 text-[13px] font-extrabold uppercase tracking-[0.16em] shadow-[0_0_32px_rgba(225,6,0,0.45)] transition hover:scale-[1.02]"
+              className="btn btn-lg mt-8 touch-manipulation cursor-pointer px-8 py-4 text-[13px] font-extrabold uppercase tracking-[0.16em] shadow-[0_0_32px_rgba(225,6,0,0.45)] transition hover:scale-[1.02]"
             >
               Masuk ke Portal <ArrowRight className="h-4 w-4" />
             </button>
