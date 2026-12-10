@@ -140,7 +140,6 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
         {/* Footer micro security */}
         <footer className="kis-ktp-footer">
           <span>PENGURUS PROVINSI IMI BANTEN</span>
-          <span>KODE: {data.code || "KIS-PREVIEW"}</span>
           <span>STANDAR ID-1</span>
         </footer>
       </div>
