@@ -367,20 +367,6 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
     ctx.drawImage(qrImg, qx + 12, qy + 12, qs - 24, qs - 24);
   }
 
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#0c1747";
-  ctx.font = "800 18px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("PINDAI VERIFIKASI", qx + qs / 2, qy + qs + 34);
-  ctx.fillStyle = "#475569";
-  ctx.font = "700 19px 'Consolas', monospace";
-  ctx.fillText(data.code, qx + qs / 2, qy + qs + 64);
-  if (data.kisNumber) {
-    ctx.fillStyle = "#e10600";
-    ctx.font = "800 18px 'Consolas', monospace";
-    ctx.fillText(data.kisNumber, qx + qs / 2, qy + qs + 94);
-  }
-  ctx.textAlign = "left";
-
   // Footer
   ctx.fillStyle = "#dde5f2";
   ctx.fillRect(0, H - 46, W, 46);

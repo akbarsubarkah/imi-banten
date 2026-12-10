@@ -211,9 +211,6 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
                 <div className="kis-ktp-qr-placeholder">QR VERIFIKASI</div>
               )}
             </div>
-            <p className="kis-ktp-qr-label">PINDAI VERIFIKASI</p>
-            <p className="kis-ktp-qr-code">{data.code || "KIS-PREVIEW"}</p>
-            {data.kisNumber && <p className="kis-ktp-qr-no">{data.kisNumber}</p>}
           </div>
         </div>
 
