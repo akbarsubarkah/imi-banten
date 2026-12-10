@@ -33,7 +33,7 @@ export default async function KisPage() {
         crumbs={[{ label: "KIS" }]}
       >
         <a href="#formulir" className="btn">Buat KIS Sekarang</a>
-        <Link href="/lacak" className="btn btn-outline">Lacak &amp; Cetak KIS</Link>
+        <Link href="/lacak" className="btn btn-outline">Lacak Pengajuan KIS</Link>
       </PageHero>
 
       {/* Tabel biaya */}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search, Check, Clock, X, CircleDot, Printer } from "lucide-react";
+import { Search, Check, Clock, X, CircleDot } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { PageHero } from "@/components/ui/page-hero";
 import { formatDate } from "@/lib/utils";
@@ -251,16 +251,11 @@ export default async function LacakPage({ searchParams }: { searchParams: Promis
                   </div>
 
                   {record.kisNumber && (
-                    <div className="mt-5 flex flex-wrap items-center gap-3 border border-emerald-400/25 bg-emerald-400/[0.06] p-4">
-                      <div className="flex-1">
-                        <p className="text-[13px] font-600 text-white">Kartu Izin Start Anda sudah aktif</p>
-                        <p className="mt-0.5 text-[11.5px] text-white/55">
-                          Cetak kartu ukuran standar KTP (85,6 × 54 mm depan &amp; belakang) melalui kertas A4, printer kartu PVC, atau unduh PNG 300 DPI.
-                        </p>
-                      </div>
-                      <Link href={`/kis/cetak/${record.code}`} className="btn !px-5 !py-2.5 text-[11px]">
-                        <Printer className="h-3.5 w-3.5" /> Cetak Kartu KIS
-                      </Link>
+                    <div className="mt-5 border border-emerald-400/25 bg-emerald-400/[0.06] p-4">
+                      <p className="text-[13px] font-600 text-white">Kartu Izin Start Anda sudah aktif</p>
+                      <p className="mt-0.5 text-[11.5px] text-white/55">
+                        Pencetakan kartu fisik KIS dilakukan oleh pengurus/admin Sekretariat IMI Provinsi Banten. Tunjukkan kode <span className="font-mono text-white/80">{record.code}</span> atau nomor KIS saat pengambilan.
+                      </p>
                     </div>
                   )}
 

@@ -465,7 +465,7 @@ function KisPaymentPanel({ state, bank }: { state: FormState; bank: Bank }) {
         <KisProofUploader code={state.code ?? ""} />
 
         <Link href={`/lacak?kode=${state.code}`} className="mt-4 inline-flex items-center gap-1.5 text-[12px] text-white underline decoration-white/30 underline-offset-4 hover:text-red">
-          Lacak status &amp; cetak kartu <ArrowRight className="h-3.5 w-3.5" />
+          Lacak status pengajuan <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
     </div>

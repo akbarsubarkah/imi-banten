@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import QRCode from "qrcode";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { prisma } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
+import { can } from "@/lib/rbac";
 import { getSettings } from "@/lib/site";
 import { KIS_SIGNER_DEFAULTS } from "@/lib/kis";
 import { KisPrintStudio } from "@/components/kis/print-studio";
@@ -17,6 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default async function PrintKisPage({ params }: { params: Promise<{ kode: string }> }) {
+  const user = await requireUser();
+  if (!can(user.role, "registrations.write")) redirect("/admin?denied=1");
+
   const { kode } = await params;
   const reg = await prisma.registration.findUnique({ where: { code: decodeURIComponent(kode).toUpperCase() } });
   if (!reg || (reg.type !== "kis" && !reg.code.startsWith("KIS-"))) notFound();
@@ -75,10 +80,10 @@ export default async function PrintKisPage({ params }: { params: Promise<{ kode:
         <div className="no-print mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <Link
-              href={`/lacak?kode=${reg.code}`}
+              href="/admin/kis"
               className="inline-flex items-center gap-2 font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.18em] text-white/40 transition hover:text-white"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> Kembali ke pelacakan
+              <ArrowLeft className="h-3.5 w-3.5" /> Kembali ke Pengajuan KIS
             </Link>
             <h1 className="mt-3 font-[family-name:var(--font-display)] text-[28px] font-800 uppercase leading-none tracking-[-0.02em] text-white">
               Cetak Kartu Izin Start (KIS)
