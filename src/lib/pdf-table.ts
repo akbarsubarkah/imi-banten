@@ -6,11 +6,17 @@ export type PdfColumn = {
   weight: number; // proporsi lebar kolom
 };
 
+export type PdfSummaryItem = {
+  label: string;
+  value: string;
+};
+
 type PdfTableOptions = {
   title: string;
   subtitle?: string;
   columns: PdfColumn[];
   rows: string[][];
+  summary?: PdfSummaryItem[];
 };
 
 const PAGE_W = 841.89; // A4 landscape width (pt)
@@ -235,6 +241,27 @@ export function buildPdfTable(opts: PdfTableOptions): Buffer {
 
       y = rowBottom;
     }
+  }
+
+  if (opts.summary && opts.summary.length > 0) {
+    const summaryH = 34;
+    if (y - summaryH - 8 < MARGIN_BOTTOM) {
+      startNewPage(false);
+    }
+    const boxTop = y - 8;
+    const boxBottom = boxTop - summaryH;
+    ops.push(`0.945 0.960 0.985 rg ${MARGIN_X} ${boxBottom} ${CONTENT_W} ${summaryH} re f`);
+    ops.push(`0.047 0.090 0.278 RG 0.8 w ${MARGIN_X} ${boxBottom} ${CONTENT_W} ${summaryH} re S`);
+    ops.push(`0.882 0.024 0.000 rg ${MARGIN_X} ${boxBottom} 3.2 ${summaryH} re f`);
+
+    const count = opts.summary.length;
+    const colW = (CONTENT_W - 14) / count;
+    opts.summary.forEach((item, idx) => {
+      const sx = MARGIN_X + 12 + idx * colW;
+      ops.push(`0.35 0.40 0.50 rg BT /F2 6.8 Tf ${sx.toFixed(2)} ${(boxTop - 12).toFixed(2)} Td (${pdfEscape(item.label.toUpperCase())}) Tj ET`);
+      ops.push(`0.047 0.090 0.278 rg BT /F2 9.5 Tf ${sx.toFixed(2)} ${(boxTop - 25).toFixed(2)} Td (${pdfEscape(item.value)}) Tj ET`);
+    });
+    y = boxBottom;
   }
 
   pages.push(ops);

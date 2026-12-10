@@ -32,13 +32,21 @@ function safeCell(val: unknown) {
   return s;
 }
 
-function toCsv(headers: string[], rows: unknown[][]) {
+type SummaryItem = { label: string; value: string | number };
+
+function toCsv(headers: string[], rows: unknown[][], summary: SummaryItem[] = []) {
   const escape = (v: unknown) => {
     const s = safeCell(v);
     if (/[",\n\r;]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
     return s;
   };
   const lines = [headers.map(escape).join(","), ...rows.map((r) => r.map(escape).join(","))];
+  if (summary.length > 0) {
+    lines.push("");
+    for (const item of summary) {
+      lines.push([escape(item.label), escape(item.value)].join(","));
+    }
+  }
   // UTF-8 BOM agar Excel langsung membaca karakter Indonesia dengan benar
   return "\uFEFF" + lines.join("\r\n");
 }
@@ -51,7 +59,13 @@ function escapeHtml(s: string) {
     .replace(/"/g, "&quot;");
 }
 
-function toExcelHtml(title: string, headers: string[], rows: unknown[][], textCols: Set<number>) {
+function toExcelHtml(
+  title: string,
+  headers: string[],
+  rows: unknown[][],
+  textCols: Set<number>,
+  summary: SummaryItem[] = []
+) {
   const ths = headers
     .map(
       (h) =>
@@ -74,6 +88,18 @@ function toExcelHtml(title: string, headers: string[], rows: unknown[][], textCo
     })
     .join("");
 
+  const summaryHtml =
+    summary.length > 0
+      ? `<br/><table border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;font-family:Segoe UI,Arial,sans-serif;font-size:11pt;">
+<thead><tr><th colspan="2" style="background:#0c1747;color:#ffffff;font-weight:bold;padding:8px 10px;border:1px solid #cbd5e1;text-align:left;">RINGKASAN TRANSAKSI</th></tr></thead>
+<tbody>${summary
+          .map(
+            (s) =>
+              `<tr><td style="background:#f1f5f9;font-weight:bold;padding:6px 12px;border:1px solid #cbd5e1;">${escapeHtml(s.label)}</td><td style="background:#ffffff;font-weight:bold;color:#0c1747;padding:6px 12px;border:1px solid #cbd5e1;">${escapeHtml(safeCell(s.value))}</td></tr>`
+          )
+          .join("")}</tbody></table>`
+      : "";
+
   return `<!DOCTYPE html>
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
@@ -86,6 +112,7 @@ function toExcelHtml(title: string, headers: string[], rows: unknown[][], textCo
 <thead><tr>${ths}</tr></thead>
 <tbody>${trs}</tbody>
 </table>
+${summaryHtml}
 </body>
 </html>`;
 }
@@ -120,6 +147,7 @@ export async function GET(
   let textCols = new Set<number>();
   let pdfCols: PdfColumn[] = [];
   let pdfRows: string[][] = [];
+  let summary: SummaryItem[] = [];
 
   if (type === "kis") {
     const isKis = { OR: [{ type: "kis" }, { code: { startsWith: "KIS-" } }] };
@@ -211,6 +239,15 @@ export async function GET(
       `${rupiah(kisTotal(r.amount ?? 0, r.paymentCode))} | ${PAYMENT_STATUS_LABEL[r.paymentStatus] ?? r.paymentStatus}`,
       r.phone,
     ]);
+    const totalAll = data.reduce((sum, r) => sum + kisTotal(r.amount ?? 0, r.paymentCode), 0);
+    const verifiedRows = data.filter((r) => r.paymentStatus === "terverifikasi");
+    const totalVerified = verifiedRows.reduce((sum, r) => sum + kisTotal(r.amount ?? 0, r.paymentCode), 0);
+    summary = [
+      { label: "Jumlah Transaksi", value: `${data.length} transaksi` },
+      { label: "Transaksi Terverifikasi", value: `${verifiedRows.length} transaksi` },
+      { label: "Total Nominal Semua", value: rupiah(totalAll) },
+      { label: "Total Nominal Terverifikasi", value: rupiah(totalVerified) },
+    ];
   } else if (type === "pendaftaran") {
     const where: Record<string, unknown> = { type: "event" };
     if (status) where.status = status;
@@ -226,7 +263,7 @@ export async function GET(
     const data = await prisma.registration.findMany({
       where,
       orderBy: { createdAt: "desc" },
-      include: { event: { select: { title: true } } },
+      include: { event: { select: { title: true, registrationFee: true } } },
     });
     title = "Data Pendaftaran Event IMI Banten";
     headers = [
@@ -238,13 +275,14 @@ export async function GET(
       "Klub / Tim",
       "Agenda / Event",
       "Kelas / Kategori",
+      "Biaya Pendaftaran",
       "No. KIS / Lisensi",
       "Status Bayar",
       "Bukti Transfer",
       "Catatan",
       "Tanggal Daftar",
     ];
-    textCols = new Set([0, 4, 8]);
+    textCols = new Set([0, 4, 9]);
     rows = data.map((r) => [
       r.code,
       r.status,
@@ -254,6 +292,7 @@ export async function GET(
       r.club ?? "",
       r.event?.title ?? "",
       r.category ?? "",
+      r.event?.registrationFee ?? 0,
       r.licenseNo ?? "",
       PAYMENT_STATUS_LABEL[r.paymentStatus] ?? r.paymentStatus,
       r.paymentProof ? "Sudah diunggah" : "Belum",
@@ -262,14 +301,14 @@ export async function GET(
     ]);
     pdfCols = [
       { label: "No", weight: 0.4 },
-      { label: "Kode", weight: 1.2 },
-      { label: "Nama Peserta", weight: 1.6 },
-      { label: "WhatsApp / Email", weight: 1.65 },
-      { label: "Agenda Event", weight: 1.85 },
-      { label: "Kelas & Klub", weight: 1.55 },
-      { label: "Bukti Bayar", weight: 1.15 },
+      { label: "Kode", weight: 1.15 },
+      { label: "Nama Peserta", weight: 1.5 },
+      { label: "WhatsApp / Email", weight: 1.55 },
+      { label: "Agenda Event", weight: 1.75 },
+      { label: "Kelas & Klub", weight: 1.5 },
+      { label: "Biaya & Bukti", weight: 1.3 },
       { label: "Status", weight: 0.85 },
-      { label: "Tgl Daftar", weight: 1.05 },
+      { label: "Tgl Daftar", weight: 1.0 },
     ];
     pdfRows = data.map((r, i) => [
       String(i + 1),
@@ -278,10 +317,19 @@ export async function GET(
       `${r.phone} | ${r.email}`,
       r.event?.title ?? "-",
       [r.category, r.club].filter(Boolean).join(" | ") || "-",
-      r.paymentProof ? PAYMENT_STATUS_LABEL[r.paymentStatus] ?? "Diunggah" : "Belum",
+      `${r.event?.registrationFee ? rupiah(r.event.registrationFee) : "Gratis"} | ${r.paymentProof ? PAYMENT_STATUS_LABEL[r.paymentStatus] ?? "Diunggah" : "Belum"}`,
       r.status.toUpperCase(),
       fmtDate(r.createdAt),
     ]);
+    const totalFee = data.reduce((sum, r) => sum + (r.event?.registrationFee ?? 0), 0);
+    const approvedRows = data.filter((r) => r.status === "disetujui" || r.paymentStatus === "terverifikasi");
+    const totalApprovedFee = approvedRows.reduce((sum, r) => sum + (r.event?.registrationFee ?? 0), 0);
+    summary = [
+      { label: "Jumlah Transaksi", value: `${data.length} transaksi` },
+      { label: "Transaksi Disetujui", value: `${approvedRows.length} transaksi` },
+      { label: "Total Biaya Terdaftar", value: rupiah(totalFee) },
+      { label: "Total Biaya Disetujui", value: rupiah(totalApprovedFee) },
+    ];
   } else if (type === "mitra") {
     const where: Record<string, unknown> = {};
     if (status) where.status = status;
@@ -357,6 +405,12 @@ export async function GET(
       p.status.toUpperCase(),
       fmtDate(p.createdAt),
     ]);
+    summary = [
+      { label: "Jumlah Pengajuan Mitra", value: `${data.length} data` },
+      { label: "Sponsor", value: `${data.filter((p) => p.type === "sponsor").length} data` },
+      { label: "UMKM", value: `${data.filter((p) => p.type === "umkm").length} data` },
+      { label: "Disetujui", value: `${data.filter((p) => p.status === "disetujui").length} data` },
+    ];
   } else {
     const where: Record<string, unknown> = {};
     if (status) where.status = status;
@@ -391,6 +445,7 @@ export async function GET(
       m.status.toUpperCase(),
       fmtDate(m.createdAt),
     ]);
+    summary = [{ label: "Jumlah Pesan", value: `${data.length} pesan` }];
   }
 
   await logAudit({
@@ -418,6 +473,7 @@ export async function GET(
       subtitle: filterInfo,
       columns: pdfCols,
       rows: pdfRows,
+      summary: summary.map((s) => ({ label: s.label, value: String(s.value) })),
     });
     return new NextResponse(new Uint8Array(pdfBuffer), {
       status: 200,
@@ -430,7 +486,7 @@ export async function GET(
   }
 
   if (format === "csv") {
-    const body = toCsv(headers, rows);
+    const body = toCsv(headers, rows, summary);
     return new NextResponse(body, {
       status: 200,
       headers: {
@@ -441,7 +497,7 @@ export async function GET(
     });
   }
 
-  const html = toExcelHtml(title, headers, rows, textCols);
+  const html = toExcelHtml(title, headers, rows, textCols, summary);
   return new NextResponse(html, {
     status: 200,
     headers: {
