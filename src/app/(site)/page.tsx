@@ -21,18 +21,16 @@ export default async function HomePage() {
   const s = await getSettings();
   const now = new Date();
 
-  const [articles, upcoming, calendarEvents, partnerCount, athleteCount, eventCount, licenseCount, gallery, championships, featuredAthletes] =
+  const [articles, upcoming, calendarEvents, partnerCount, eventCount, licenseCount, gallery, championships] =
     await Promise.all([
       prisma.article.findMany({ where: { published: true }, orderBy: [{ featured: "desc" }, { publishedAt: "desc" }], take: 4 }),
       prisma.event.findMany({ where: { published: true, startAt: { gte: now } }, orderBy: { startAt: "asc" }, take: 3 }),
       prisma.event.findMany({ where: { published: true, startAt: { gte: new Date(2026, 0, 1) } }, orderBy: { startAt: "asc" }, take: 20 }),
       prisma.partnerApplication.count({ where: { published: true, status: "disetujui" } }),
-      prisma.athlete.count({ where: { published: true } }),
       prisma.event.count({ where: { startAt: { gte: new Date(2026, 0, 1), lt: new Date(2027, 0, 1) } } }),
       prisma.registration.count(),
       prisma.galleryItem.findMany({ where: { type: "photo" }, orderBy: { createdAt: "desc" }, take: 6 }),
       prisma.championship.findMany({ where: { published: true }, orderBy: { date: "desc" }, take: 2, include: { entries: { orderBy: { position: "asc" }, take: 3 } } }),
-      prisma.athlete.findMany({ where: { published: true }, orderBy: [{ featured: "desc" }], take: 4, include: { club: true } }),
     ]);
 
   const [lead, ...rest] = articles;
@@ -98,9 +96,9 @@ export default async function HomePage() {
           <div className="mt-14 flex flex-wrap items-end justify-between gap-6 border-t border-white/10 pt-5">
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               {[
-                ["Atlet terdata", athleteCount],
                 ["Agenda 2026", eventCount],
                 ["Sponsor & UMKM", partnerCount],
+                ["Pendaftaran masuk", licenseCount],
               ].map(([label, value]) => (
                 <div key={label as string} className="flex items-baseline gap-2.5">
                   <span className="font-[family-name:var(--font-display)] text-[26px] font-800 leading-none text-white">
@@ -206,9 +204,8 @@ export default async function HomePage() {
               Data pada halaman ini ditarik langsung dari dashboard pengurus, bukan angka statis.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-y-8 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-y-8 sm:grid-cols-3">
             {[
-              ["Atlet terdata", athleteCount, ""],
               ["Agenda tahun ini", eventCount, ""],
               ["Sponsor & UMKM", partnerCount, ""],
               ["Pendaftaran masuk", licenseCount, ""],
@@ -375,46 +372,30 @@ export default async function HomePage() {
             action={<Link href="/hasil" className="btn btn-ghost-dark">Semua hasil <ArrowRight className="h-4 w-4" /></Link>}
           />
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-            <div className="space-y-8">
-              {championships.map((c) => (
-                <div key={c.id} className="border-t border-ink/15 pt-5">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.18em] text-red">{c.category}</span>
-                    <span className="text-[10.5px] text-ink/40">{formatDate(c.date)}</span>
-                  </div>
-                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-[19px] font-700 leading-tight text-ink">{c.title}</h3>
-                  <div className="mt-4 space-y-1.5">
-                    {c.entries.map((e) => (
-                      <div key={e.id} className="flex items-center gap-3 text-[12.5px]">
-                        <span className="w-5 font-[family-name:var(--font-display)] text-[13px] font-800 text-red">{e.position}</span>
-                        <span className="flex-1 text-ink/75">{e.name}</span>
-                        <span className="text-ink/40">{e.club}</span>
-                        <span className="w-8 text-right font-[family-name:var(--font-cond)] text-[11px] text-ink/55">{e.points ?? "-"}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <Link href={`/hasil/${c.slug}`} className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-600 uppercase tracking-[0.14em] text-ink/45 transition hover:text-red">
-                    Klasemen lengkap <ArrowUpRight className="h-3 w-3" />
-                  </Link>
+          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:gap-12">
+            {championships.map((c) => (
+              <div key={c.id} className="border-t border-ink/15 pt-5">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.18em] text-red">{c.category}</span>
+                  <span className="text-[10.5px] text-ink/40">{formatDate(c.date)}</span>
                 </div>
-              ))}
-              {championships.length === 0 && <p className="text-sm text-ink/50">Belum ada hasil kejuaraan.</p>}
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              {featuredAthletes.map((a, i) => (
-                <Link key={a.id} href={`/atlet/${a.slug}`} className={`group card-hover relative overflow-hidden bg-ink ${i % 3 === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[4/5]"}`}>
-                  <Image src={a.photo ?? "/img/athlete-1.jpg"} alt={a.name} fill sizes="(max-width: 768px) 100vw, 30vw" className="zoom object-cover grayscale-[0.3]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-4">
-                    <span className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.18em] text-red">{a.discipline}</span>
-                    <p className="mt-1 font-[family-name:var(--font-display)] text-[15px] font-700 uppercase text-white">{a.name}</p>
-                    <p className="text-[10.5px] text-white/45">{a.club?.name}</p>
-                  </div>
+                <h3 className="mt-2 font-[family-name:var(--font-display)] text-[19px] font-700 leading-tight text-ink">{c.title}</h3>
+                <div className="mt-4 space-y-1.5">
+                  {c.entries.map((e) => (
+                    <div key={e.id} className="flex items-center gap-3 text-[12.5px]">
+                      <span className="w-5 font-[family-name:var(--font-display)] text-[13px] font-800 text-red">{e.position}</span>
+                      <span className="flex-1 text-ink/75">{e.name}</span>
+                      <span className="text-ink/40">{e.club}</span>
+                      <span className="w-8 text-right font-[family-name:var(--font-cond)] text-[11px] text-ink/55">{e.points ?? "-"}</span>
+                    </div>
+                  ))}
+                </div>
+                <Link href={`/hasil/${c.slug}`} className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-600 uppercase tracking-[0.14em] text-ink/45 transition hover:text-red">
+                  Klasemen lengkap <ArrowUpRight className="h-3 w-3" />
                 </Link>
-              ))}
-            </div>
+              </div>
+            ))}
+            {championships.length === 0 && <p className="text-sm text-ink/50">Belum ada hasil kejuaraan.</p>}
           </div>
         </div>
       </section>

@@ -54,7 +54,6 @@ export const NAV = [
   { href: "/profil", label: "Profil" },
   { href: "/berita", label: "Berita" },
   { href: "/agenda", label: "Agenda" },
-  { href: "/atlet", label: "Atlet" },
   { href: "/hasil", label: "Hasil" },
   { href: "/kis", label: "KIS" },
   { href: "/mitra", label: "Sponsor & UMKM" },
