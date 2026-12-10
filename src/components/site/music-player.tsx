@@ -5,34 +5,11 @@ import { ArrowRight, Volume2 } from "lucide-react";
 
 const AUDIO_SRC = "/audio/imi-theme.mp3?v=2";
 const DEFAULT_VOL = 0.45;
-const SESSION_KEY = "imi_bgm_entered";
 
 export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [entered, setEntered] = useState(false);
   const [leaving, setLeaving] = useState(false);
-
-  const playAudio = async (resetToStart = false) => {
-    const audio = audioRef.current;
-    if (!audio) return false;
-    try {
-      audio.muted = false;
-      audio.volume = DEFAULT_VOL;
-      if (resetToStart && audio.readyState >= 1 && audio.currentTime > 0.1) {
-        try {
-          audio.currentTime = 0;
-        } catch {
-          // Abaikan jika browser belum siap seek
-        }
-      }
-      if (audio.paused) {
-        await audio.play();
-      }
-      return !audio.paused && !audio.muted;
-    } catch {
-      return false;
-    }
-  };
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -41,29 +18,28 @@ export function MusicPlayer() {
     audio.volume = DEFAULT_VOL;
     let disposed = false;
 
-    const tryAutoEnter = async () => {
-      const ok = await playAudio(false);
-      if (ok && !disposed) {
-        try {
-          sessionStorage.setItem(SESSION_KEY, "1");
-        } catch {
-          // Abaikan jika sessionStorage dibatasi
+    const resumeAudio = async () => {
+      if (disposed || !entered) return;
+      try {
+        audio.muted = false;
+        audio.volume = DEFAULT_VOL;
+        if (audio.paused) {
+          await audio.play();
         }
-        setEntered(true);
+      } catch {
+        // Abaikan jika browser menahan di background
       }
     };
 
-    void tryAutoEnter();
-
     const onPause = () => {
       if (!disposed && entered) {
-        void playAudio(false);
+        void resumeAudio();
       }
     };
 
     const onVisibility = () => {
       if (!disposed && entered && document.visibilityState === "visible" && (audio.paused || audio.muted)) {
-        void playAudio(false);
+        void resumeAudio();
       }
     };
 
@@ -102,11 +78,6 @@ export function MusicPlayer() {
         }
       }
       void audio.play().catch(() => {});
-    }
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // Abaikan jika sessionStorage dibatasi
     }
     setLeaving(true);
     window.setTimeout(() => {
