@@ -7,6 +7,7 @@ import { can } from "@/lib/rbac";
 import { formatDate } from "@/lib/utils";
 import { kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
 import { issueKisNumber, rejectKisPayment, verifyKisPayment } from "@/app/admin/actions";
+import { DeleteKisButton } from "@/components/admin/delete-kis-button";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,7 @@ const pill: Record<string, string> = {
 export default async function AdminKisPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; q?: string; verified?: string; rejected?: string; issued?: string; needpay?: string; created?: string; saved?: string }>;
+  searchParams: Promise<{ status?: string; q?: string; verified?: string; rejected?: string; issued?: string; needpay?: string; created?: string; saved?: string; deleted?: string }>;
 }) {
   const user = await requireUser();
   if (!can(user.role, "registrations.write")) redirect("/admin?denied=1");
@@ -58,6 +59,8 @@ export default async function AdminKisPage({
     ? "Pengajuan KIS baru berhasil disimpan."
     : sp.saved
     ? "Data kartu KIS berhasil diperbarui."
+    : sp.deleted
+    ? "Pengajuan KIS berhasil dihapus."
     : sp.verified
     ? "Pembayaran ditandai terverifikasi. Nomor KIS dapat diterbitkan."
     : sp.rejected
@@ -239,6 +242,7 @@ export default async function AdminKisPage({
                       <Link href={`/admin/kis/${r.id}`} className="grid h-7 w-7 place-items-center border border-white/10 text-white/40 transition hover:border-white/30 hover:text-white" aria-label="Ubah data KIS">
                         <Pencil className="h-3 w-3" />
                       </Link>
+                      <DeleteKisButton id={r.id} code={r.code} />
                     </div>
                   </td>
                 </tr>

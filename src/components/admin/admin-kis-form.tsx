@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { AlertTriangle, Camera, CreditCard, Printer, RotateCw } from "lucide-react";
-import { createKisByAdmin, updateKisByAdmin, type ActionState } from "@/app/admin/actions";
+import { AlertTriangle, Camera, CreditCard, Printer, RotateCw, Trash2 } from "lucide-react";
+import { createKisByAdmin, deleteKisApplication, updateKisByAdmin, type ActionState } from "@/app/admin/actions";
 import { BLOOD_TYPES, GENDERS, KIS_CATEGORIES, rupiah } from "@/lib/kis";
 import { CITIES } from "@/lib/site";
 import { KisCardFront, KisCardBack } from "@/components/kis/kis-card";
@@ -257,18 +257,35 @@ export function AdminKisForm({
           </span>
         </label>
 
-        <button type="submit" disabled={pending} className="btn w-full disabled:opacity-60">
-          <Printer className="h-4 w-4" />
-          {pending
-            ? "Menyimpan data KIS…"
-            : existing
-            ? issueNow
-              ? "Simpan & Buka Halaman Cetak KIS"
-              : "Simpan Perubahan KIS"
-            : issueNow
-            ? "Terbitkan & Buka Halaman Cetak KIS"
-            : "Simpan sebagai Pengajuan"}
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {existing && (
+            <button
+              type="submit"
+              formAction={deleteKisApplication}
+              formNoValidate
+              onClick={(e) => {
+                if (!window.confirm(`Hapus pengajuan KIS ${existing.code} secara permanen?`)) {
+                  e.preventDefault();
+                }
+              }}
+              className="inline-flex items-center justify-center gap-1.5 border border-red/35 px-4 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-red transition hover:bg-red hover:text-white"
+            >
+              <Trash2 className="h-3.5 w-3.5" /> Hapus
+            </button>
+          )}
+          <button type="submit" disabled={pending} className="btn flex-1 disabled:opacity-60">
+            <Printer className="h-4 w-4" />
+            {pending
+              ? "Menyimpan data KIS…"
+              : existing
+              ? issueNow
+                ? "Simpan & Buka Halaman Cetak KIS"
+                : "Simpan Perubahan KIS"
+              : issueNow
+              ? "Terbitkan & Buka Halaman Cetak KIS"
+              : "Simpan sebagai Pengajuan"}
+          </button>
+        </div>
       </form>
 
       {/* Panel Pratinjau Kartu KTP live */}

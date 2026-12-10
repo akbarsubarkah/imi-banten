@@ -532,6 +532,51 @@ export async function issueKisNumber(formData: FormData) {
   redirect("/admin/kis?issued=1");
 }
 
+function extractStoredFileId(url: string | null | undefined) {
+  if (!url || !url.startsWith("/api/uploads/")) return null;
+  const raw = url.slice("/api/uploads/".length).split("?")[0] ?? "";
+  return raw.replace(/\.[a-z0-9]{1,8}$/i, "") || null;
+}
+
+export async function deleteKisApplication(formData: FormData) {
+  const user = await requireUser();
+  if (!can(user.role, "registrations.write")) redirect("/admin?denied=1");
+  const id = String(formData.get("__id") ?? "");
+  if (!id) redirect("/admin/kis");
+
+  const existing = await prisma.registration.findUnique({ where: { id } });
+  if (!existing || (existing.type !== "kis" && !existing.code.startsWith("KIS-"))) {
+    redirect("/admin/kis");
+  }
+
+  await prisma.registration.delete({ where: { id } });
+
+  const fileIds = [extractStoredFileId(existing.photo), extractStoredFileId(existing.paymentProof)].filter(
+    (v): v is string => Boolean(v)
+  );
+  if (fileIds.length > 0) {
+    try {
+      await prisma.storedFile.deleteMany({ where: { id: { in: fileIds } } });
+    } catch {
+      // Abaikan jika berkas sudah tidak ada
+    }
+  }
+
+  await logAudit({
+    userId: user.id,
+    userName: user.name,
+    action: "delete",
+    entity: "kis",
+    entityId: id,
+    detail: `Menghapus pengajuan KIS ${existing.code} (${existing.name})`,
+  });
+
+  revalidatePath("/admin/kis");
+  revalidatePath("/admin");
+  revalidatePath("/lacak");
+  redirect("/admin/kis?deleted=1");
+}
+
 /* -------------------------------- settings -------------------------------- */
 export async function saveSettings(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser();
