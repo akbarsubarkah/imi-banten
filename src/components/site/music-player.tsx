@@ -145,7 +145,7 @@ export function MusicPlayer() {
               type="button"
               onClick={handleEnter}
               autoFocus
-              className="btn btn-lg mt-8 touch-manipulation cursor-pointer px-8 py-4 text-[13px] font-extrabold uppercase tracking-[0.16em] shadow-[0_0_32px_rgba(225,6,0,0.45)] transition hover:scale-[1.02]"
+              className="mt-7 inline-flex touch-manipulation cursor-pointer items-center justify-center gap-2.5 rounded-sm bg-[#e10600] px-7 py-3.5 font-sans text-[12.5px] font-bold uppercase tracking-[0.16em] text-white shadow-[0_10px_28px_rgba(225,6,0,0.35)] transition hover:bg-[#ff1e17] active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
               Masuk ke Portal <ArrowRight className="h-4 w-4" />
             </button>
