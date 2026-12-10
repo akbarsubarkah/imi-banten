@@ -161,7 +161,7 @@ export default async function LacakPage({ searchParams }: { searchParams: Promis
                   [
                     "Jenis layanan",
                     record.type === "kis"
-                      ? "Kartu Ijin Start (KIS)"
+                      ? "Kartu Izin Start (KIS)"
                       : record.type === "event"
                       ? "Pendaftaran event"
                       : record.type === "lisensi"

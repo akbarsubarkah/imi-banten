@@ -7,9 +7,9 @@ import { KisForm } from "@/components/forms/kis-form";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export const metadata = {
-  title: "Pembuatan KIS — Kartu Ijin Start",
+  title: "Pembuatan KIS — Kartu Izin Start",
   description:
-    "Ajukan Kartu Ijin Start (KIS) IMI Provinsi Banten 2026 secara daring. Biaya mobil Rp275.000, motor Rp175.000, siap cetak ukuran KTP (85,6 × 54 mm).",
+    "Ajukan Kartu Izin Start (KIS) IMI Provinsi Banten 2026 secara daring. Biaya mobil Rp275.000, motor Rp175.000, siap cetak ukuran KTP (85,6 × 54 mm).",
 };
 
 export default async function KisPage() {
@@ -27,9 +27,9 @@ export default async function KisPage() {
   return (
     <>
       <PageHero
-        eyebrow="Kartu Ijin Start · Standar KTP / ID-1"
-        title={<>Kartu Ijin Start<br /><span className="outline-text">Banten 2026</span></>}
-        description="Buat Kartu Ijin Start (KIS) secara daring lengkap dengan pas foto 3×4, data identitas, dan QR verifikasi. Setelah terbit, kartu dapat langsung dicetak seperti e-KTP (85,6 × 54 mm depan-belakang)."
+        eyebrow="Kartu Izin Start · Standar KTP / ID-1"
+        title={<>Kartu Izin Start<br /><span className="outline-text">Banten 2026</span></>}
+        description="Buat Kartu Izin Start (KIS) secara daring lengkap dengan pas foto 3×4, data identitas, dan QR verifikasi. Setelah terbit, kartu dapat langsung dicetak seperti e-KTP (85,6 × 54 mm depan-belakang)."
         crumbs={[{ label: "KIS" }]}
       >
         <a href="#formulir" className="btn">Buat KIS Sekarang</a>

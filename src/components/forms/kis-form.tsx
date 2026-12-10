@@ -327,7 +327,7 @@ export function KisForm({ bank }: { bank: Bank }) {
           <label className="flex cursor-pointer items-start gap-3 text-[12px] leading-relaxed text-white/55">
             <input type="checkbox" name="consent" value="1" className="mt-0.5 h-4 w-4 shrink-0 accent-[#e10600]" />
             <span>
-              Saya menyatakan data sesuai KTP adalah benar dan menyetujui penggunaannya untuk pembuatan Kartu Ijin Start sesuai{" "}
+              Saya menyatakan data sesuai KTP adalah benar dan menyetujui penggunaannya untuk pembuatan Kartu Izin Start sesuai{" "}
               <Link href="/kebijakan-privasi" className="text-white underline decoration-white/30 underline-offset-2 hover:text-red">kebijakan privasi</Link>.
             </span>
           </label>

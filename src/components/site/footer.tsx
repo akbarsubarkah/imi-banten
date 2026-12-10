@@ -52,7 +52,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <p className="eyebrow text-white/35">Program &amp; Tautan</p>
             <ul className="mt-5 space-y-2.5">
               {[
-                ["Kartu Ijin Start (KIS)", "/kis"],
+                ["Kartu Izin Start (KIS)", "/kis"],
                 ["Open Sponsor & UMKM", "/mitra"],
                 ["Agenda kejuaraan", "/agenda"],
                 ["Lacak pengajuan", "/lacak"],

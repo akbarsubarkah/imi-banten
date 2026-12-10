@@ -126,7 +126,7 @@ export default async function AthletePage({ params }: { params: Promise<{ slug: 
               </Link>
             </div>
             <div className="border border-white/10 p-6">
-              <p className="eyebrow text-white/35">Kartu Ijin Start (KIS)</p>
+              <p className="eyebrow text-white/35">Kartu Izin Start (KIS)</p>
               <p className="mt-3 text-[12.5px] leading-relaxed text-white/50">
                 Pastikan KIS masih berlaku sebelum mengikuti kejuaraan daerah maupun nasional.
               </p>

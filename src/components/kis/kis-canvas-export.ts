@@ -131,7 +131,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
 
   ctx.fillStyle = "#ffffff";
   ctx.font = "900 38px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("KARTU IJIN START (KIS)", 142, 100);
+  ctx.fillText("KARTU IZIN START (KIS)", 142, 100);
 
   // Group pill
   ctx.fillStyle = group === "Motor" ? "#e10600" : "#f5c800";
@@ -303,7 +303,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
 
   ctx.fillStyle = "#ffffff";
   ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("KETENTUAN & VERIFIKASI KARTU IJIN START", 34, 48);
+  ctx.fillText("KETENTUAN & VERIFIKASI KARTU IZIN START", 34, 48);
   ctx.textAlign = "right";
   ctx.fillStyle = "#f5c800";
   ctx.fillText("IMI BANTEN", W - 34, 48);
@@ -311,7 +311,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
 
   // Rules
   const rules = [
-    "1. Kartu Ijin Start (KIS) ini merupakan izin resmi mengikuti kejuaraan otomotif di bawah naungan IMI.",
+    "1. Kartu Izin Start (KIS) ini merupakan izin resmi mengikuti kejuaraan otomotif di bawah naungan IMI.",
     "2. Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.",
     "3. Pemegang kartu wajib mematuhi peraturan olahraga otomotif & keselamatan lintasan yang berlaku.",
     "4. Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten.",

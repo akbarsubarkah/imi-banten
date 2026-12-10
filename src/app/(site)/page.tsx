@@ -490,7 +490,7 @@ export default async function HomePage() {
             <p className="eyebrow text-white/70">Layanan digital</p>
             <h2 className="display mt-3 text-[34px] text-white sm:text-[46px]">Siap turun ke lintasan?</h2>
             <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-white/75">
-              Ajukan Kartu Ijin Start (KIS), ikuti agenda kejuaraan berikutnya, atau kolaborasi sebagai sponsor &amp; UMKM — seluruh proses tercatat dan dapat dilacak.
+              Ajukan Kartu Izin Start (KIS), ikuti agenda kejuaraan berikutnya, atau kolaborasi sebagai sponsor &amp; UMKM — seluruh proses tercatat dan dapat dilacak.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

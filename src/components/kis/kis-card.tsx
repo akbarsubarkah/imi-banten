@@ -66,7 +66,7 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="kis-ktp-logo" />
           <div className="kis-ktp-header-text">
             <p className="kis-ktp-org">IKATAN MOTOR INDONESIA · PROVINSI BANTEN</p>
-            <p className="kis-ktp-doc">KARTU IJIN START (KIS)</p>
+            <p className="kis-ktp-doc">KARTU IZIN START (KIS)</p>
           </div>
           <div className="kis-ktp-badge-wrap">
             <span className={`kis-ktp-group ${group === "Motor" ? "is-motor" : "is-mobil"}`}>
@@ -175,14 +175,14 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
 
         {/* Magnetic-style top header */}
         <header className="kis-ktp-back-header">
-          <span>KETENTUAN &amp; VERIFIKASI KARTU IJIN START</span>
+          <span>KETENTUAN &amp; VERIFIKASI KARTU IZIN START</span>
           <span>IMI BANTEN</span>
         </header>
 
         <div className="kis-ktp-back-body">
           <div className="kis-ktp-back-left">
             <ol className="kis-ktp-rules">
-              <li>Kartu Ijin Start (KIS) ini merupakan izin resmi mengikuti kejuaraan otomotif di bawah naungan IMI.</li>
+              <li>Kartu Izin Start (KIS) ini merupakan izin resmi mengikuti kejuaraan otomotif di bawah naungan IMI.</li>
               <li>Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.</li>
               <li>Pemegang kartu wajib mematuhi peraturan olahraga otomotif &amp; keselamatan lintasan yang berlaku.</li>
               <li>Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten.</li>

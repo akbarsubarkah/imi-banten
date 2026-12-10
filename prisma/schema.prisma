@@ -112,7 +112,7 @@ model Registration {
   licenseNo String?
   notes     String?
   status    String   @default("baru") // baru | diproses | disetujui | ditolak
-  // --- khusus pengajuan KIS (Kartu Ijin Start) ---
+  // --- khusus pengajuan KIS (Kartu Izin Start) ---
   nik           String?   // Nomor Induk Kependudukan (16 digit)
   birthPlace    String?   // Tempat lahir
   birthDate     String?   // Tanggal lahir (YYYY-MM-DD)

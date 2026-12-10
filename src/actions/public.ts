@@ -196,7 +196,7 @@ export async function submitServiceRequest(_prev: FormState, formData: FormData)
 }
 
 
-/* ------------------------- KIS (Kartu Ijin Start) ------------------------- */
+/* ------------------------- KIS (Kartu Izin Start) ------------------------- */
 const kisSchema = person.extend({
   nik: z
     .string()

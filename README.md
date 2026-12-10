@@ -107,7 +107,7 @@ pm2 logs imi-banten --lines 50
 
 Catatan: jika vhost diedit ulang dari panel aaPanel, blok `location /` (proxy ke port 8200) bisa tertimpa — pasang kembali dari `imi-nginx.conf`.
 
-## KIS — Kartu Ijin Start
+## KIS — Kartu Izin Start
 
 Alur pengajuan KIS mengikuti tabel biaya resmi 2026 (Mobil Rp275.000 · Motor Rp175.000) dan pembayaran transfer ke rekening IMI Banten.
 
