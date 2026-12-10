@@ -384,9 +384,9 @@ export function KisProofUploader({ code }: { code: string }) {
 }
 
 function KisPaymentPanel({ state, bank }: { state: FormState; bank: Bank }) {
-  const [copied, setCopied] = useState<"total" | "rek" | null>(null);
+  const [copied, setCopied] = useState<"total" | "rek" | "kode" | null>(null);
 
-  const copy = (text: string, which: "total" | "rek") => {
+  const copy = (text: string, which: "total" | "rek" | "kode") => {
     navigator.clipboard?.writeText(text);
     setCopied(which);
     setTimeout(() => setCopied(null), 1800);
@@ -406,12 +406,26 @@ function KisPaymentPanel({ state, bank }: { state: FormState; bank: Bank }) {
         <div className="mt-5 grid gap-px border border-white/12 bg-white/10 sm:grid-cols-2">
           <div className="bg-ink px-4 py-3">
             <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/40">Kode pengajuan</p>
-            <p className="mt-0.5 font-[family-name:var(--font-display)] text-[15px] font-700 tracking-[0.06em] text-white">{state.code}</p>
+            <button
+              type="button"
+              onClick={() => copy(state.code ?? "", "kode")}
+              className="mt-0.5 flex items-center gap-2 font-[family-name:var(--font-display)] text-[15px] font-700 tracking-[0.06em] text-white hover:text-red"
+            >
+              {state.code}
+              {copied === "kode" ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5 opacity-40" />}
+            </button>
           </div>
           <div className="bg-ink px-4 py-3">
             <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/40">Jenis KIS</p>
             <p className="mt-0.5 text-[12.5px] text-white/80">{state.categoryLabel}</p>
           </div>
+        </div>
+
+        <div className="mt-4 border border-amber-400/35 bg-amber-400/[0.08] px-4 py-3 text-[12.5px] leading-relaxed text-amber-100">
+          <p className="font-semibold text-amber-300">Pemberitahuan Penting</p>
+          <p className="mt-1">
+            Simpan dan <strong>tunjukkan kode pengajuan ({state.code})</strong> kepada pengurus/admin IMI Provinsi Banten saat pengambilan atau mencetak kartu KIS.
+          </p>
         </div>
       </div>
 
@@ -459,7 +473,7 @@ function KisPaymentPanel({ state, bank }: { state: FormState; bank: Bank }) {
       <div className="border border-white/12 bg-white/[0.02] p-6">
         <p className="eyebrow text-white/40">Konfirmasi pembayaran</p>
         <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
-          Unggah bukti transfer (foto struk atau PDF m-banking). Pengurus memverifikasi maksimal 1×24 jam kerja, lalu kartu KIS ukuran KTP siap dicetak.
+          Unggah bukti transfer (foto struk atau PDF m-banking). Pengurus memverifikasi maksimal 1×24 jam kerja. Setelah terbit, tunjukkan kode pengajuan saat pengambilan atau mencetak kartu KIS di Sekretariat IMI Banten.
         </p>
 
         <KisProofUploader code={state.code ?? ""} />
