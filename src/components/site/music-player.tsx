@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Volume2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const AUDIO_SRC = "/audio/imi-theme.mp3?v=2";
 const DEFAULT_VOL = 0.45;
@@ -149,11 +149,6 @@ export function MusicPlayer() {
             >
               Masuk ke Portal <ArrowRight className="h-4 w-4" />
             </button>
-
-            <p className="mt-5 inline-flex items-center gap-2 text-[11px] text-white/40">
-              <Volume2 className="h-3.5 w-3.5 text-red" />
-              Musik tema IMI Banten otomatis diputar saat masuk
-            </p>
           </div>
         </div>
       )}
