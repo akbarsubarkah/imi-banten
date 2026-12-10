@@ -13,22 +13,31 @@ const BOOT_SCRIPT = `(function(){
   if(!a)return;
   window.__imiBgmBooted=true;
   a.volume=${DEFAULT_VOL};
-  var evs=['pointerdown','mousedown','touchstart','click','keydown'];
-  function detach(){for(var i=0;i<evs.length;i++)window.removeEventListener(evs[i],unlock,true);}
+  var evs=['pointerdown','pointerup','mousedown','touchstart','touchend','click','keydown'];
+  function detach(){
+    for(var i=0;i<evs.length;i++)window.removeEventListener(evs[i],unlock,true);
+  }
+  function attach(){
+    for(var i=0;i<evs.length;i++)window.addEventListener(evs[i],unlock,{capture:true,passive:true});
+  }
   function playAudible(){
     a.muted=false;
     a.volume=${DEFAULT_VOL};
     var p=a.play();
     if(p&&p.then){
-      p.then(function(){detach();}).catch(function(){
+      p.then(function(){
+        if(!a.muted&&!a.paused)detach();
+      }).catch(function(){
         a.muted=true;
         var m=a.play();
         if(m&&m.catch)m.catch(function(){});
-        for(var i=0;i<evs.length;i++)window.addEventListener(evs[i],unlock,{capture:true,passive:true});
+        attach();
       });
     }
   }
   function unlock(){playAudible();}
+  window.__imiBgmUnlock=unlock;
+  a.addEventListener('canplay',function(){if(a.paused||a.muted)playAudible();});
   playAudible();
 })();`;
 
@@ -44,8 +53,10 @@ export function MusicPlayer() {
 
     const events: (keyof WindowEventMap)[] = [
       "pointerdown",
+      "pointerup",
       "mousedown",
       "touchstart",
+      "touchend",
       "click",
       "keydown",
     ];
@@ -58,7 +69,7 @@ export function MusicPlayer() {
         if (audio.paused) {
           await audio.play();
         }
-        return true;
+        return !audio.paused && !audio.muted;
       } catch {
         return false;
       }
