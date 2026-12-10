@@ -20,7 +20,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   maps_query: "Banten, Indonesia",
   office_hours: "Senin–Jumat, 09.00–16.00 WIB",
   about_short:
-    "IMI Provinsi Banten membina olahraga otomotif di delapan kabupaten dan kota.",
+    "IMI Banten merupakan Pengurus Provinsi Ikatan Motor Indonesia Banten yang menaungi Cabang Olahraga Bermotor, Olahraga Mobil dan Sport Tourism di 8 (Delapan) Kabupaten/Kota yang terdiri dari Kabupaten Lebak, Kabupaten Pandeglang, Kabupaten Serang, Kota Serang, Kota Cilegon, Kabupaten Tangerang, Kota Tangerang dan Kota Tangerang Selatan.",
   placeholder_notice:
     "Sebagian informasi resmi pada situs ini masih berupa data contoh dan dapat diubah oleh pengurus melalui dashboard.",
   founded_note: "Data sejarah dan kepengurusan menunggu verifikasi pengurus.",

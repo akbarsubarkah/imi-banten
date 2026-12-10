@@ -44,7 +44,7 @@ export default async function ProfilPage() {
                 serta pecinta otomotif di delapan kabupaten dan kota.
               </p>
               <p>
-                Peran tersebut mencakup penyusunan kalender kejuaraan daerah, verifikasi lisensi, standardisasi
+                Peran tersebut mencakup penyusunan kalender klub event dan kejuaraan daerah, verifikasi lisensi, standardisasi
                 keselamatan lintasan, hingga pendampingan klub dalam mengajukan kegiatan.
               </p>
               <div className="border-l-2 border-red pl-5 text-[13px] leading-relaxed text-white/45">
@@ -132,8 +132,8 @@ export default async function ProfilPage() {
           </div>
           <ol className="divide-y divide-ink/10 border-y border-ink/10">
             {[
-              ["Penyusunan kalender kejuaraan daerah", "Sinkronisasi jadwal dengan klub dan penyelenggara agar tidak bertabrakan."],
-              ["Sertifikasi dan pembinaan wasit", "Pelatihan dan penyegaran materi bagi wasit serta petugas keselamatan."],
+              ["Penyusunan Kalender Klub Event dan Kejuaraan Daerah", "Sinkronisasi jadwal dengan klub dan penyelenggara agar tidak bertabrakan."],
+              ["Sertifikasi dan Pembinaan Juri", "Pelatihan dan penyegaran materi bagi juri serta petugas keselamatan."],
               ["Pembinaan usia dini", "Program karting dan motocross pemula bersama klub anggota."],
               ["Digitalisasi layanan", "Pendaftaran, lisensi, dan pelaporan kegiatan melalui portal resmi."],
               ["Penguatan data klub dan atlet", "Pemutakhiran direktori serta verifikasi berkala."],

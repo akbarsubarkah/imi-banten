@@ -4,6 +4,18 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
+  const newAboutShort =
+    "IMI Banten merupakan Pengurus Provinsi Ikatan Motor Indonesia Banten yang menaungi Cabang Olahraga Bermotor, Olahraga Mobil dan Sport Tourism di 8 (Delapan) Kabupaten/Kota yang terdiri dari Kabupaten Lebak, Kabupaten Pandeglang, Kabupaten Serang, Kota Serang, Kota Cilegon, Kabupaten Tangerang, Kota Tangerang dan Kota Tangerang Selatan.";
+
+  // Perbarui about_short bawaan lama pada database yang sudah ter-seed sebelumnya
+  await prisma.setting.updateMany({
+    where: {
+      key: "about_short",
+      value: { startsWith: "IMI Provinsi Banten adalah pengurus wilayah Ikatan Motor Indonesia" },
+    },
+    data: { value: newAboutShort },
+  });
+
   const userCount = await prisma.user.count();
   if (userCount > 0) {
     console.log(`[seed-if-empty] Database sudah memiliki ${userCount} pengguna — melewati seed awal.`);
