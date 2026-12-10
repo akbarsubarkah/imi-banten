@@ -111,10 +111,6 @@ export function SiteHeader({ officeHours, phone, email, socials }: Props) {
               >
                 <Search className="h-[17px] w-[17px]" strokeWidth={1.7} />
               </button>
-              <Link href="/agenda#daftar" className="btn hidden !px-5 !py-3 text-[11px] md:inline-flex">
-                Daftar Event
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
               <button
                 onClick={() => setOpen(true)}
                 aria-label="Buka menu"

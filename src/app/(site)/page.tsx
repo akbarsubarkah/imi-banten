@@ -497,9 +497,6 @@ export default async function HomePage() {
             <Link href="/kis" className="btn btn-lg !bg-white !text-ink hover:!bg-ink hover:!text-white">
               Buat Kartu KIS <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/agenda#daftar" className="btn btn-lg !border !border-white/70 !bg-transparent text-white hover:!bg-white hover:!text-ink">
-              Daftar event
-            </Link>
           </div>
         </div>
       </section>

@@ -8,6 +8,7 @@ import { ADMIN_NAV } from "@/lib/resources";
 import { ROLE_LABEL, can, canView } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
 import type { OperationalCounts, OperationalNotifications } from "@/lib/admin-notifications";
+import { AdminMusicPlayer } from "./admin-music-player";
 
 const ICONS: Record<string, string> = {
   berita: "M4 5h16v14H4z M8 9h8 M8 13h5",
@@ -389,6 +390,7 @@ export function AdminShell({
 
         <div className="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
       </div>
+      <AdminMusicPlayer />
     </div>
   );
 }
