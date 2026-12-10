@@ -1,0 +1,202 @@
+import { execSync } from "node:child_process";
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
+
+async function main() {
+  const userCount = await prisma.user.count();
+  if (userCount > 0) {
+    console.log(`[seed-if-empty] Database sudah memiliki ${userCount} pengguna — melewati seed awal.`);
+    return;
+  }
+
+  console.log("[seed-if-empty] Database masih kosong — menjalankan seed awal IMI Banten...");
+  execSync("npx tsx prisma/seed.ts", { stdio: "inherit" });
+
+  // Lengkapi data agenda (biaya, kelas, PIC, syarat, juknis)
+  const eventEnrich: Record<string, Record<string, unknown>> = {
+    "kejuaraan-daerah-banten-putaran-4": {
+      registrationFee: 350000,
+      classes:
+        "Bebek 4T 150cc Expert (MP1), Bebek 4T 150cc Novice (MP2), Bebek 4T 150cc Rookie (MP3), Matic 130cc Standar, Matic 150cc Tune Up",
+      contactPerson: "Panitia Kejurda IMI Banten",
+      contactPhone: "6281200001001",
+      requirements:
+        "Memiliki KIS IMI Banten 2026 yang masih berlaku\nMenggunakan wearpack balap, helm full-face SNI/ECE, sarung tangan & sepatu balap\nMengikuti scrutineering teknis H-1 sebelum balapan\nMengunggah bukti transfer biaya pendaftaran",
+      regulationUrl: "/documents/regulasi-keselamatan.pdf",
+    },
+    "banten-drag-race-desember-session": {
+      registrationFee: 450000,
+      classes:
+        "Drag Race Bracket 9 Detik, Drag Race Bracket 10 Detik, Drag Race Bracket 11 Detik, Bracket 8 Detik (Motor), Sport 2T 155cc Frame Standar, FFA (Free For All) Mobil",
+      contactPerson: "Koordinator Drag Race Banten",
+      contactPhone: "6281200001002",
+      requirements:
+        "KIS IMI aktif (Mobil atau Motor sesuai kelas)\nKendaraan lolos uji teknis & keselamatan scrutineering\nHelm full-face wajib bagi seluruh peserta\nBukti transfer pendaftaran sudah diverifikasi panitia",
+      regulationUrl: "/documents/regulasi-keselamatan.pdf",
+    },
+    "motocross-cup-banten-seri-2": {
+      registrationFee: 350000,
+      classes:
+        "MX1 (250cc–450cc Open), MX2 Open, MX 85cc, MX 65cc, Grasstrack Bebek Modifikasi 4T 130cc, Grasstrack Sport & Trail 155cc",
+      contactPerson: "Bidang Motocross & GTX IMI Banten",
+      contactPhone: "6281200001003",
+      requirements:
+        "Memiliki KIS Motocross / Grasstrack IMI aktif\nPerlengkapan keselamatan lengkap (helm MX, goggle, body protector, sepatu boots MX)\nSurat izin orang tua untuk peserta usia dini (MX 65cc / MX 85cc)\nMenunjukkan bukti transfer & kartu KIS saat daftar ulang",
+      regulationUrl: "/documents/regulasi-keselamatan.pdf",
+    },
+    "karting-sprint-kartu-cup-banten": {
+      registrationFee: 500000,
+      classes: "Cadet / Entry Level (60cc), Mini Rok, Junior Rok / X30, Senior Rok / X30, Master / Shifter",
+      quota: 60,
+      deadline: new Date("2027-02-04T16:59:00.000Z"),
+      contactPerson: "Komisi Karting IMI Banten",
+      contactPhone: "6281200001004",
+      requirements:
+        "KIS B4 Karting aktif\nKarting sesuai regulasi kelas & lolos scrutineering\nWearpack karting, rib protector, helm & sarung tangan resmi",
+      regulationUrl: "/documents/regulasi-keselamatan.pdf",
+    },
+    "rally-off-road-banten-terbuka": {
+      registrationFee: 600000,
+      classes:
+        "Speed Off-road G1–G2 (1000cc–2500cc), Speed Off-road G3–G4 (2501cc–Open), Adventure Off-road 4x4 Individual, Sprint Rally (M1 / M2 / F1–F3)",
+      quota: 75,
+      deadline: new Date("2027-03-10T16:59:00.000Z"),
+      contactPerson: "Komisi Off-road & Rally IMI Banten",
+      contactPhone: "6281200001005",
+      requirements:
+        "KIS Off-road / Rally aktif untuk driver & navigator\nRollbar, sabuk pengaman 4 titik, dan APAR wajib terpasang\nBriefing peserta & pengecekan kendaraan dilaksanakan H-1",
+      regulationUrl: "/documents/regulasi-keselamatan.pdf",
+    },
+    "anniversary-race-family-gathering": {
+      registrationFee: 150000,
+      classes: "Rally Wisata, Adventure Trail / Enduro Open, Matic 130cc Standar",
+      quota: 150,
+      deadline: new Date("2026-11-12T16:59:00.000Z"),
+      contactPerson: "Sekretariat IMI Provinsi Banten",
+      contactPhone: "6281200001000",
+      requirements:
+        "Terbuka untuk seluruh anggota klub, pembalap, dan komunitas otomotif Banten\nMengutamakan keselamatan berkendara & sportivitas",
+    },
+  };
+
+  for (const [slug, data] of Object.entries(eventEnrich)) {
+    await prisma.event.updateMany({ where: { slug }, data });
+  }
+
+  // Contoh pengajuan KIS siap cetak kartu KTP
+  await prisma.registration.upsert({
+    where: { code: "KIS-2026-DEMO02" },
+    update: {},
+    create: {
+      code: "KIS-2026-DEMO02",
+      type: "kis",
+      name: "Pemohon KIS Terverifikasi",
+      email: "kis2@example.org",
+      phone: "081200000102",
+      club: "Tangerang Speed Club",
+      category: "A1 BALAP MOBIL",
+      nik: "3673011405960002",
+      birthPlace: "Serang",
+      birthDate: "1996-05-14",
+      gender: "Laki-laki",
+      bloodType: "O+",
+      address: "Jl. Jenderal Sudirman No. 42, Kel. Sumurpecung, Kec. Serang",
+      city: "Kota Serang",
+      photo: "/img/athlete-1.jpg",
+      status: "disetujui",
+      amount: 275000,
+      paymentCode: "842",
+      paymentStatus: "terverifikasi",
+      paidAt: new Date(),
+      kisNumber: "KIS-BTN-2026-0001",
+    },
+  });
+
+  // Contoh Sponsor & UMKM
+  const partners = [
+    {
+      code: "SPN-2026-DEMO01",
+      type: "sponsor",
+      businessName: "Banten Lubricant Racing",
+      contactName: "Hendra Wijaya",
+      email: "sponsor1@example.org",
+      phone: "081200001001",
+      city: "Kota Serang",
+      category: "Official Partner",
+      packageTier: "Gold Partner",
+      instagram: "https://instagram.com/",
+      logo: "/brand/partner-1.svg",
+      description:
+        "Dukungan pelumas balap dan paket servis paddock untuk rangkaian Kejurda Balap Motor & Drag Race IMI Banten 2026.",
+      status: "disetujui",
+      featured: true,
+      published: true,
+    },
+    {
+      code: "SPN-2026-DEMO02",
+      type: "sponsor",
+      businessName: "Cilegon Steel Motorsport",
+      contactName: "Rina Kusuma",
+      email: "sponsor2@example.org",
+      phone: "081200001002",
+      city: "Kota Cilegon",
+      category: "Title Sponsor",
+      packageTier: "Platinum / Title Sponsor",
+      instagram: "https://instagram.com/",
+      logo: "/brand/partner-2.svg",
+      description: "Sponsor utama fasilitas keselamatan lintasan dan pembinaan pembalap muda Banten musim 2026.",
+      status: "disetujui",
+      featured: true,
+      published: true,
+    },
+    {
+      code: "UMK-2026-DEMO01",
+      type: "umkm",
+      businessName: "Kopi Paddock Serang",
+      contactName: "Dimas Pratama",
+      email: "umkm1@example.org",
+      phone: "081200002001",
+      city: "Kota Serang",
+      category: "Kuliner & Minuman",
+      packageTier: "Booth Standar 3×3m",
+      instagram: "https://instagram.com/",
+      logo: "/img/gallery-1.jpg",
+      description:
+        "Kedai kopi seduh lokal Banten dan minuman dingin siap saji untuk pembalap, kru, dan penonton di area paddock.",
+      status: "disetujui",
+      featured: true,
+      published: true,
+    },
+    {
+      code: "UMK-2026-DEMO02",
+      type: "umkm",
+      businessName: "Banten Decal & Apparel",
+      contactName: "Fajar Nugroho",
+      email: "umkm2@example.org",
+      phone: "081200002002",
+      city: "Kota Tangerang",
+      category: "Apparel & Merchandise",
+      packageTier: "Tenant Paddock",
+      instagram: "https://instagram.com/",
+      logo: "/img/gallery-3.jpg",
+      description: "Produksi jersey balap, stiker decal motor/mobil, dan merchandise otomotif karya UMKM lokal Tangerang.",
+      status: "disetujui",
+      featured: false,
+      published: true,
+    },
+  ];
+
+  for (const p of partners) {
+    await prisma.partnerApplication.upsert({ where: { code: p.code }, update: {}, create: p });
+  }
+
+  console.log("[seed-if-empty] Seed awal selesai.");
+}
+
+main()
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  })
+  .finally(() => prisma.$disconnect());

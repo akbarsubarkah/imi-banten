@@ -1,0 +1,305 @@
+// Prisma schema — Platform Digital IMI Provinsi Banten
+// Datasource SQLite untuk pengembangan lokal. Untuk produksi cukup ganti
+// provider ke "postgresql" + URL, seluruh model tetap sama.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("editor") // super_admin | admin | editor | pengurus | operator
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  auditLogs    AuditLog[]
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  userName  String
+  action    String // create | update | delete | login | logout | publish
+  entity    String
+  entityId  String?
+  detail    String?
+  ip        String?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Article {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  excerpt     String
+  content     String
+  cover       String?
+  category    String    @default("Organisasi")
+  author      String    @default("Redaksi IMI Banten")
+  featured    Boolean   @default(false)
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  views       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([category])
+  @@index([publishedAt])
+}
+
+model Event {
+  id               String         @id @default(cuid())
+  title            String
+  slug             String         @unique
+  description      String
+  cover            String?
+  category         String         @default("Kejuaraan")
+  location         String
+  address          String?
+  startAt          DateTime
+  endAt            DateTime?
+  organizer        String         @default("IMI Provinsi Banten")
+  status           String         @default("akan-datang") // akan-datang | dibuka | ditutup | selesai
+  registrationOpen Boolean        @default(false)
+  registrationFee  Int?           // biaya pendaftaran peserta dalam Rupiah (0 = gratis)
+  classes          String?        // daftar kelas dipertandingkan (dipisahkan koma)
+  quota            Int?
+  deadline         DateTime?
+  contactPerson    String?        // nama PIC panitia event
+  contactPhone     String?        // WhatsApp panitia event
+  requirements     String?        // persyaratan & ketentuan peserta (satu per baris)
+  regulationUrl    String?        // PDF Juknis / Supplementary Regulation
+  paymentBank      String?        // opsional: bank khusus event
+  paymentAccount   String?        // opsional: no rekening khusus event
+  paymentHolder    String?        // opsional: atas nama rekening khusus event
+  published        Boolean              @default(true)
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  registrations    Registration[]
+  partners         PartnerApplication[]
+
+  @@index([startAt])
+}
+
+model Registration {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  type      String   @default("event") // event | lisensi | klub
+  eventId   String?
+  name      String
+  email     String
+  phone     String
+  club      String?
+  category  String?
+  licenseNo String?
+  notes     String?
+  status    String   @default("baru") // baru | diproses | disetujui | ditolak
+  // --- khusus pengajuan KIS (Kartu Ijin Start) ---
+  nik           String?   // Nomor Induk Kependudukan (16 digit)
+  birthPlace    String?   // Tempat lahir
+  birthDate     String?   // Tanggal lahir (YYYY-MM-DD)
+  gender        String?   // Laki-laki | Perempuan
+  bloodType     String?   // A | B | AB | O | A+ | B+ | AB+ | O+ | A- | B- | AB- | O-
+  address       String?   // Alamat sesuai KTP
+  city          String?   // Kabupaten/Kota
+  photo         String?   // Pas foto 3x4 pemohon untuk cetak kartu KIS
+  amount        Int?      // biaya dasar sesuai tabel KIS
+  paymentCode   String?   // 3 digit kode unik untuk rekonsiliasi transfer
+  paymentProof  String?   // path bukti transfer yang diunggah pemohon
+  paymentStatus String    @default("belum-bayar") // belum-bayar | menunggu-verifikasi | terverifikasi | ditolak
+  paidAt        DateTime?
+  kisNumber     String?   // nomor KIS terbit
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  event     Event?   @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+}
+
+model Club {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  logo        String?
+  city        String
+  chairman    String?
+  phone       String?
+  email       String?
+  foundedYear Int?
+  members     Int?
+  affiliation String    @default("Terdaftar") // Terdaftar | Anggota Penuh | Dalam Verifikasi
+  description String
+  published   Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  athletes    Athlete[]
+
+  @@index([city])
+}
+
+model Athlete {
+  id           String        @id @default(cuid())
+  name         String
+  slug         String        @unique
+  photo        String?
+  clubId       String?
+  discipline   String
+  number       Int?
+  birthDate    DateTime?
+  city         String?
+  bio          String?
+  featured     Boolean       @default(false)
+  published    Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  club         Club?         @relation(fields: [clubId], references: [id], onDelete: SetNull)
+  achievements Achievement[]
+
+  @@index([discipline])
+}
+
+model Achievement {
+  id        String   @id @default(cuid())
+  athleteId String
+  title     String
+  year      Int
+  level     String   @default("Daerah") // Nasional | Internasional | Daerah
+  position  String
+  eventName String?
+  createdAt DateTime @default(now())
+  athlete   Athlete  @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+}
+
+model Championship {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  category    String
+  location    String
+  date        DateTime
+  description String
+  cover       String?
+  published   Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  entries     ResultEntry[]
+}
+
+model ResultEntry {
+  id             String        @id @default(cuid())
+  championshipId String
+  position       Int
+  name           String
+  club           String?
+  points         Int?
+  notes          String?
+  championship   Championship  @relation(fields: [championshipId], references: [id], onDelete: Cascade)
+
+  @@index([championshipId])
+}
+
+model GalleryItem {
+  id        String   @id @default(cuid())
+  title     String
+  type      String   @default("photo") // photo | video
+  url       String
+  thumbnail String?
+  category  String   @default("Kegiatan")
+  eventName String?
+  createdAt DateTime @default(now())
+
+  @@index([type])
+}
+
+model Staff {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  photo     String?
+  position  String
+  bidang    String?
+  order     Int      @default(0)
+  bio       String?
+  period    String   @default("Periode berjalan")
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Document {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   @default("Formulir")
+  fileUrl     String
+  size        String?
+  description String?
+  downloads   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  body      String
+  status    String   @default("baru") // baru | dibaca | dibalas
+  createdAt DateTime @default(now())
+
+  @@index([status])
+}
+
+model PartnerApplication {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  type         String   @default("sponsor") // sponsor | umkm
+  businessName String
+  contactName  String
+  email        String
+  phone        String
+  city         String?
+  category     String
+  packageTier  String?
+  eventId      String?
+  instagram    String?
+  logo         String?
+  proposalUrl  String?
+  description  String
+  status       String   @default("baru") // baru | diproses | disetujui | ditolak
+  featured     Boolean  @default(false)
+  published    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  event        Event?   @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@index([type])
+  @@index([status])
+}
+
+model StoredFile {
+  id        String   @id @default(cuid())
+  name      String
+  mimeType  String
+  data      Bytes
+  createdAt DateTime @default(now())
+}
