@@ -58,9 +58,6 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           className="kis-ktp-watermark"
         />
 
-        {/* Strip warna racing vertikal tipis di kanan */}
-        <div className="kis-ktp-stripe" aria-hidden="true" />
-
         {/* Header */}
         <header className="kis-ktp-header">
           <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="kis-ktp-logo" />

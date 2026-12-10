@@ -355,17 +355,6 @@ select.field option { background: #101214; color: #fff; }
   z-index: 0 !important;
 }
 
-.kis-ktp-stripe {
-  position: absolute !important;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 1.1mm;
-  background: linear-gradient(180deg, #0c1747 0%, #f5c800 50%, #e10600 100%);
-  z-index: 2 !important;
-  pointer-events: none;
-}
-
 /* --- Sisi Depan --- */
 .kis-ktp-header {
   height: 11.4mm;
@@ -375,7 +364,7 @@ select.field option { background: #101214; color: #fff; }
   display: flex;
   align-items: center;
   gap: 2.2mm;
-  padding: 0 3mm 0 2.6mm;
+  padding: 0 3mm;
   border-bottom: 1.2mm solid #e10600;
   box-shadow: inset 0 -0.55mm 0 #f5c800;
 }
@@ -457,7 +446,7 @@ select.field option { background: #101214; color: #fff; }
   display: flex;
   align-items: center;
   gap: 1.6mm;
-  padding: 0 2.8mm;
+  padding: 0 3mm;
 }
 
 .kis-ktp-nolabel {
@@ -499,7 +488,7 @@ select.field option { background: #101214; color: #fff; }
   flex: 1 1 auto;
   display: flex;
   gap: 2.4mm;
-  padding: 2mm 2.8mm 1.4mm;
+  padding: 2mm 3mm 1.4mm;
   min-height: 0;
 }
 
@@ -538,7 +527,7 @@ select.field option { background: #101214; color: #fff; }
   line-height: 1.18;
 }
 .kis-ktp-dl dt {
-  flex: 0 0 16.5mm;
+  flex: 0 0 18.2mm;
   font-family: var(--font-cond);
   font-size: 1.68mm;
   font-weight: 700;
