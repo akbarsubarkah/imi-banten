@@ -247,9 +247,6 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = "rgba(255,255,255,0.85)";
   ctx.font = "700 17px 'Segoe UI', Arial, sans-serif";
   ctx.fillText("PENGURUS PROVINSI IMI BANTEN", 34, H - 15);
-  ctx.textAlign = "right";
-  ctx.fillText("STANDAR ID-1 (CR80)", W - 34, H - 15);
-  ctx.textAlign = "left";
 
   ctx.restore();
 
