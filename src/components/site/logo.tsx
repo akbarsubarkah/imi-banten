@@ -4,12 +4,11 @@ import { cn } from "@/lib/utils";
 export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <Link href="/" aria-label="IMI Banten — beranda" className={cn("group flex items-center gap-3", className)}>
-      <span className="relative grid h-11 w-11 place-items-center overflow-hidden bg-ink-3">
-        <span className="absolute inset-0 bg-[linear-gradient(135deg,transparent_42%,#e10600_42%,#e10600_62%,transparent_62%)]" />
-        <span className="relative font-[family-name:var(--font-display)] text-[15px] font-black tracking-tight text-white">
-          IMI
-        </span>
-      </span>
+      <img
+        src="/brand/imi-banten.png"
+        alt="Logo IMI Banten"
+        className="h-11 w-11 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
+      />
       {!compact && (
         <span className="flex flex-col leading-none">
           <span className="font-[family-name:var(--font-cond)] text-[15px] font-700 uppercase tracking-[0.16em] text-white">
