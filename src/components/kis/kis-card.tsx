@@ -152,7 +152,6 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
   const issuedAt = toDate(data.issuedAt);
   const signerName = data.signerName || "Ketua Umum IMI Provinsi Banten";
   const signerTitle = data.signerTitle || "Pengurus Provinsi IMI Banten";
-  const host = (data.siteHost || "imibanten.brfx.my.id").replace(/^https?:\/\//, "");
 
   return (
     <div className={`kis-card-frame ${cropMarks ? "has-crop-marks" : ""}`}>
@@ -224,7 +223,6 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
         </div>
 
         <footer className="kis-ktp-back-footer">
-          <span>Verifikasi online: {host}/lacak</span>
           <span>{data.officeContact || "Sekretariat IMI Provinsi Banten"}</span>
         </footer>
       </div>

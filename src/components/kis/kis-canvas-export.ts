@@ -287,7 +287,6 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   }
 
   const issuedAt = data.issuedAt ? new Date(data.issuedAt) : new Date();
-  const host = (data.siteHost || "imibanten.brfx.my.id").replace(/^https?:\/\//, "");
 
   ctx.save();
   roundRectPath(ctx, 0, 0, W, H, R);
@@ -392,7 +391,6 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.fillRect(0, H - 46, W, 46);
   ctx.fillStyle = "#334155";
   ctx.font = "700 17px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(`Verifikasi online: ${host}/lacak`, 34, H - 16);
   ctx.textAlign = "right";
   ctx.fillText(data.officeContact || "Sekretariat IMI Provinsi Banten", W - 34, H - 16);
   ctx.textAlign = "left";
