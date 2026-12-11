@@ -6,12 +6,14 @@ import { ArrowRight, X } from "lucide-react";
 const AUDIO_SRC = "/audio/imi-theme.mp3?v=2";
 const VIDEO_SRC = "/video/imi-intro.mp4";
 const DEFAULT_VOL = 0.45;
+const SKIP_DELAY_SEC = 10;
 
 export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [stage, setStage] = useState<"splash" | "ad" | "done">("splash");
   const [leavingSplash, setLeavingSplash] = useState(false);
+  const [skipLeft, setSkipLeft] = useState(SKIP_DELAY_SEC);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -65,6 +67,21 @@ export function MusicPlayer() {
     return () => {
       document.body.style.overflow = prev;
     };
+  }, [stage]);
+
+  useEffect(() => {
+    if (stage !== "ad") return;
+    setSkipLeft(SKIP_DELAY_SEC);
+    const timer = window.setInterval(() => {
+      setSkipLeft((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(timer);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
   }, [stage]);
 
   const handleEnter = () => {
@@ -167,10 +184,21 @@ export function MusicPlayer() {
             </div>
             <button
               type="button"
+              disabled={skipLeft > 0}
               onClick={closeAd}
-              className="inline-flex touch-manipulation cursor-pointer items-center gap-1.5 rounded-sm border border-white/15 bg-white/5 px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10.5px] font-700 uppercase tracking-[0.14em] text-white transition hover:border-red hover:bg-red"
+              className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10.5px] font-700 uppercase tracking-[0.14em] transition ${
+                skipLeft > 0
+                  ? "cursor-not-allowed border-white/10 bg-white/5 text-white/50"
+                  : "touch-manipulation cursor-pointer border-white/25 bg-white/10 text-white hover:border-red hover:bg-red"
+              }`}
             >
-              Lewati Iklan <X className="h-3.5 w-3.5" />
+              {skipLeft > 0 ? (
+                <>Lewati dalam {skipLeft} detik</>
+              ) : (
+                <>
+                  Lewati Iklan <X className="h-3.5 w-3.5" />
+                </>
+              )}
             </button>
           </div>
 
