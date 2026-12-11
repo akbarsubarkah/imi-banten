@@ -7,6 +7,7 @@ const AUDIO_SRC = "/audio/imi-theme.mp3?v=2";
 const DEFAULT_VIDEO_SRC = "/video/imi-intro.mp4";
 const DEFAULT_VOL = 0.45;
 const DEFAULT_SKIP_SEC = 10;
+const AD_DELAY_MS = 5000;
 
 export type IntroAdConfig = {
   enabled: boolean;
@@ -23,9 +24,17 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const adTimerRef = useRef<number | null>(null);
+  const stageRef = useRef<"splash" | "ad" | "done">("splash");
+
   const [stage, setStage] = useState<"splash" | "ad" | "done">("splash");
   const [leavingSplash, setLeavingSplash] = useState(false);
   const [skipLeft, setSkipLeft] = useState(skipDelay);
+
+  const updateStage = (next: "splash" | "ad" | "done") => {
+    stageRef.current = next;
+    setStage(next);
+  };
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -35,7 +44,7 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
     let disposed = false;
 
     const resumeAudio = async () => {
-      if (disposed || stage !== "done") return;
+      if (disposed || stageRef.current !== "done") return;
       try {
         audio.muted = false;
         audio.volume = DEFAULT_VOL;
@@ -48,13 +57,13 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
     };
 
     const onPause = () => {
-      if (!disposed && stage === "done") {
+      if (!disposed && stageRef.current === "done") {
         void resumeAudio();
       }
     };
 
     const onVisibility = () => {
-      if (!disposed && stage === "done" && document.visibilityState === "visible" && (audio.paused || audio.muted)) {
+      if (!disposed && stageRef.current === "done" && document.visibilityState === "visible" && (audio.paused || audio.muted)) {
         void resumeAudio();
       }
     };
@@ -66,8 +75,11 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
       disposed = true;
       audio.removeEventListener("pause", onPause);
       document.removeEventListener("visibilitychange", onVisibility);
+      if (adTimerRef.current !== null) {
+        window.clearTimeout(adTimerRef.current);
+      }
     };
-  }, [stage]);
+  }, []);
 
   useEffect(() => {
     if (stage === "done") {
@@ -99,69 +111,10 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
 
   const handleEnter = () => {
     const audio = audioRef.current;
+    const video = videoRef.current;
     const shouldPlayAd = adEnabled && Boolean(adVideoUrl);
 
-    if (!shouldPlayAd) {
-      if (audio) {
-        audio.muted = false;
-        audio.volume = DEFAULT_VOL;
-        void audio.play().catch(() => {});
-      }
-      setLeavingSplash(true);
-      window.setTimeout(() => {
-        setStage("done");
-      }, 220);
-      return;
-    }
-
-    // Unlock elemen audio selama gesture klik agar nanti bisa langsung play otomatis saat video selesai (iOS/Android)
-    if (audio) {
-      audio.muted = false;
-      audio.volume = DEFAULT_VOL;
-      void audio
-        .play()
-        .then(() => {
-          audio.pause();
-          if (audio.readyState >= 1 && audio.currentTime > 0) {
-            try {
-              audio.currentTime = 0;
-            } catch {
-              // Abaikan jika browser belum siap seek
-            }
-          }
-        })
-        .catch(() => {});
-    }
-
-    const video = videoRef.current;
-    if (video) {
-      video.muted = false;
-      if (video.readyState >= 1 && video.currentTime > 0.1) {
-        try {
-          video.currentTime = 0;
-        } catch {
-          // Abaikan jika browser belum siap seek
-        }
-      }
-      void video.play().catch(() => {
-        video.muted = true;
-        void video.play().catch(() => {});
-      });
-    }
-
-    setLeavingSplash(true);
-    window.setTimeout(() => {
-      setStage("ad");
-    }, 220);
-  };
-
-  const closeAd = () => {
-    const video = videoRef.current;
-    if (video) {
-      video.pause();
-    }
-
-    const audio = audioRef.current;
+    // Langsung putar musik tema saat masuk portal
     if (audio) {
       audio.muted = false;
       audio.volume = DEFAULT_VOL;
@@ -175,7 +128,69 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
       void audio.play().catch(() => {});
     }
 
-    setStage("done");
+    // Unlock elemen video saat gesture klik agar 5 detik kemudian bisa auto-play bersuara di HP/laptop
+    if (shouldPlayAd && video) {
+      video.muted = false;
+      void video
+        .play()
+        .then(() => {
+          if (stageRef.current !== "ad") {
+            video.pause();
+            if (video.readyState >= 1 && video.currentTime > 0) {
+              try {
+                video.currentTime = 0;
+              } catch {
+                // Abaikan jika browser belum siap seek
+              }
+            }
+          }
+        })
+        .catch(() => {});
+    }
+
+    setLeavingSplash(true);
+    window.setTimeout(() => {
+      updateStage("done");
+
+      if (shouldPlayAd) {
+        adTimerRef.current = window.setTimeout(() => {
+          updateStage("ad");
+          if (audio && !audio.paused) {
+            audio.pause();
+          }
+          if (video) {
+            video.muted = false;
+            if (video.readyState >= 1 && video.currentTime > 0.1) {
+              try {
+                video.currentTime = 0;
+              } catch {
+                // Abaikan jika browser belum siap seek
+              }
+            }
+            void video.play().catch(() => {
+              video.muted = true;
+              void video.play().catch(() => {});
+            });
+          }
+        }, AD_DELAY_MS);
+      }
+    }, 220);
+  };
+
+  const closeAd = () => {
+    const video = videoRef.current;
+    if (video) {
+      video.pause();
+    }
+
+    updateStage("done");
+
+    const audio = audioRef.current;
+    if (audio) {
+      audio.muted = false;
+      audio.volume = DEFAULT_VOL;
+      void audio.play().catch(() => {});
+    }
   };
 
   return (
@@ -192,7 +207,7 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
         suppressHydrationWarning
       />
 
-      {/* Video Iklan saat masuk portal (dimuat di DOM agar langsung play sinkron dalam klik) */}
+      {/* Video Iklan (muncul 5 detik setelah masuk portal) */}
       <div
         role="dialog"
         aria-modal="true"
@@ -238,7 +253,7 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
               disablePictureInPicture
               controlsList="nodownload noplaybackrate noremoteplayback"
               onPause={() => {
-                if (stage === "ad" && videoRef.current && !videoRef.current.ended) {
+                if (stageRef.current === "ad" && videoRef.current && !videoRef.current.ended) {
                   void videoRef.current.play().catch(() => {});
                 }
               }}
