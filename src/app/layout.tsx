@@ -41,13 +41,13 @@ export const metadata: Metadata = {
     title: "IMI Banten — Ikatan Motor Indonesia Provinsi Banten",
     description:
       "Membangun prestasi, mengembangkan otomotif, memajukan Banten. Portal digital resmi IMI Provinsi Banten.",
-    images: [{ url: "/img/og-default.jpg", width: 1200, height: 630, alt: "IMI Banten" }],
+    images: [{ url: "/img/og-default.jpg?v=2", width: 1200, height: 630, alt: "IMI Banten" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "IMI Banten",
     description: "Portal digital resmi Ikatan Motor Indonesia Provinsi Banten.",
-    images: ["/img/og-default.jpg"],
+    images: ["/img/og-default.jpg?v=2"],
   },
   robots: { index: true, follow: true },
   icons: { icon: "/favicon.svg" },
