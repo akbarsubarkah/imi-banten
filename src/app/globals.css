@@ -677,7 +677,7 @@ select.field option { background: #101214; color: #fff; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2.8mm;
+  padding: 0 3mm;
   font-family: var(--font-cond);
   font-size: 1.8mm;
   font-weight: 700;
@@ -690,8 +690,8 @@ select.field option { background: #101214; color: #fff; }
 .kis-ktp-back-body {
   flex: 1 1 auto;
   display: flex;
-  gap: 2.8mm;
-  padding: 2.2mm 2.8mm 1.6mm;
+  gap: 3mm;
+  padding: 2mm 3mm 2.2mm;
   min-height: 0;
 }
 
@@ -707,11 +707,11 @@ select.field option { background: #101214; color: #fff; }
   margin: 0;
   padding-left: 2.8mm;
   font-size: 1.62mm;
-  line-height: 1.32;
+  line-height: 1.28;
   color: #1e293b;
   display: flex;
   flex-direction: column;
-  gap: 0.7mm;
+  gap: 0.55mm;
   list-style: decimal;
 }
 
@@ -739,9 +739,9 @@ select.field option { background: #101214; color: #fff; }
   margin: 0.4mm 0;
 }
 .kis-ktp-sig-img {
-  height: 7.5mm;
+  height: 6.2mm;
   width: auto;
-  max-width: 28mm;
+  max-width: 26mm;
   object-fit: contain;
   display: block;
 }
@@ -818,9 +818,9 @@ select.field option { background: #101214; color: #fff; }
   color: #334155;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 2mm;
-  padding: 0 2.8mm;
+  padding: 0 3mm;
   font-family: var(--font-cond);
   font-size: 1.48mm;
   font-weight: 600;
