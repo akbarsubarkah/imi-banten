@@ -174,15 +174,21 @@ export function MusicPlayer() {
             </button>
           </div>
 
-          <div className="relative bg-black">
+          <div className="relative bg-black" onContextMenu={(e) => e.preventDefault()}>
             <video
               ref={videoRef}
               src={VIDEO_SRC}
               playsInline
               preload="auto"
-              controls
+              disablePictureInPicture
+              controlsList="nodownload noplaybackrate noremoteplayback"
+              onPause={() => {
+                if (stage === "ad" && videoRef.current && !videoRef.current.ended) {
+                  void videoRef.current.play().catch(() => {});
+                }
+              }}
               onEnded={closeAd}
-              className="max-h-[75vh] w-full object-contain"
+              className="pointer-events-none max-h-[75vh] w-full select-none object-contain"
             />
           </div>
         </div>
