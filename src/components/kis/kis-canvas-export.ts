@@ -332,22 +332,29 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
 
   // Signature block
   ctx.fillStyle = "#475569";
-  ctx.font = "600 19px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(`Serang, ${formatDate(issuedAt)}`, 34, 412);
+  ctx.font = "600 18px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(`Serang, ${formatDate(issuedAt)}`, 34, 398);
   ctx.fillStyle = "#0c1747";
-  ctx.font = "700 19px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(data.signerTitle || "Pengurus Provinsi IMI Banten", 34, 440);
+  ctx.font = "700 18px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(data.signerTitle || "Pengurus Provinsi IMI Banten", 34, 424);
 
   // Signature image
   if (sigImg) {
-    const sh = 74;
+    const sh = 70;
     const sw = (sigImg.width / sigImg.height) * sh;
-    ctx.drawImage(sigImg, 36, 452, sw, sh);
+    ctx.drawImage(sigImg, 64, 436, sw, sh);
   }
 
+  ctx.strokeStyle = "rgba(12, 23, 71, 0.28)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(34, 514);
+  ctx.lineTo(320, 514);
+  ctx.stroke();
+
   ctx.fillStyle = "#0a0f24";
-  ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(data.signerName || "Ketua IMI Provinsi Banten", 34, 554);
+  ctx.font = "800 21px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(data.signerName || "Ketua IMI Provinsi Banten", 34, 540);
 
   // Right QR column
   const qx = W - 266;

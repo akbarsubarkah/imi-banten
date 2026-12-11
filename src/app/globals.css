@@ -716,18 +716,20 @@ select.field option { background: #101214; color: #fff; }
 }
 
 .kis-ktp-sign {
-  margin-top: 1.4mm;
+  margin-top: auto;
+  padding-top: 1.2mm;
   line-height: 1.15;
+  width: fit-content;
 }
 .kis-ktp-sign-date {
   margin: 0;
-  font-size: 1.55mm;
+  font-size: 1.5mm;
   color: #475569;
 }
 .kis-ktp-sign-role {
   margin: 0.25mm 0 0;
   font-family: var(--font-cond);
-  font-size: 1.58mm;
+  font-size: 1.52mm;
   font-weight: 700;
   color: #0c1747;
   text-transform: uppercase;
@@ -736,10 +738,12 @@ select.field option { background: #101214; color: #fff; }
 .kis-ktp-sign-mark {
   display: flex;
   align-items: center;
-  margin: 0.4mm 0;
+  justify-content: flex-start;
+  padding-left: 3.5mm;
+  margin: 0.6mm 0 0.2mm;
 }
 .kis-ktp-sig-img {
-  height: 6.2mm;
+  height: 6.4mm;
   width: auto;
   max-width: 26mm;
   object-fit: contain;
@@ -747,8 +751,10 @@ select.field option { background: #101214; color: #fff; }
 }
 .kis-ktp-sign-name {
   margin: 0;
+  padding-top: 0.5mm;
+  border-top: 0.2mm solid rgba(12, 23, 71, 0.28);
   font-family: var(--font-display);
-  font-size: 1.8mm;
+  font-size: 1.75mm;
   font-weight: 800;
   color: #08102e;
 }
