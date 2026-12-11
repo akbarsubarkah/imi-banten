@@ -585,14 +585,30 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
   }
   const entries: [string, string][] = [];
   for (const [key, value] of formData.entries()) {
-    if (key.startsWith("__")) continue;
+    if (key.startsWith("__") || key.endsWith("__file")) continue;
     entries.push([key, String(value)]);
   }
+
+  const adVideoFile = formData.get("intro_ad_video__file");
+  if (adVideoFile instanceof File && adVideoFile.size > 0) {
+    if (adVideoFile.size > 20 * 1024 * 1024) {
+      return { ok: false, message: "Ukuran video iklan maksimal 20 MB." };
+    }
+    const uploadedUrl = await saveUploadFile(adVideoFile, "iklan-intro");
+    const idx = entries.findIndex(([k]) => k === "intro_ad_video");
+    if (idx >= 0) {
+      entries[idx] = ["intro_ad_video", uploadedUrl];
+    } else {
+      entries.push(["intro_ad_video", uploadedUrl]);
+    }
+  }
+
   for (const [key, value] of entries) {
     await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
   }
   await logAudit({ userId: user.id, userName: user.name, action: "update", entity: "settings", detail: `Memperbarui ${entries.length} pengaturan situs` });
   revalidatePath("/", "layout");
+  revalidatePath("/admin/pengaturan");
   return { ok: true, message: "Pengaturan tersimpan dan langsung diterapkan pada situs." };
 }
 

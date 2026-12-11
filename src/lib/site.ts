@@ -35,6 +35,10 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   sponsor_whatsapp: "6281200000001",
   umkm_pic_name: "PIC Tenant & Bazar UMKM IMI Banten",
   umkm_whatsapp: "6281200000002",
+  intro_ad_enabled: "1",
+  intro_ad_title: "IMI Provinsi Banten",
+  intro_ad_video: "/video/imi-intro.mp4",
+  intro_ad_skip_seconds: "10",
 };
 
 export type SiteSettings = Record<string, string>;

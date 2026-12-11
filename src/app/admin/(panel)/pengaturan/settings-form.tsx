@@ -1,7 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
-import { Save, Check } from "lucide-react";
+import { useActionState, useState } from "react";
+import { Save, Check, Upload, Film } from "lucide-react";
 import { saveSettings, changeOwnPassword, type ActionState } from "@/app/admin/actions";
 
 const initial: ActionState = { ok: false, message: "" };
@@ -65,6 +65,8 @@ const GROUPS: { title: string; fields: { key: string; label: string; type?: "tex
 export function SettingsForm({ settings }: { settings: Record<string, string> }) {
   const [state, action, pending] = useActionState(saveSettings, initial);
   const [pwState, pwAction, pwPending] = useActionState(changeOwnPassword, initial);
+  const [adVideoUrl, setAdVideoUrl] = useState(settings.intro_ad_video ?? "/video/imi-intro.mp4");
+  const [adVideoPreview, setAdVideoPreview] = useState<string | null>(null);
 
   return (
     <div className="space-y-5">
@@ -91,6 +93,94 @@ export function SettingsForm({ settings }: { settings: Record<string, string> })
             </div>
           </div>
         ))}
+
+        {/* Video Iklan Pembuka */}
+        <div className="admin-card p-5">
+          <div className="flex items-center gap-2">
+            <Film className="h-3.5 w-3.5 text-red" />
+            <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-white/40">
+              Video Iklan Pembuka (Saat Masuk Portal)
+            </p>
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="intro_ad_enabled" className="admin-label">Status video iklan</label>
+              <select
+                id="intro_ad_enabled"
+                name="intro_ad_enabled"
+                defaultValue={settings.intro_ad_enabled ?? "1"}
+                className="admin-input"
+              >
+                <option value="1">Aktif — tampilkan video iklan saat masuk</option>
+                <option value="0">Nonaktif — langsung putar musik</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="intro_ad_skip_seconds" className="admin-label">Waktu tunggu tombol lewati (detik)</label>
+              <input
+                id="intro_ad_skip_seconds"
+                name="intro_ad_skip_seconds"
+                type="number"
+                min={0}
+                max={120}
+                defaultValue={settings.intro_ad_skip_seconds ?? "10"}
+                className="admin-input"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="intro_ad_title" className="admin-label">Judul header iklan</label>
+              <input
+                id="intro_ad_title"
+                name="intro_ad_title"
+                defaultValue={settings.intro_ad_title ?? "IMI Provinsi Banten"}
+                className="admin-input"
+                placeholder="IMI Provinsi Banten"
+              />
+            </div>
+            <div className="sm:col-span-2 space-y-2">
+              <label htmlFor="intro_ad_video" className="admin-label">URL atau path video iklan (.mp4 / .webm)</label>
+              <input
+                id="intro_ad_video"
+                name="intro_ad_video"
+                value={adVideoUrl}
+                onChange={(e) => setAdVideoUrl(e.target.value)}
+                className="admin-input"
+                placeholder="/video/imi-intro.mp4"
+              />
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="flex cursor-pointer items-center gap-2 border border-dashed border-white/15 px-3 py-2 text-[10.5px] text-white/55 transition hover:border-white/35 hover:text-white">
+                  <Upload className="h-3 w-3" /> Unggah video iklan baru
+                  <input
+                    type="file"
+                    name="intro_ad_video__file"
+                    accept="video/mp4,video/webm"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) {
+                        setAdVideoPreview(URL.createObjectURL(f));
+                      } else {
+                        setAdVideoPreview(null);
+                      }
+                    }}
+                  />
+                </label>
+                <span className="text-[10.5px] text-white/30">Format MP4/WebM · Maks. 20 MB</span>
+              </div>
+              {(adVideoPreview || adVideoUrl) && (
+                <video
+                  key={adVideoPreview ?? adVideoUrl}
+                  src={adVideoPreview ?? adVideoUrl}
+                  controls
+                  muted
+                  playsInline
+                  className="mt-2 max-h-48 w-full max-w-md border border-white/10 bg-black object-contain"
+                />
+              )}
+            </div>
+          </div>
+        </div>
+
         <div className="flex justify-end">
           <button type="submit" disabled={pending} className="btn !px-5 !py-2.5 text-[11px] disabled:opacity-60">
             <Save className="h-3.5 w-3.5" /> {pending ? "Menyimpan…" : "Simpan pengaturan"}

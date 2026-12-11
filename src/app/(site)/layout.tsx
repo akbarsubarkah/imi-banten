@@ -9,7 +9,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const s = await getSettings();
   return (
     <div className="flex min-h-screen flex-col bg-ink">
-      <MusicPlayer />
+      <MusicPlayer
+        ad={{
+          enabled: s.intro_ad_enabled !== "0",
+          title: s.intro_ad_title || "IMI Provinsi Banten",
+          videoUrl: s.intro_ad_video || "/video/imi-intro.mp4",
+          skipSeconds: Math.max(0, Number.parseInt(s.intro_ad_skip_seconds ?? "10", 10) || 0),
+        }}
+      />
       <SiteHeader
         officeHours={s.office_hours}
         phone={s.phone}

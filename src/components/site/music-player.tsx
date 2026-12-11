@@ -4,16 +4,28 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 
 const AUDIO_SRC = "/audio/imi-theme.mp3?v=2";
-const VIDEO_SRC = "/video/imi-intro.mp4";
+const DEFAULT_VIDEO_SRC = "/video/imi-intro.mp4";
 const DEFAULT_VOL = 0.45;
-const SKIP_DELAY_SEC = 10;
+const DEFAULT_SKIP_SEC = 10;
 
-export function MusicPlayer() {
+export type IntroAdConfig = {
+  enabled: boolean;
+  title: string;
+  videoUrl: string;
+  skipSeconds: number;
+};
+
+export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
+  const adEnabled = ad?.enabled ?? true;
+  const adTitle = ad?.title || "IMI Provinsi Banten";
+  const adVideoUrl = ad?.videoUrl || DEFAULT_VIDEO_SRC;
+  const skipDelay = Math.max(0, ad?.skipSeconds ?? DEFAULT_SKIP_SEC);
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [stage, setStage] = useState<"splash" | "ad" | "done">("splash");
   const [leavingSplash, setLeavingSplash] = useState(false);
-  const [skipLeft, setSkipLeft] = useState(SKIP_DELAY_SEC);
+  const [skipLeft, setSkipLeft] = useState(skipDelay);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -71,7 +83,8 @@ export function MusicPlayer() {
 
   useEffect(() => {
     if (stage !== "ad") return;
-    setSkipLeft(SKIP_DELAY_SEC);
+    setSkipLeft(skipDelay);
+    if (skipDelay <= 0) return;
     const timer = window.setInterval(() => {
       setSkipLeft((prev) => {
         if (prev <= 1) {
@@ -82,11 +95,26 @@ export function MusicPlayer() {
       });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [stage]);
+  }, [stage, skipDelay]);
 
   const handleEnter = () => {
-    // Unlock elemen audio selama gesture klik agar nanti bisa langsung play otomatis saat video selesai (iOS/Android)
     const audio = audioRef.current;
+    const shouldPlayAd = adEnabled && Boolean(adVideoUrl);
+
+    if (!shouldPlayAd) {
+      if (audio) {
+        audio.muted = false;
+        audio.volume = DEFAULT_VOL;
+        void audio.play().catch(() => {});
+      }
+      setLeavingSplash(true);
+      window.setTimeout(() => {
+        setStage("done");
+      }, 220);
+      return;
+    }
+
+    // Unlock elemen audio selama gesture klik agar nanti bisa langsung play otomatis saat video selesai (iOS/Android)
     if (audio) {
       audio.muted = false;
       audio.volume = DEFAULT_VOL;
@@ -116,7 +144,6 @@ export function MusicPlayer() {
         }
       }
       void video.play().catch(() => {
-        // Fallback jika autoplay dengan suara ditahan di perangkat tertentu
         video.muted = true;
         void video.play().catch(() => {});
       });
@@ -179,7 +206,7 @@ export function MusicPlayer() {
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-red pulse-dot" />
               <span className="font-[family-name:var(--font-cond)] text-[10.5px] font-700 uppercase tracking-[0.2em] text-white/80">
-                IMI Provinsi Banten
+                {adTitle}
               </span>
             </div>
             <button
@@ -205,7 +232,7 @@ export function MusicPlayer() {
           <div className="relative bg-black" onContextMenu={(e) => e.preventDefault()}>
             <video
               ref={videoRef}
-              src={VIDEO_SRC}
+              src={adVideoUrl}
               playsInline
               preload="auto"
               disablePictureInPicture
