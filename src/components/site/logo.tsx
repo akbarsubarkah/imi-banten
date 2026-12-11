@@ -7,7 +7,7 @@ export function Logo({ className, compact = false }: { className?: string; compa
       <img
         src="/brand/imi-banten.png"
         alt="Logo IMI Banten"
-        className="h-11 w-11 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
+        className="h-11 w-auto shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
       />
       {!compact && (
         <span className="flex flex-col leading-none">
