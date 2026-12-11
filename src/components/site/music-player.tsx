@@ -30,7 +30,6 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
   const [stage, setStage] = useState<"splash" | "ad" | "done">("splash");
   const [leavingSplash, setLeavingSplash] = useState(false);
   const [skipLeft, setSkipLeft] = useState(skipDelay);
-  const [adMuted, setAdMuted] = useState(false);
 
   const updateStage = (next: "splash" | "ad" | "done") => {
     stageRef.current = next;
@@ -141,7 +140,6 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
           }
           if (video) {
             video.muted = false;
-            setAdMuted(false);
             if (video.readyState >= 1 && video.currentTime > 0.1) {
               try {
                 video.currentTime = 0;
@@ -151,7 +149,6 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
             }
             void video.play().catch(() => {
               video.muted = true;
-              setAdMuted(true);
               void video.play().catch(() => {});
             });
           }
@@ -207,40 +204,24 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
                 {adTitle}
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              {adMuted && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (videoRef.current) {
-                      videoRef.current.muted = false;
-                      setAdMuted(false);
-                    }
-                  }}
-                  className="inline-flex touch-manipulation cursor-pointer items-center rounded-sm border border-amber-400/40 bg-amber-400/15 px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.12em] text-amber-200 hover:bg-amber-400/25"
-                >
-                  Aktifkan Suara
-                </button>
+            <button
+              type="button"
+              disabled={skipLeft > 0}
+              onClick={closeAd}
+              className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10.5px] font-700 uppercase tracking-[0.14em] transition ${
+                skipLeft > 0
+                  ? "cursor-not-allowed border-white/10 bg-white/5 text-white/50"
+                  : "touch-manipulation cursor-pointer border-white/25 bg-white/10 text-white hover:border-red hover:bg-red"
+              }`}
+            >
+              {skipLeft > 0 ? (
+                <>Lewati dalam {skipLeft} detik</>
+              ) : (
+                <>
+                  Lewati Iklan <X className="h-3.5 w-3.5" />
+                </>
               )}
-              <button
-                type="button"
-                disabled={skipLeft > 0}
-                onClick={closeAd}
-                className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10.5px] font-700 uppercase tracking-[0.14em] transition ${
-                  skipLeft > 0
-                    ? "cursor-not-allowed border-white/10 bg-white/5 text-white/50"
-                    : "touch-manipulation cursor-pointer border-white/25 bg-white/10 text-white hover:border-red hover:bg-red"
-                }`}
-              >
-                {skipLeft > 0 ? (
-                  <>Lewati dalam {skipLeft} detik</>
-                ) : (
-                  <>
-                    Lewati Iklan <X className="h-3.5 w-3.5" />
-                  </>
-                )}
-              </button>
-            </div>
+            </button>
           </div>
 
           <div className="relative bg-black" onContextMenu={(e) => e.preventDefault()}>
