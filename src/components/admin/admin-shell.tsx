@@ -140,7 +140,7 @@ export function AdminShell({
       >
         <div className="flex h-16 items-center justify-between border-b border-white/8 px-5">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="h-9 w-auto shrink-0 object-contain" />
+            <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="h-9 w-9 shrink-0 object-contain" />
             <span className="flex flex-col leading-none">
               <span className="font-[family-name:var(--font-cond)] text-[12px] font-700 uppercase tracking-[0.14em] text-white">Dashboard</span>
               <span className="mt-0.5 font-[family-name:var(--font-cond)] text-[8.5px] uppercase tracking-[0.18em] text-white/35">IMI Banten</span>

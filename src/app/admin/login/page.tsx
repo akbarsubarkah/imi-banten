@@ -22,7 +22,7 @@ export default async function LoginPage() {
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,10,0.9),transparent)]" />
         </div>
         <div className="relative flex items-center gap-3">
-          <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="h-10 w-auto shrink-0 object-contain" />
+          <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="h-10 w-10 shrink-0 object-contain" />
           <div>
             <p className="font-[family-name:var(--font-cond)] text-[13px] font-700 uppercase tracking-[0.16em] text-white">IMI Banten</p>
             <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.2em] text-white/40">Platform digital</p>
@@ -52,7 +52,7 @@ export default async function LoginPage() {
         <div className="grid-lines absolute inset-0 opacity-20" aria-hidden="true" />
         <div className="relative w-full max-w-[400px]">
           <Link href="/" className="mb-10 flex items-center gap-3 lg:hidden">
-            <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="h-9 w-auto shrink-0 object-contain" />
+            <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="h-9 w-9 shrink-0 object-contain" />
             <span className="font-[family-name:var(--font-cond)] text-[12px] font-700 uppercase tracking-[0.16em] text-white">IMI Banten</span>
           </Link>
           <p className="eyebrow text-red">Akses terbatas</p>
