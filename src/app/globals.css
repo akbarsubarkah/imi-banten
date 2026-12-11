@@ -736,23 +736,14 @@ select.field option { background: #101214; color: #fff; }
 .kis-ktp-sign-mark {
   display: flex;
   align-items: center;
-  gap: 2mm;
-  margin: 0.6mm 0 0.4mm;
+  margin: 0.4mm 0;
 }
-.kis-ktp-sig-svg {
-  height: 5mm;
-  width: 20mm;
-}
-.kis-ktp-stamp {
-  border: 0.25mm solid rgba(225, 6, 0, 0.55);
-  color: rgba(225, 6, 0, 0.78);
-  padding: 0.35mm 1.1mm;
-  border-radius: 0.5mm;
-  font-family: var(--font-cond);
-  font-size: 1.3mm;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  transform: rotate(-3deg);
+.kis-ktp-sig-img {
+  height: 7.5mm;
+  width: auto;
+  max-width: 28mm;
+  object-fit: contain;
+  display: block;
 }
 .kis-ktp-sign-name {
   margin: 0;

@@ -186,16 +186,11 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
               <p className="kis-ktp-sign-date">Serang, {formatDate(issuedAt)}</p>
               <p className="kis-ktp-sign-role">{signerTitle}</p>
               <div className="kis-ktp-sign-mark">
-                <svg viewBox="0 0 110 28" className="kis-ktp-sig-svg" aria-hidden="true">
-                  <path
-                    d="M6 22 C16 6, 26 5, 29 16 C31 23, 39 10, 48 12 C56 14, 52 22, 62 19 C72 16, 80 8, 92 14 C98 17, 102 15, 106 13"
-                    fill="none"
-                    stroke="#0c1747"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span className="kis-ktp-stamp">IMI BANTEN · SAH</span>
+                <img
+                  src="/brand/kis-signature.png"
+                  alt="Tanda tangan pengesahan"
+                  className="kis-ktp-sig-img"
+                />
               </div>
               <p className="kis-ktp-sign-name">{signerName}</p>
             </div>

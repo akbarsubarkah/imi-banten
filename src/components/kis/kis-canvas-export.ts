@@ -272,6 +272,13 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
     logoImg = null;
   }
 
+  let sigImg: HTMLImageElement | null = null;
+  try {
+    sigImg = await loadImage("/brand/kis-signature.png");
+  } catch {
+    sigImg = null;
+  }
+
   let qrImg: HTMLImageElement | null = null;
   if (data.qrDataUrl) {
     try {
@@ -331,23 +338,12 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.font = "700 19px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(data.signerTitle || "Pengurus Provinsi IMI Banten", 34, 440);
 
-  // Signature line & stamp
-  ctx.strokeStyle = "#0c1747";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(46, 512);
-  ctx.bezierCurveTo(75, 456, 118, 466, 128, 498);
-  ctx.bezierCurveTo(142, 520, 178, 472, 212, 488);
-  ctx.bezierCurveTo(240, 500, 265, 470, 305, 484);
-  ctx.stroke();
-
-  ctx.strokeStyle = "rgba(225, 6, 0, 0.55)";
-  ctx.lineWidth = 2;
-  roundRectPath(ctx, 224, 466, 168, 36, 6);
-  ctx.stroke();
-  ctx.fillStyle = "rgba(225, 6, 0, 0.72)";
-  ctx.font = "800 15px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("IMI BANTEN · SAH", 238, 490);
+  // Signature image
+  if (sigImg) {
+    const sh = 74;
+    const sw = (sigImg.width / sigImg.height) * sh;
+    ctx.drawImage(sigImg, 36, 452, sw, sh);
+  }
 
   ctx.fillStyle = "#0a0f24";
   ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
