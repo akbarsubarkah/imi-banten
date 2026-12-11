@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 
 const AUDIO_SRC = "/audio/imi-theme.mp3?v=2";
+const VIDEO_SRC = "/video/imi-intro.mp4";
 const DEFAULT_VOL = 0.45;
 
 export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [entered, setEntered] = useState(false);
-  const [leaving, setLeaving] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [stage, setStage] = useState<"splash" | "ad" | "done">("splash");
+  const [leavingSplash, setLeavingSplash] = useState(false);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -19,7 +21,7 @@ export function MusicPlayer() {
     let disposed = false;
 
     const resumeAudio = async () => {
-      if (disposed || !entered) return;
+      if (disposed || stage !== "done") return;
       try {
         audio.muted = false;
         audio.volume = DEFAULT_VOL;
@@ -32,13 +34,13 @@ export function MusicPlayer() {
     };
 
     const onPause = () => {
-      if (!disposed && entered) {
+      if (!disposed && stage === "done") {
         void resumeAudio();
       }
     };
 
     const onVisibility = () => {
-      if (!disposed && entered && document.visibilityState === "visible" && (audio.paused || audio.muted)) {
+      if (!disposed && stage === "done" && document.visibilityState === "visible" && (audio.paused || audio.muted)) {
         void resumeAudio();
       }
     };
@@ -51,10 +53,10 @@ export function MusicPlayer() {
       audio.removeEventListener("pause", onPause);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [entered]);
+  }, [stage]);
 
   useEffect(() => {
-    if (entered) {
+    if (stage === "done") {
       document.body.style.overflow = "";
       return;
     }
@@ -63,9 +65,58 @@ export function MusicPlayer() {
     return () => {
       document.body.style.overflow = prev;
     };
-  }, [entered]);
+  }, [stage]);
 
   const handleEnter = () => {
+    // Unlock elemen audio selama gesture klik agar nanti bisa langsung play otomatis saat video selesai (iOS/Android)
+    const audio = audioRef.current;
+    if (audio) {
+      audio.muted = false;
+      audio.volume = DEFAULT_VOL;
+      void audio
+        .play()
+        .then(() => {
+          audio.pause();
+          if (audio.readyState >= 1 && audio.currentTime > 0) {
+            try {
+              audio.currentTime = 0;
+            } catch {
+              // Abaikan jika browser belum siap seek
+            }
+          }
+        })
+        .catch(() => {});
+    }
+
+    const video = videoRef.current;
+    if (video) {
+      video.muted = false;
+      if (video.readyState >= 1 && video.currentTime > 0.1) {
+        try {
+          video.currentTime = 0;
+        } catch {
+          // Abaikan jika browser belum siap seek
+        }
+      }
+      void video.play().catch(() => {
+        // Fallback jika autoplay dengan suara ditahan di perangkat tertentu
+        video.muted = true;
+        void video.play().catch(() => {});
+      });
+    }
+
+    setLeavingSplash(true);
+    window.setTimeout(() => {
+      setStage("ad");
+    }, 220);
+  };
+
+  const closeAd = () => {
+    const video = videoRef.current;
+    if (video) {
+      video.pause();
+    }
+
     const audio = audioRef.current;
     if (audio) {
       audio.muted = false;
@@ -79,10 +130,8 @@ export function MusicPlayer() {
       }
       void audio.play().catch(() => {});
     }
-    setLeaving(true);
-    window.setTimeout(() => {
-      setEntered(true);
-    }, 260);
+
+    setStage("done");
   };
 
   return (
@@ -99,16 +148,55 @@ export function MusicPlayer() {
         suppressHydrationWarning
       />
 
-      {!entered && (
+      {/* Video Iklan saat masuk portal (dimuat di DOM agar langsung play sinkron dalam klik) */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Video Iklan IMI Banten"
+        className={`fixed inset-0 z-[105] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md transition-opacity duration-300 ${
+          stage === "ad" ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        <div className="relative w-full max-w-3xl overflow-hidden border border-white/15 bg-[#0a0c0e] shadow-2xl">
+          <div className="flex items-center justify-between border-b border-white/10 bg-[#0d1014] px-4 py-2.5">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-red pulse-dot" />
+              <span className="font-[family-name:var(--font-cond)] text-[10.5px] font-700 uppercase tracking-[0.2em] text-white/80">
+                IMI Provinsi Banten
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={closeAd}
+              className="inline-flex touch-manipulation cursor-pointer items-center gap-1.5 rounded-sm border border-white/15 bg-white/5 px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10.5px] font-700 uppercase tracking-[0.14em] text-white transition hover:border-red hover:bg-red"
+            >
+              Lewati Iklan <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div className="relative bg-black">
+            <video
+              ref={videoRef}
+              src={VIDEO_SRC}
+              playsInline
+              preload="auto"
+              controls
+              onEnded={closeAd}
+              className="max-h-[75vh] w-full object-contain"
+            />
+          </div>
+        </div>
+      </div>
+
+      {stage === "splash" && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="imi-splash-title"
-          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#08090a] px-6 text-center transition-opacity duration-300 ${
-            leaving ? "pointer-events-none opacity-0" : "opacity-100"
+          className={`fixed inset-0 z-[110] flex flex-col items-center justify-center bg-[#08090a] px-6 text-center transition-opacity duration-300 ${
+            leavingSplash ? "pointer-events-none opacity-0" : "opacity-100"
           }`}
         >
-          {/* Latar aksen merah balap */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(225,6,0,0.22),transparent_62%)]"
