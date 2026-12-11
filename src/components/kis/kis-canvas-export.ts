@@ -312,22 +312,22 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
 
   // Rules
   const rules = [
-    "1. Kartu Izin Start (KIS) ini merupakan izin resmi mengikuti kejuaraan otomotif di bawah naungan IMI.",
+    "1. Kartu Izin Start ini merupakan izin resmi dari Ikatan Motor Indonesia Banten (IMI Banten) dalam mengikuti Kejuaraan Olahraga Bermotor dan Olahraga Mobil.",
     "2. Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.",
-    "3. Pemegang kartu wajib mematuhi peraturan olahraga otomotif & keselamatan lintasan yang berlaku.",
+    "3. Pemegang Kartu Izin Start wajib mengikuti Peraturan Nasional Olahraga Kendaraan Bermotor (PNOKB) dan Peraturan Pelengkap Perlombaan.",
     "4. Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten.",
   ];
 
   ctx.fillStyle = "#1e293b";
-  ctx.font = "600 19px 'Segoe UI', Arial, sans-serif";
-  let ry = 128;
+  ctx.font = "600 17.5px 'Segoe UI', Arial, sans-serif";
+  let ry = 122;
   for (const rule of rules) {
-    const lines = wrapLines(ctx, rule, 640, 2);
+    const lines = wrapLines(ctx, rule, 645, 3);
     lines.forEach((l) => {
       ctx.fillText(l, 34, ry);
-      ry += 27;
+      ry += 23;
     });
-    ry += 10;
+    ry += 5;
   }
 
   // Signature block

@@ -706,12 +706,12 @@ select.field option { background: #101214; color: #fff; }
 .kis-ktp-rules {
   margin: 0;
   padding-left: 2.8mm;
-  font-size: 1.62mm;
-  line-height: 1.28;
+  font-size: 1.48mm;
+  line-height: 1.24;
   color: #1e293b;
   display: flex;
   flex-direction: column;
-  gap: 0.55mm;
+  gap: 0.45mm;
   list-style: decimal;
 }
 
