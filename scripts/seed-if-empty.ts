@@ -19,9 +19,17 @@ async function main() {
   await prisma.setting.updateMany({
     where: {
       key: "kis_signer_name",
-      value: "Ketua Umum IMI Provinsi Banten",
+      value: { in: ["Ketua Umum IMI Provinsi Banten", "Ketua IMI Provinsi Banten"] },
     },
-    data: { value: "Ketua IMI Provinsi Banten" },
+    data: { value: "TB. Roy Fachroji Basuni" },
+  });
+
+  await prisma.setting.updateMany({
+    where: {
+      key: "kis_signer_title",
+      value: "Pengurus Provinsi IMI Banten",
+    },
+    data: { value: "Ketua IMI Banten" },
   });
 
   const userCount = await prisma.user.count();

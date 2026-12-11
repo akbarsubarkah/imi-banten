@@ -336,7 +336,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.fillText(`Serang, ${formatDate(issuedAt)}`, 34, 398);
   ctx.fillStyle = "#0c1747";
   ctx.font = "700 18px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(data.signerTitle || "Pengurus Provinsi IMI Banten", 34, 424);
+  ctx.fillText(data.signerTitle || "Ketua IMI Banten", 34, 424);
 
   // Signature image
   if (sigImg) {
@@ -354,7 +354,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
 
   ctx.fillStyle = "#0a0f24";
   ctx.font = "800 21px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(data.signerName || "Ketua IMI Provinsi Banten", 34, 540);
+  ctx.fillText(data.signerName || "TB. Roy Fachroji Basuni", 34, 540);
 
   // Right QR column
   const qx = W - 266;

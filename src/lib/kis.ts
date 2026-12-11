@@ -54,8 +54,8 @@ export const BLOOD_TYPES = ["A", "B", "AB", "O", "A+", "A-", "B+", "B-", "AB+", 
 export const GENDERS = ["Laki-laki", "Perempuan"] as const;
 
 export const KIS_SIGNER_DEFAULTS = {
-  kis_signer_name: "Ketua IMI Provinsi Banten",
-  kis_signer_title: "Pengurus Provinsi IMI Banten",
+  kis_signer_name: "TB. Roy Fachroji Basuni",
+  kis_signer_title: "Ketua IMI Banten",
 };
 
 export function formatTtl(birthPlace?: string | null, birthDate?: string | null) {

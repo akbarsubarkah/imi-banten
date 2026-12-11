@@ -145,8 +145,8 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
 
 export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cropMarks?: boolean }) {
   const issuedAt = toDate(data.issuedAt);
-  const signerName = data.signerName || "Ketua IMI Provinsi Banten";
-  const signerTitle = data.signerTitle || "Pengurus Provinsi IMI Banten";
+  const signerName = data.signerName || "TB. Roy Fachroji Basuni";
+  const signerTitle = data.signerTitle || "Ketua IMI Banten";
 
   return (
     <div className={`kis-card-frame ${cropMarks ? "has-crop-marks" : ""}`}>
