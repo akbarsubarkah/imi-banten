@@ -114,7 +114,28 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
     const video = videoRef.current;
     const shouldPlayAd = adEnabled && Boolean(adVideoUrl);
 
-    // Langsung putar musik tema saat masuk portal (jangan memanggil video.play bersamaan agar audio focus HP tidak terputus)
+    // Unlock elemen video dalam keadaan muted agar tidak merebut audio focus dari backsound di HP,
+    // lalu 5 detik kemudian video bisa langsung diputar bersuara penuh.
+    if (shouldPlayAd && video) {
+      video.muted = true;
+      void video
+        .play()
+        .then(() => {
+          if (stageRef.current !== "ad") {
+            video.pause();
+            if (video.readyState >= 1 && video.currentTime > 0) {
+              try {
+                video.currentTime = 0;
+              } catch {
+                // Abaikan jika browser belum siap seek
+              }
+            }
+          }
+        })
+        .catch(() => {});
+    }
+
+    // Langsung putar musik tema saat masuk portal
     if (audio) {
       audio.muted = false;
       audio.volume = DEFAULT_VOL;
@@ -140,6 +161,7 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
           }
           if (video) {
             video.muted = false;
+            video.volume = 1;
             if (video.readyState >= 1 && video.currentTime > 0.1) {
               try {
                 video.currentTime = 0;
@@ -192,6 +214,12 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
         role="dialog"
         aria-modal="true"
         aria-label="Video Iklan IMI Banten"
+        onClick={() => {
+          if (videoRef.current && videoRef.current.muted) {
+            videoRef.current.muted = false;
+            videoRef.current.volume = 1;
+          }
+        }}
         className={`fixed inset-0 z-[105] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md transition-opacity duration-300 ${
           stage === "ad" ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
