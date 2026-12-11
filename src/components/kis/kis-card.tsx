@@ -145,7 +145,7 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
 
 export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cropMarks?: boolean }) {
   const issuedAt = toDate(data.issuedAt);
-  const signerName = data.signerName || "Ketua Umum IMI Provinsi Banten";
+  const signerName = data.signerName || "Ketua IMI Provinsi Banten";
   const signerTitle = data.signerTitle || "Pengurus Provinsi IMI Banten";
 
   return (

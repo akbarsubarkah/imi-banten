@@ -54,7 +54,7 @@ export const BLOOD_TYPES = ["A", "B", "AB", "O", "A+", "A-", "B+", "B-", "AB+", 
 export const GENDERS = ["Laki-laki", "Perempuan"] as const;
 
 export const KIS_SIGNER_DEFAULTS = {
-  kis_signer_name: "Ketua Umum IMI Provinsi Banten",
+  kis_signer_name: "Ketua IMI Provinsi Banten",
   kis_signer_title: "Pengurus Provinsi IMI Banten",
 };
 

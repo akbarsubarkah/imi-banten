@@ -16,6 +16,14 @@ async function main() {
     data: { value: newAboutShort },
   });
 
+  await prisma.setting.updateMany({
+    where: {
+      key: "kis_signer_name",
+      value: "Ketua Umum IMI Provinsi Banten",
+    },
+    data: { value: "Ketua IMI Provinsi Banten" },
+  });
+
   const userCount = await prisma.user.count();
   if (userCount > 0) {
     console.log(`[seed-if-empty] Database sudah memiliki ${userCount} pengguna — melewati seed awal.`);

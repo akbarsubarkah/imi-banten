@@ -29,7 +29,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   kis_bank_holder: "IMI IKATAN MOTOR INDONESIA PROVINSI BANTEN",
   kis_transfer_note:
     "Transfer tepat sesuai total, termasuk 3 digit kode unik, agar pembayaran mudah diverifikasi.",
-  kis_signer_name: "Ketua Umum IMI Provinsi Banten",
+  kis_signer_name: "Ketua IMI Provinsi Banten",
   kis_signer_title: "Pengurus Provinsi IMI Banten",
   sponsor_pic_name: "PIC Kemitraan & Open Sponsor IMI Banten",
   sponsor_whatsapp: "6281200000001",

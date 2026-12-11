@@ -347,7 +347,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
 
   ctx.fillStyle = "#0a0f24";
   ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(data.signerName || "Ketua Umum IMI Provinsi Banten", 34, 554);
+  ctx.fillText(data.signerName || "Ketua IMI Provinsi Banten", 34, 554);
 
   // Right QR column
   const qx = W - 266;
