@@ -720,6 +720,8 @@ select.field option { background: #101214; color: #fff; }
   padding-top: 1.2mm;
   line-height: 1.15;
   width: fit-content;
+  min-width: 31mm;
+  text-align: center;
 }
 .kis-ktp-sign-date {
   margin: 0;
@@ -738,9 +740,8 @@ select.field option { background: #101214; color: #fff; }
 .kis-ktp-sign-mark {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  padding-left: 3.5mm;
-  margin: 0.6mm 0 0.2mm;
+  justify-content: center;
+  margin: 0.55mm 0 0.25mm;
 }
 .kis-ktp-sig-img {
   height: 6.4mm;
@@ -751,8 +752,8 @@ select.field option { background: #101214; color: #fff; }
 }
 .kis-ktp-sign-name {
   margin: 0;
-  padding-top: 0.5mm;
-  border-top: 0.2mm solid rgba(12, 23, 71, 0.28);
+  padding: 0.55mm 2.2mm 0;
+  border-top: 0.22mm solid rgba(12, 23, 71, 0.38);
   font-family: var(--font-display);
   font-size: 1.75mm;
   font-weight: 800;

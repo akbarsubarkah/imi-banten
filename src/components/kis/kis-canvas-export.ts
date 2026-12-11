@@ -330,31 +330,46 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
     ry += 5;
   }
 
-  // Signature block
+  // Signature block (rata tengah presisi sesuai panjang nama & garis tipis)
+  const signerTitle = (data.signerTitle || "Ketua IMI Banten").toUpperCase();
+  const signerName = data.signerName || "TB. Roy Fachroji Basuni";
+  const dateText = `Serang, ${formatDate(issuedAt)}`;
+
+  ctx.font = "800 21px 'Segoe UI', Arial, sans-serif";
+  const nameW = ctx.measureText(signerName).width;
+  ctx.font = "700 18px 'Segoe UI', Arial, sans-serif";
+  const titleW = ctx.measureText(signerTitle).width;
+  const lineW = Math.max(nameW, titleW, 220) + 32;
+  const lineX1 = 34;
+  const lineX2 = lineX1 + lineW;
+  const centerX = lineX1 + lineW / 2;
+
+  ctx.textAlign = "center";
   ctx.fillStyle = "#475569";
   ctx.font = "600 18px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(`Serang, ${formatDate(issuedAt)}`, 34, 398);
+  ctx.fillText(dateText, centerX, 398);
   ctx.fillStyle = "#0c1747";
   ctx.font = "700 18px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(data.signerTitle || "Ketua IMI Banten", 34, 424);
+  ctx.fillText(signerTitle, centerX, 424);
 
   // Signature image
   if (sigImg) {
     const sh = 70;
     const sw = (sigImg.width / sigImg.height) * sh;
-    ctx.drawImage(sigImg, 64, 436, sw, sh);
+    ctx.drawImage(sigImg, centerX - sw / 2, 434, sw, sh);
   }
 
-  ctx.strokeStyle = "rgba(12, 23, 71, 0.28)";
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "rgba(12, 23, 71, 0.38)";
+  ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.moveTo(34, 514);
-  ctx.lineTo(320, 514);
+  ctx.moveTo(lineX1, 512);
+  ctx.lineTo(lineX2, 512);
   ctx.stroke();
 
   ctx.fillStyle = "#0a0f24";
   ctx.font = "800 21px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(data.signerName || "TB. Roy Fachroji Basuni", 34, 540);
+  ctx.fillText(signerName, centerX, 538);
+  ctx.textAlign = "left";
 
   // Right QR column
   const qx = W - 266;
