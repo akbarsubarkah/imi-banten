@@ -1,8 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, MapPin, CalendarDays, Banknote } from "lucide-react";
+import { ArrowUpRight, MapPin, CalendarDays } from "lucide-react";
 import { cn, formatDate, statusLabel } from "@/lib/utils";
-import { rupiah } from "@/lib/kis";
 import type { Article, Club, Athlete, Event } from "@prisma/client";
 
 export function NewsCard({ article, large = false, index }: { article: Article; large?: boolean; index?: number }) {
@@ -73,8 +72,8 @@ export function EventCard({ event, compact = false }: { event: Event; compact?: 
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.16em] text-red">{event.category}</span>
           <span className="h-1 w-1 rounded-full bg-white/25" />
-          <span className={cn("font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em]", event.registrationOpen ? "text-emerald-300" : "text-white/40")}>
-            {event.registrationOpen ? "Pendaftaran dibuka" : statusLabel(event.status)}
+          <span className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] text-white/40">
+            {statusLabel(event.status)}
           </span>
         </div>
         <h3 className="mt-2 font-[family-name:var(--font-display)] text-[19px] font-700 leading-snug tracking-[-0.02em] text-white group-hover:text-white/85">
@@ -83,12 +82,6 @@ export function EventCard({ event, compact = false }: { event: Event; compact?: 
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-white/40">
           <span className="inline-flex items-center gap-1.5"><MapPin className="h-3 w-3" />{event.location}</span>
           <span className="inline-flex items-center gap-1.5"><CalendarDays className="h-3 w-3" />{formatDate(event.startAt)}</span>
-          {event.registrationFee != null && (
-            <span className="inline-flex items-center gap-1.5 font-600 text-white/75">
-              <Banknote className="h-3.5 w-3.5 text-red" />
-              {event.registrationFee === 0 ? "Gratis" : `Biaya ${rupiah(event.registrationFee)}`}
-            </span>
-          )}
         </div>
       </div>
       <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-white/25 transition group-hover:text-red" />

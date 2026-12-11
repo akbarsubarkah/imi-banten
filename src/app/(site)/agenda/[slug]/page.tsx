@@ -10,19 +10,15 @@ import {
   Users,
   Trophy,
   ExternalLink,
-  Banknote,
   Check,
   Download,
   MessageCircle,
   Flag,
 } from "lucide-react";
 import { prisma } from "@/lib/db";
-import { getSettings } from "@/lib/site";
-import { KIS_BANK_DEFAULTS, rupiah } from "@/lib/kis";
 import { buildWaLink, formatWaDisplay } from "@/lib/partners";
 import { RichText } from "@/components/ui/rich-text";
 import { StatusPill } from "@/components/ui/badge";
-import { RegistrationForm } from "@/components/forms/forms";
 import { formatDate, formatTime } from "@/lib/utils";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -41,39 +37,6 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   const event = await prisma.event.findUnique({ where: { slug } });
   if (!event || !event.published) notFound();
 
-  const [openEvents, registrations, settings] = await Promise.all([
-    prisma.event.findMany({
-      where: { published: true, registrationOpen: true, startAt: { gte: new Date() } },
-      orderBy: { startAt: "asc" },
-      select: {
-        id: true,
-        title: true,
-        category: true,
-        registrationFee: true,
-        classes: true,
-        paymentBank: true,
-        paymentAccount: true,
-        paymentHolder: true,
-      },
-    }),
-    prisma.registration.count({ where: { eventId: event.id } }),
-    getSettings(),
-  ]);
-
-  const bank = {
-    name: event.paymentBank || settings.kis_bank_name || KIS_BANK_DEFAULTS.kis_bank_name,
-    account: event.paymentAccount || settings.kis_bank_account || KIS_BANK_DEFAULTS.kis_bank_account,
-    holder: event.paymentHolder || settings.kis_bank_holder || KIS_BANK_DEFAULTS.kis_bank_holder,
-    note: settings.kis_transfer_note ?? KIS_BANK_DEFAULTS.kis_transfer_note,
-  };
-
-  const feeLabel =
-    event.registrationFee == null
-      ? "Hubungi panitia"
-      : event.registrationFee === 0
-      ? "Gratis"
-      : rupiah(event.registrationFee);
-
   const classList = (event.classes ?? "")
     .split(",")
     .map((s) => s.trim())
@@ -89,7 +52,6 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
     { icon: Clock, label: "Waktu", value: `${formatTime(event.startAt)}${event.endAt ? ` – ${formatTime(event.endAt)}` : ""}` },
     { icon: MapPin, label: "Lokasi", value: event.address || event.location },
     { icon: Trophy, label: "Kategori", value: event.category },
-    { icon: Banknote, label: "Biaya pendaftaran", value: feeLabel },
     { icon: Users, label: "Kuota peserta", value: event.quota ? `${event.quota} peserta` : "Tidak dibatasi" },
     { icon: ExternalLink, label: "Penyelenggara", value: event.organizer },
     ...(event.contactPerson
@@ -116,14 +78,11 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <span className="bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-white">{event.category}</span>
             <StatusPill status={event.status} />
-            {event.registrationOpen && <span className="text-[11px] text-emerald-300">Pendaftaran dibuka</span>}
           </div>
           <h1 className="display mt-5 max-w-4xl text-[clamp(30px,4.6vw,58px)] leading-[0.96] text-white">{event.title}</h1>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-white/55">
             <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-red" />{formatDate(event.startAt, { withDay: true })}</span>
             <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-red" />{event.location}</span>
-            <span className="inline-flex items-center gap-2 font-600 text-white"><Banknote className="h-4 w-4 text-red" />Biaya: {feeLabel}</span>
-            <span className="inline-flex items-center gap-2"><Users className="h-4 w-4 text-red" />{registrations} pendaftar tercatat</span>
           </div>
         </div>
       </section>
@@ -181,13 +140,6 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
               </div>
             )}
 
-            {event.deadline && (
-              <div className="mt-8 border border-amber-400/25 bg-amber-400/[0.06] px-5 py-4">
-                <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-amber-300">Batas pendaftaran</p>
-                <p className="mt-1 text-[13.5px] text-white/80">{formatDate(event.deadline, { withDay: true })} · {formatTime(event.deadline)}</p>
-              </div>
-            )}
-
             <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6">
               {event.regulationUrl ? (
                 <a href={event.regulationUrl} download className="btn btn-outline">
@@ -205,53 +157,29 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
             </div>
           </div>
 
-          <aside>
+          <aside className="space-y-4">
             <div className="border border-white/10 bg-white/[0.02] p-6">
-              {event.registrationOpen ? (
-                <>
-                  <p className="eyebrow text-red">Pendaftaran peserta</p>
-                  <h2 className="mt-3 font-[family-name:var(--font-display)] text-[22px] font-700 leading-tight text-white">Daftar agenda ini</h2>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-white/45">
-                    Isi data peserta &amp; unggah bukti transfer. Anda akan menerima kode unik untuk melacak status pendaftaran.
-                  </p>
-                  <div className="mt-6">
-                    <RegistrationForm events={openEvents} defaultEventId={event.id} bank={bank} />
-                  </div>
-                </>
-              ) : (
-                <>
-                  <p className="eyebrow text-white/35">Pendaftaran</p>
-                  <h2 className="mt-3 font-[family-name:var(--font-display)] text-[22px] font-700 leading-tight text-white">Pendaftaran belum dibuka</h2>
-                  <p className="mt-3 text-[13px] leading-relaxed text-white/50">
-                    Pantau halaman ini atau hubungi panitia untuk informasi jadwal pendaftaran agenda berikutnya.
-                  </p>
-                  {waPanitiaUrl ? (
-                    <a href={waPanitiaUrl} target="_blank" rel="noreferrer" className="btn mt-6 w-full !bg-emerald-600 hover:!bg-emerald-500">
-                      <MessageCircle className="h-3.5 w-3.5" /> Hubungi WA Panitia
-                    </a>
-                  ) : (
-                    <Link href="/kontak" className="btn btn-outline mt-6 w-full">Hubungi sekretariat</Link>
-                  )}
-                </>
-              )}
-            </div>
-
-            <div className="mt-4 border border-white/10 p-5">
-              <p className="eyebrow text-white/35">Kontak panitia</p>
+              <p className="eyebrow text-red">Informasi agenda</p>
+              <h2 className="mt-3 font-[family-name:var(--font-display)] text-[22px] font-700 leading-tight text-white">Kontak panitia</h2>
               {event.contactPerson && (
-                <p className="mt-2 text-[13px] font-600 text-white/85">{event.contactPerson}</p>
+                <p className="mt-3 text-[13.5px] font-600 text-white/85">{event.contactPerson}</p>
               )}
               {event.contactPhone && (
-                <p className="mt-0.5 font-[family-name:var(--font-display)] text-[14px] font-700 text-emerald-300">
+                <p className="mt-0.5 font-[family-name:var(--font-display)] text-[15px] font-700 text-emerald-300">
                   {formatWaDisplay(event.contactPhone)}
                 </p>
               )}
-              <p className="mt-2 text-[12px] leading-relaxed text-white/50">
-                Pertanyaan teknis mengenai agenda, kelas, atau scrutineering dapat disampaikan ke panitia atau sekretariat.
+              <p className="mt-3 text-[12.5px] leading-relaxed text-white/50">
+                Halaman ini menyajikan informasi resmi agenda kegiatan. Pertanyaan teknis mengenai kelas, regulasi, atau pelaksanaan dapat disampaikan langsung kepada panitia atau sekretariat.
               </p>
-              <Link href="/kontak" className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-600 uppercase tracking-[0.14em] text-red">
-                Kirim pesan ke sekretariat
-              </Link>
+              <div className="mt-6 flex flex-col gap-2.5">
+                {waPanitiaUrl && (
+                  <a href={waPanitiaUrl} target="_blank" rel="noreferrer" className="btn w-full !bg-emerald-600 hover:!bg-emerald-500">
+                    <MessageCircle className="h-3.5 w-3.5" /> Hubungi WA Panitia
+                  </a>
+                )}
+                <Link href="/kontak" className="btn btn-outline w-full">Tanya sekretariat</Link>
+              </div>
             </div>
           </aside>
         </div>
