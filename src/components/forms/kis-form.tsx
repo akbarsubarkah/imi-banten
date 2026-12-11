@@ -123,13 +123,13 @@ export function KisForm({ bank }: { bank: Bank }) {
           </div>
         </div>
 
-        <div className="flex justify-center overflow-x-auto py-2">
-          <div className="scale-[0.92] sm:scale-100">
+        <div className="flex h-[180px] items-center justify-center overflow-hidden sm:h-auto sm:py-2">
+          <div className="origin-center scale-[0.82] sm:scale-100">
             {cardSide === "front" ? <KisCardFront data={previewData} /> : <KisCardBack data={previewData} />}
           </div>
         </div>
         <p className="mt-2 text-center text-[11px] text-white/35">
-          Pratinjau diperbarui otomatis saat Anda mengisi formulir. Kartu dapat langsung dicetak seperti KTP (A4 / PVC CR80) setelah terbit.
+          Pratinjau diperbarui otomatis saat Anda mengisi formulir. Setelah terbit, kartu KIS dicetak oleh pengurus/admin Sekretariat IMI Banten.
         </p>
       </div>
 

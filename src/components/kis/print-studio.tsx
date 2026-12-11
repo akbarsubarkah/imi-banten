@@ -143,7 +143,7 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
 
       {/* Area lembar cetak */}
       <div
-        className={`print-sheet mx-auto w-fit rounded-sm bg-white p-8 shadow-2xl print:bg-transparent print:p-0 print:shadow-none ${
+        className={`print-sheet mx-auto w-fit max-w-full overflow-x-auto rounded-sm bg-white p-4 shadow-2xl sm:p-8 print:max-w-none print:overflow-visible print:bg-transparent print:p-0 print:shadow-none ${
           mode === "pvc" ? "is-pvc-mode" : ""
         }`}
       >

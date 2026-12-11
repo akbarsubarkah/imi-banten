@@ -324,8 +324,8 @@ export function AdminKisForm({
             </div>
           </div>
 
-          <div className="mt-4 flex justify-center overflow-x-auto py-3">
-            <div className="origin-center scale-[0.95]">
+          <div className="mt-4 flex h-[180px] items-center justify-center overflow-hidden sm:h-auto sm:py-3">
+            <div className="origin-center scale-[0.82] sm:scale-[0.95]">
               {side === "front" ? <KisCardFront data={previewData} /> : <KisCardBack data={previewData} />}
             </div>
           </div>
