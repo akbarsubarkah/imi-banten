@@ -58,8 +58,6 @@ export function SiteHeader({ officeHours, phone, email, socials }: Props) {
               Federasi Olahraga Otomotif · Provinsi Banten
             </div>
             <div className="flex items-center gap-5 font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.16em] text-white/60">
-              <span>{officeHours}</span>
-              <span className="h-3 w-px bg-white/15" />
               <a href={`mailto:${email}`} className="transition hover:text-white">{email}</a>
               <span className="h-3 w-px bg-white/15" />
               <div className="flex items-center gap-2.5">
