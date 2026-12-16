@@ -49,7 +49,7 @@ export const PAYMENT_STATUS_LABEL: Record<string, string> = {
   ditolak: "Bukti ditolak",
 };
 
-export const BLOOD_TYPES = ["A", "B", "AB", "O", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] as const;
+export const BLOOD_TYPES = ["-", "A", "B", "AB", "O", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] as const;
 
 export const GENDERS = ["Laki-laki", "Perempuan"] as const;
 

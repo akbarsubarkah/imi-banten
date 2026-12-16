@@ -176,7 +176,7 @@ export function AdminKisForm({
           <div>
             <label htmlFor="bloodType" className="admin-label">Golongan darah</label>
             <select id="bloodType" name="bloodType" value={bloodType} onChange={(e) => setBloodType(e.target.value)} className="admin-input">
-              {BLOOD_TYPES.map((b) => <option key={b} value={b}>{b}</option>)}
+              {BLOOD_TYPES.map((b) => <option key={b} value={b}>{b === "-" ? "- (Tidak tahu)" : b}</option>)}
             </select>
           </div>
 

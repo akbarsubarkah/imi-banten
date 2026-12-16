@@ -240,7 +240,7 @@ export function KisForm({ bank }: { bank: Bank }) {
           <label htmlFor="bloodType" className="field-label">Golongan darah <span className="text-red">*</span></label>
           <select id="bloodType" name="bloodType" value={bloodType} onChange={(e) => setBloodType(e.target.value)} className="field">
             {BLOOD_TYPES.map((b) => (
-              <option key={b} value={b}>{b}</option>
+              <option key={b} value={b}>{b === "-" ? "- (Tidak tahu)" : b}</option>
             ))}
           </select>
         </div>
