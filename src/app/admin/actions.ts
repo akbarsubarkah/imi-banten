@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { headers } from "next/headers";
 import { saveUpload as saveUploadFile } from "@/lib/upload";
 import { Prisma } from "@prisma/client";
@@ -607,6 +607,7 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
     await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
   }
   await logAudit({ userId: user.id, userName: user.name, action: "update", entity: "settings", detail: `Memperbarui ${entries.length} pengaturan situs` });
+  revalidateTag("site-settings");
   revalidatePath("/", "layout");
   revalidatePath("/admin/pengaturan");
   return { ok: true, message: "Pengaturan tersimpan dan langsung diterapkan pada situs." };

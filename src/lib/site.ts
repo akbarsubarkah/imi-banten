@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { prisma } from "./db";
 
 export const DEFAULT_SETTINGS: Record<string, string> = {
@@ -43,16 +44,22 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
 
 export type SiteSettings = Record<string, string>;
 
-export const getSettings = cache(async (): Promise<SiteSettings> => {
-  try {
-    const rows = await prisma.setting.findMany();
-    const map: SiteSettings = { ...DEFAULT_SETTINGS };
-    for (const row of rows) map[row.key] = row.value;
-    return map;
-  } catch {
-    return { ...DEFAULT_SETTINGS };
-  }
-});
+const loadSettingsCached = unstable_cache(
+  async (): Promise<SiteSettings> => {
+    try {
+      const rows = await prisma.setting.findMany();
+      const map: SiteSettings = { ...DEFAULT_SETTINGS };
+      for (const row of rows) map[row.key] = row.value;
+      return map;
+    } catch {
+      return { ...DEFAULT_SETTINGS };
+    }
+  },
+  ["site-settings"],
+  { revalidate: 60, tags: ["site-settings"] }
+);
+
+export const getSettings = cache(async (): Promise<SiteSettings> => loadSettingsCached());
 
 export const NAV = [
   { href: "/profil", label: "Profil" },
