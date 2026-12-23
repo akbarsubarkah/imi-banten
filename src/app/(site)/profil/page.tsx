@@ -23,7 +23,7 @@ export default async function ProfilPage() {
     <>
       <PageHero
         eyebrow="Profil organisasi"
-        title={<>Federasi otomotif<br /><span className="outline-text">Provinsi Banten</span></>}
+        title={<>Ikatan Motor Indonesia<br /><span className="outline-text">Provinsi Banten</span></>}
         description={s.about_short}
         image="/img/profile-sejarah.jpg"
         crumbs={[{ label: "Profil" }]}

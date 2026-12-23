@@ -55,7 +55,7 @@ export function SiteHeader({ officeHours, phone, email, socials }: Props) {
           <div className="wrap flex h-9 items-center justify-between">
             <div className="flex items-center gap-2.5 font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.2em] text-white/70">
               <span className="h-1.5 w-1.5 bg-red pulse-dot" />
-              Federasi Olahraga Otomotif · Provinsi Banten
+              Ikatan Motor Indonesia · Provinsi Banten
             </div>
             <div className="flex items-center gap-5 font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.16em] text-white/60">
               <a href={`mailto:${email}`} className="transition hover:text-white">{email}</a>

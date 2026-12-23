@@ -6,7 +6,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   site_name: "Ikatan Motor Indonesia Provinsi Banten",
   site_short: "IMI Banten",
   tagline: "Membangun Prestasi, Mengembangkan Otomotif, Memajukan Banten",
-  hero_eyebrow: "Federasi Olahraga Otomotif · Provinsi Banten",
+  hero_eyebrow: "Ikatan Motor Indonesia · Provinsi Banten",
   hero_title: "Ikatan Motor Indonesia Provinsi Banten",
   hero_desc:
     "Rumah bagi klub, atlet, penyelenggara, dan pecinta otomotif di seluruh Banten.",

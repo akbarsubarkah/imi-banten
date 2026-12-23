@@ -32,6 +32,14 @@ async function main() {
     data: { value: "Ketua IMI Banten" },
   });
 
+  await prisma.setting.updateMany({
+    where: {
+      key: "hero_eyebrow",
+      value: "Federasi Olahraga Otomotif · Provinsi Banten",
+    },
+    data: { value: "Ikatan Motor Indonesia · Provinsi Banten" },
+  });
+
   // Pastikan pengaturan tiktok tersedia pada database yang sudah ter-seed
   await prisma.setting.upsert({
     where: { key: "tiktok" },
