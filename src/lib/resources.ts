@@ -89,7 +89,7 @@ export const RESOURCES: Resource[] = [
     fields: [
       { name: "title", label: "Nama agenda", type: "text", required: true, span: 2 },
       { name: "slug", label: "Slug URL", type: "text", help: "Dibuat otomatis dari nama agenda bila dikosongkan." },
-      { name: "category", label: "Kategori", type: "select", options: ["Kejuaraan", "Balap Motor", "Balap Mobil", "Drag Race", "Drag Bike", "Motocross", "Karting", "Off-road", "Kegiatan"], required: true },
+      { name: "category", label: "Kategori", type: "select", options: ["Kejuaraan", "Balap Motor", "Balap Mobil", "Drag Race", "Drag Bike", "Motocross", "Karting", "Off-road", "Mobility", "Agenda Kerja Bidang", "Agenda Kerja Komisi", "Kegiatan"], required: true },
       { name: "description", label: "Deskripsi agenda", type: "richtext", rows: 8, required: true, span: 2 },
       { name: "cover", label: "Gambar poster / banner", type: "image", span: 2 },
       { name: "location", label: "Lokasi singkat (sirkuit / kota)", type: "text", required: true },
@@ -223,7 +223,7 @@ export const RESOURCES: Resource[] = [
     fields: [
       { name: "title", label: "Nama kejuaraan", type: "text", required: true, span: 2 },
       { name: "slug", label: "Slug URL", type: "text" },
-      { name: "category", label: "Kategori", type: "select", required: true, options: ["Balap Motor", "Balap Mobil", "Karting", "Drag Race", "Motocross", "Off-road"] },
+      { name: "category", label: "Kategori", type: "select", required: true, options: ["Balap Motor", "Drag Bike", "Motocross", "Komisi Motor", "Balap Mobil", "Karting", "Drag Race", "Off-road", "Rally", "Slalom", "Drifting", "Komisi Mobil"] },
       { name: "location", label: "Lokasi", type: "text", required: true },
       { name: "date", label: "Tanggal", type: "datetime", required: true },
       { name: "cover", label: "Gambar", type: "image", span: 2 },

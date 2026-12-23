@@ -103,5 +103,103 @@ export const EVENT_CATEGORIES = [
   "Motocross",
   "Karting",
   "Off-road",
+  "Mobility",
+  "Agenda Kerja Bidang",
+  "Agenda Kerja Komisi",
   "Kegiatan",
 ];
+
+export const WORK_AGENDAS = [
+  {
+    code: "01",
+    group: "Bidang",
+    title: "Bidang Organisasi",
+    focus: "Konsolidasi 8 Pengcab Kabupaten/Kota, verifikasi keanggotaan klub, serta tata kelola administrasi organisasi.",
+  },
+  {
+    code: "02",
+    group: "Bidang",
+    title: "Bidang Olahraga Sepeda Motor",
+    focus: "Penyelenggaraan Kejurda Road Race, Drag Bike, Motocross, Grasstrack, dan pembinaan pembalap roda dua.",
+  },
+  {
+    code: "03",
+    group: "Bidang",
+    title: "Bidang Olahraga Mobil",
+    focus: "Kalender kejuaraan Balap Mobil, Drag Race, Karting, Slalom, Drifting, dan Off-road/Rally tingkat daerah.",
+  },
+  {
+    code: "04",
+    group: "Bidang",
+    title: "Bidang Wisata & Sport Tourism (Mobility)",
+    focus: "Touring resmi klub, jambore otomotif, kampanye keselamatan berkendara (safety riding/driving), dan event wisata daerah.",
+  },
+  {
+    code: "05",
+    group: "Bidang",
+    title: "Bidang Teknik & Keselamatan",
+    focus: "Standarisasi scrutineering kendaraan, inspeksi kelayakan sirkuit, serta pelatihan petugas keselamatan lintasan.",
+  },
+  {
+    code: "06",
+    group: "Bidang",
+    title: "Bidang Pembinaan Atlet & Usia Dini",
+    focus: "Seleksi atlet PON/Pra-PON, akademi balap usia dini, dan pemantauan prestasi pembalap Banten di level nasional.",
+  },
+  {
+    code: "07",
+    group: "Bidang",
+    title: "Bidang Hukum & Regulasi",
+    focus: "Harmonisasi peraturan lomba (PNOKB/PPK), perizinan rekomendasi event, dan pendampingan hukum olahraga bermotor.",
+  },
+  {
+    code: "08",
+    group: "Bidang",
+    title: "Bidang Media, Humas & Kemitraan",
+    focus: "Publikasi resmi portal digital, kemitraan Open Sponsor & UMKM, serta dokumentasi seluruh kegiatan IMI Banten.",
+  },
+  {
+    code: "K1",
+    group: "Komisi",
+    title: "Komisi Olahraga Sepeda Motor",
+    focus: "Komisi teknis Road Race, Drag Bike, Motocross, Supermoto, dan Adventure Trail/Enduro.",
+  },
+  {
+    code: "K2",
+    group: "Komisi",
+    title: "Komisi Olahraga Mobil",
+    focus: "Komisi teknis Touring/Balap Mobil, Drag Race, Karting, Slalom, Drifting, Rally, dan Speed/Adventure Off-road.",
+  },
+];
+
+export const HASIL_MOTOR_CATEGORIES = [
+  "Komisi Motor",
+  "Balap Motor",
+  "Drag Bike",
+  "Motocross",
+  "Grass Track",
+  "Supermoto",
+  "Adventure Trail",
+];
+
+export const HASIL_MOBIL_CATEGORIES = [
+  "Komisi Mobil",
+  "Balap Mobil",
+  "Drag Race",
+  "Karting",
+  "Off-road",
+  "Rally",
+  "Slalom",
+  "Drifting",
+];
+
+export function getHasilBidang(category: string): "motor" | "mobil" | "lainnya" {
+  const c = category.toLowerCase();
+  if (c.includes("motor") || c.includes("motocross") || c.includes("drag bike") || c.includes("grass") || c.includes("supermoto") || c.includes("trail")) {
+    return "motor";
+  }
+  if (c.includes("mobil") || c.includes("karting") || c.includes("drag race") || c.includes("off-road") || c.includes("rally") || c.includes("slalom") || c.includes("drift")) {
+    return "mobil";
+  }
+  return "lainnya";
+}

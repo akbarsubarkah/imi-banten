@@ -123,6 +123,30 @@ async function main() {
     });
   }
 
+  // Pastikan agenda Mobility tersedia pada kalender agenda
+  await prisma.event.upsert({
+    where: { slug: "banten-mobility-touring-safety-2027" },
+    update: {},
+    create: {
+      slug: "banten-mobility-touring-safety-2027",
+      title: "IMI Banten Mobility Touring & Safety Campaign 2027",
+      category: "Mobility",
+      description:
+        "Agenda kegiatan Mobility dan Sport Tourism IMI Banten yang melibatkan klub motor dan mobil dari 8 kabupaten/kota untuk kampanye keselamatan berkendara serta promosi wisata daerah.",
+      cover: "/img/hero-event.jpg",
+      location: "Serang – Anyer, Banten",
+      address: "Titik Start Sekretariat IMI Banten — Finish Pantai Anyer",
+      startAt: new Date("2027-03-14T07:00:00+07:00"),
+      endAt: new Date("2027-03-14T16:00:00+07:00"),
+      status: "akan-datang",
+      organizer: "Bidang Wisata & Sport Tourism (Mobility) IMI Banten",
+      registrationFee: 0,
+      quota: 250,
+      registrationOpen: false,
+      published: true,
+    },
+  });
+
   const userCount = await prisma.user.count();
   if (userCount > 0) {
     console.log(`[seed-if-empty] Database sudah memiliki ${userCount} pengguna — melewati seed awal.`);

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
-import { EVENT_CATEGORIES } from "@/lib/site";
+import { EVENT_CATEGORIES, WORK_AGENDAS } from "@/lib/site";
 import { PageHero } from "@/components/ui/page-hero";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { EventCalendar } from "@/components/site/calendar";
 import { EventCard } from "@/components/site/cards";
 import { FilterChips } from "@/components/site/filters";
@@ -88,6 +89,32 @@ export default async function AgendaPage({
           </div>
         </section>
       )}
+
+      <section id="agenda-kerja" className="border-t border-white/10 bg-ink-2 py-16 lg:py-20">
+        <div className="wrap">
+          <SectionHeading
+            index="02"
+            label="Program kerja"
+            title="Agenda kerja per bidang & komisi"
+            description="Fokus kegiatan operasional tiap bidang dan komisi teknis di lingkungan Pengurus Provinsi IMI Banten (termasuk sektor Mobility & Sport Tourism)."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {WORK_AGENDAS.map((item) => (
+              <div key={item.code} className="border border-white/10 bg-white/[0.02] p-5 transition hover:border-white/25">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.18em] text-red">
+                    {item.group} · {item.code}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-[family-name:var(--font-display)] text-[17px] font-700 text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">{item.focus}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
