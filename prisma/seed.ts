@@ -40,6 +40,7 @@ async function main() {
     instagram: "https://www.instagram.com/",
     facebook: "https://www.facebook.com/",
     youtube: "https://www.youtube.com/",
+    tiktok: "https://www.tiktok.com/",
     maps_query: "Banten, Indonesia",
     office_hours: "Senin–Jumat, 09.00–16.00 WIB",
     about_short:
@@ -441,21 +442,31 @@ Peserta wajib memakai perlengkapan keselamatan lengkap dan membawa lisensi yang 
 
   /* ------------------------------ STAFF ---------------------------------- */
   const staff = [
-    { name: "Nama Pengurus Satu", position: "Ketua Umum", bidang: "Pimpinan", order: 1 },
-    { name: "Nama Pengurus Dua", position: "Wakil Ketua", bidang: "Pimpinan", order: 2 },
-    { name: "Nama Pengurus Tiga", position: "Sekretaris", bidang: "Sekretariat", order: 3 },
-    { name: "Nama Pengurus Empat", position: "Bendahara", bidang: "Keuangan", order: 4 },
-    { name: "Nama Pengurus Lima", position: "Ketua Bidang Balap Motor", bidang: "Olahraga", order: 5 },
-    { name: "Nama Pengurus Enam", position: "Ketua Bidang Balap Mobil", bidang: "Olahraga", order: 6 },
-    { name: "Nama Pengurus Tujuh", position: "Ketua Bidang Karting", bidang: "Olahraga", order: 7 },
-    { name: "Nama Pengurus Delapan", position: "Ketua Bidang Off-road", bidang: "Olahraga", order: 8 },
-    { name: "Nama Pengurus Sembilan", position: "Hubungan Masyarakat", bidang: "Komunikasi", order: 9 },
+    { slug: "pengurus-1", name: "Nama Pengurus Satu", position: "Ketua Umum", bidang: "Pimpinan", order: 1 },
+    { slug: "pengurus-2", name: "Nama Pengurus Dua", position: "Wakil Ketua", bidang: "Pimpinan", order: 2 },
+    { slug: "pengurus-3", name: "Nama Pengurus Tiga", position: "Sekretaris", bidang: "Sekretariat", order: 3 },
+    { slug: "pengurus-4", name: "Nama Pengurus Empat", position: "Bendahara", bidang: "Keuangan", order: 4 },
+    { slug: "bidang-1-organisasi", name: "Pengurus Bidang 1", position: "Ketua Bidang Organisasi", bidang: "Bidang Organisasi", order: 5 },
+    { slug: "bidang-2-olahraga-motor", name: "Pengurus Bidang 2", position: "Ketua Bidang Olahraga Sepeda Motor", bidang: "Bidang Olahraga Sepeda Motor", order: 6 },
+    { slug: "bidang-3-olahraga-mobil", name: "Pengurus Bidang 3", position: "Ketua Bidang Olahraga Mobil", bidang: "Bidang Olahraga Mobil", order: 7 },
+    { slug: "bidang-4-sport-tourism", name: "Pengurus Bidang 4", position: "Ketua Bidang Wisata & Sport Tourism", bidang: "Bidang Wisata & Sport Tourism", order: 8 },
+    { slug: "bidang-5-teknik-keselamatan", name: "Pengurus Bidang 5", position: "Ketua Bidang Teknik & Keselamatan", bidang: "Bidang Teknik & Keselamatan", order: 9 },
+    { slug: "bidang-6-pembinaan-atlet", name: "Pengurus Bidang 6", position: "Ketua Bidang Pembinaan Atlet & Usia Dini", bidang: "Bidang Pembinaan Atlet & Usia Dini", order: 10 },
+    { slug: "bidang-7-hukum-regulasi", name: "Pengurus Bidang 7", position: "Ketua Bidang Hukum & Regulasi", bidang: "Bidang Hukum & Regulasi", order: 11 },
+    { slug: "bidang-8-media-humas", name: "Pengurus Bidang 8", position: "Ketua Bidang Media, Humas & Kemitraan", bidang: "Bidang Media, Humas & Kemitraan", order: 12 },
+    { slug: "pengcab-kab-lebak", name: "Pengurus Pengcab Lebak", position: "Ketua Pengcab Kabupaten Lebak", bidang: "Pengcab Kabupaten/Kota", order: 13 },
+    { slug: "pengcab-kab-pandeglang", name: "Pengurus Pengcab Pandeglang", position: "Ketua Pengcab Kabupaten Pandeglang", bidang: "Pengcab Kabupaten/Kota", order: 14 },
+    { slug: "pengcab-kab-serang", name: "Pengurus Pengcab Kab. Serang", position: "Ketua Pengcab Kabupaten Serang", bidang: "Pengcab Kabupaten/Kota", order: 15 },
+    { slug: "pengcab-kota-serang", name: "Pengurus Pengcab Kota Serang", position: "Ketua Pengcab Kota Serang", bidang: "Pengcab Kabupaten/Kota", order: 16 },
+    { slug: "pengcab-kota-cilegon", name: "Pengurus Pengcab Cilegon", position: "Ketua Pengcab Kota Cilegon", bidang: "Pengcab Kabupaten/Kota", order: 17 },
+    { slug: "pengcab-kab-tangerang", name: "Pengurus Pengcab Kab. Tangerang", position: "Ketua Pengcab Kabupaten Tangerang", bidang: "Pengcab Kabupaten/Kota", order: 18 },
+    { slug: "pengcab-kota-tangerang", name: "Pengurus Pengcab Kota Tangerang", position: "Ketua Pengcab Kota Tangerang", bidang: "Pengcab Kabupaten/Kota", order: 19 },
+    { slug: "pengcab-kota-tangerang-selatan", name: "Pengurus Pengcab Tangsel", position: "Ketua Pengcab Kota Tangerang Selatan", bidang: "Pengcab Kabupaten/Kota", order: 20 },
   ];
   for (const s of staff) {
     await prisma.staff.create({
       data: {
         ...s,
-        slug: `pengurus-${s.order}`,
         photo: null,
         period: "Periode kepengurusan menunggu penetapan",
         bio: "Profil pengurus belum tersedia. Data ini adalah placeholder yang dapat diubah melalui dashboard admin.",

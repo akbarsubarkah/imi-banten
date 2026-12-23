@@ -19,6 +19,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                 { name: "instagram" as const, href: settings.instagram },
                 { name: "facebook" as const, href: settings.facebook },
                 { name: "youtube" as const, href: settings.youtube },
+                { name: "tiktok" as const, href: settings.tiktok },
               ].map((s) => (
                 <a
                   key={s.name}

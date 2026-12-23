@@ -21,7 +21,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         officeHours={s.office_hours}
         phone={s.phone}
         email={s.email}
-        socials={{ instagram: s.instagram, facebook: s.facebook, youtube: s.youtube }}
+        socials={{ instagram: s.instagram, facebook: s.facebook, youtube: s.youtube, tiktok: s.tiktok }}
       />
       <main className="flex-1">{children}</main>
       <SiteFooter settings={s} />

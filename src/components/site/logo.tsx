@@ -23,7 +23,7 @@ export function Logo({ className, compact = false }: { className?: string; compa
   );
 }
 
-export function SocialIcon({ name, className }: { name: "instagram" | "facebook" | "youtube" | "x"; className?: string }) {
+export function SocialIcon({ name, className }: { name: "instagram" | "facebook" | "youtube" | "tiktok" | "x"; className?: string }) {
   const paths: Record<string, React.ReactNode> = {
     instagram: (
       <>
@@ -40,6 +40,9 @@ export function SocialIcon({ name, className }: { name: "instagram" | "facebook"
         <rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" strokeWidth="1.6" />
         <path d="M10.2 9.4 15 12l-4.8 2.6V9.4Z" fill="currentColor" />
       </>
+    ),
+    tiktok: (
+      <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.6-2.59 2.6 2.6 0 0 1 2.6-2.6c.27 0 .53.04.77.12V9.65a5.69 5.69 0 0 0-.77-.05A5.68 5.68 0 0 0 4.18 15.3 5.68 5.68 0 0 0 9.86 21a5.68 5.68 0 0 0 5.68-5.68V9.02a7.35 7.35 0 0 0 4.28 1.37V7.3a4.28 4.28 0 0 1-3.22-1.48Z" fill="currentColor" />
     ),
     x: (
       <path d="M4 4h4.2l4 5.4L16.6 4H20l-6.1 7.4L20.4 20h-4.2l-4.3-5.8L7.2 20H4l6.4-7.8L4 4Z" fill="currentColor" />

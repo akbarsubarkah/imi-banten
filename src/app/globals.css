@@ -755,7 +755,6 @@ select.field option { background: #101214; color: #fff; }
 .kis-ktp-sign-name {
   margin: 0;
   padding: 0.55mm 2.2mm 0;
-  border-top: 0.22mm solid rgba(12, 23, 71, 0.38);
   font-family: var(--font-display);
   font-size: 1.75mm;
   font-weight: 800;

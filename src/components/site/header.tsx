@@ -12,7 +12,7 @@ type Props = {
   officeHours: string;
   phone: string;
   email: string;
-  socials: { instagram: string; facebook: string; youtube: string };
+  socials: { instagram: string; facebook: string; youtube: string; tiktok: string };
 };
 
 export function SiteHeader({ officeHours, phone, email, socials }: Props) {
@@ -64,6 +64,7 @@ export function SiteHeader({ officeHours, phone, email, socials }: Props) {
                 <a href={socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="transition hover:text-white"><SocialIcon name="instagram" /></a>
                 <a href={socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="transition hover:text-white"><SocialIcon name="facebook" /></a>
                 <a href={socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" className="transition hover:text-white"><SocialIcon name="youtube" /></a>
+                <a href={socials.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok" className="transition hover:text-white"><SocialIcon name="tiktok" /></a>
               </div>
             </div>
           </div>

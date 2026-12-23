@@ -32,6 +32,46 @@ async function main() {
     data: { value: "Ketua IMI Banten" },
   });
 
+  // Pastikan pengaturan tiktok tersedia pada database yang sudah ter-seed
+  await prisma.setting.upsert({
+    where: { key: "tiktok" },
+    update: {},
+    create: { key: "tiktok", value: "https://www.tiktok.com/" },
+  });
+
+  // Pastikan pengurus 8 bidang & 8 pengcab kabupaten/kota tersedia
+  const ensureStaff = [
+    { slug: "bidang-1-organisasi", name: "Pengurus Bidang 1", position: "Ketua Bidang Organisasi", bidang: "Bidang Organisasi", order: 5 },
+    { slug: "bidang-2-olahraga-motor", name: "Pengurus Bidang 2", position: "Ketua Bidang Olahraga Sepeda Motor", bidang: "Bidang Olahraga Sepeda Motor", order: 6 },
+    { slug: "bidang-3-olahraga-mobil", name: "Pengurus Bidang 3", position: "Ketua Bidang Olahraga Mobil", bidang: "Bidang Olahraga Mobil", order: 7 },
+    { slug: "bidang-4-sport-tourism", name: "Pengurus Bidang 4", position: "Ketua Bidang Wisata & Sport Tourism", bidang: "Bidang Wisata & Sport Tourism", order: 8 },
+    { slug: "bidang-5-teknik-keselamatan", name: "Pengurus Bidang 5", position: "Ketua Bidang Teknik & Keselamatan", bidang: "Bidang Teknik & Keselamatan", order: 9 },
+    { slug: "bidang-6-pembinaan-atlet", name: "Pengurus Bidang 6", position: "Ketua Bidang Pembinaan Atlet & Usia Dini", bidang: "Bidang Pembinaan Atlet & Usia Dini", order: 10 },
+    { slug: "bidang-7-hukum-regulasi", name: "Pengurus Bidang 7", position: "Ketua Bidang Hukum & Regulasi", bidang: "Bidang Hukum & Regulasi", order: 11 },
+    { slug: "bidang-8-media-humas", name: "Pengurus Bidang 8", position: "Ketua Bidang Media, Humas & Kemitraan", bidang: "Bidang Media, Humas & Kemitraan", order: 12 },
+    { slug: "pengcab-kab-lebak", name: "Pengurus Pengcab Lebak", position: "Ketua Pengcab Kabupaten Lebak", bidang: "Pengcab Kabupaten/Kota", order: 13 },
+    { slug: "pengcab-kab-pandeglang", name: "Pengurus Pengcab Pandeglang", position: "Ketua Pengcab Kabupaten Pandeglang", bidang: "Pengcab Kabupaten/Kota", order: 14 },
+    { slug: "pengcab-kab-serang", name: "Pengurus Pengcab Kab. Serang", position: "Ketua Pengcab Kabupaten Serang", bidang: "Pengcab Kabupaten/Kota", order: 15 },
+    { slug: "pengcab-kota-serang", name: "Pengurus Pengcab Kota Serang", position: "Ketua Pengcab Kota Serang", bidang: "Pengcab Kabupaten/Kota", order: 16 },
+    { slug: "pengcab-kota-cilegon", name: "Pengurus Pengcab Cilegon", position: "Ketua Pengcab Kota Cilegon", bidang: "Pengcab Kabupaten/Kota", order: 17 },
+    { slug: "pengcab-kab-tangerang", name: "Pengurus Pengcab Kab. Tangerang", position: "Ketua Pengcab Kabupaten Tangerang", bidang: "Pengcab Kabupaten/Kota", order: 18 },
+    { slug: "pengcab-kota-tangerang", name: "Pengurus Pengcab Kota Tangerang", position: "Ketua Pengcab Kota Tangerang", bidang: "Pengcab Kabupaten/Kota", order: 19 },
+    { slug: "pengcab-kota-tangerang-selatan", name: "Pengurus Pengcab Tangsel", position: "Ketua Pengcab Kota Tangerang Selatan", bidang: "Pengcab Kabupaten/Kota", order: 20 },
+  ];
+  for (const s of ensureStaff) {
+    await prisma.staff.upsert({
+      where: { slug: s.slug },
+      update: {},
+      create: {
+        ...s,
+        photo: null,
+        period: "Periode kepengurusan menunggu penetapan",
+        bio: "Profil pengurus belum tersedia. Data ini adalah placeholder yang dapat diubah melalui dashboard admin.",
+        published: true,
+      },
+    });
+  }
+
   const userCount = await prisma.user.count();
   if (userCount > 0) {
     console.log(`[seed-if-empty] Database sudah memiliki ${userCount} pengguna — melewati seed awal.`);

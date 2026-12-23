@@ -57,6 +57,7 @@ const GROUPS: { title: string; fields: { key: string; label: string; type?: "tex
       { key: "instagram", label: "Instagram URL" },
       { key: "facebook", label: "Facebook URL" },
       { key: "youtube", label: "YouTube URL" },
+      { key: "tiktok", label: "TikTok URL" },
       { key: "placeholder_notice", label: "Catatan data contoh (footer)", type: "textarea" },
     ],
   },

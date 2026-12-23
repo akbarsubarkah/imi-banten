@@ -341,9 +341,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.font = "700 18px 'Segoe UI', Arial, sans-serif";
   const titleW = ctx.measureText(signerTitle).width;
   const lineW = Math.max(nameW, titleW, 220) + 32;
-  const lineX1 = 34;
-  const lineX2 = lineX1 + lineW;
-  const centerX = lineX1 + lineW / 2;
+  const centerX = 34 + lineW / 2;
 
   ctx.textAlign = "center";
   ctx.fillStyle = "#475569";
@@ -359,13 +357,6 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
     const sw = (sigImg.width / sigImg.height) * sh;
     ctx.drawImage(sigImg, centerX - sw / 2, 434, sw, sh);
   }
-
-  ctx.strokeStyle = "rgba(12, 23, 71, 0.38)";
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(lineX1, 512);
-  ctx.lineTo(lineX2, 512);
-  ctx.stroke();
 
   ctx.fillStyle = "#0a0f24";
   ctx.font = "800 21px 'Segoe UI', Arial, sans-serif";

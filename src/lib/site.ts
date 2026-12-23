@@ -18,6 +18,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   instagram: "https://www.instagram.com/",
   facebook: "https://www.facebook.com/",
   youtube: "https://www.youtube.com/",
+  tiktok: "https://www.tiktok.com/",
   maps_query: "Banten, Indonesia",
   office_hours: "Senin–Jumat, 09.00–16.00 WIB",
   about_short:
