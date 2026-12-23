@@ -1,4 +1,6 @@
-// Tabel biaya KIS Banten 2026 (sumber: TABEL BIAYA KIS BANTEN - 2026)
+// Tabel biaya KIS Banten 2027
+export const KIS_ACTIVE_YEAR = 2027;
+
 export type KisGroup = "Mobil" | "Motor";
 
 export type KisCategory = { code: string; label: string; group: KisGroup; price: number };
@@ -24,6 +26,13 @@ export const KIS_CATEGORIES: KisCategory[] = [
 
 export function findKisCategory(code: string) {
   return KIS_CATEGORIES.find((c) => c.code === code);
+}
+
+export function kisTypeCode(category?: string | null): string {
+  const raw = (category ?? "").trim().toUpperCase();
+  if (!raw) return "UMUM";
+  const prefix = raw.split(/\s+/)[0] ?? "UMUM";
+  return prefix.replace(/[^A-Z0-9]/g, "") || "UMUM";
 }
 
 export const KIS_BANK_DEFAULTS = {

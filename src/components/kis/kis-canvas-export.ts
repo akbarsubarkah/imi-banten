@@ -1,7 +1,7 @@
 "use client";
 
 import type { KisCardData } from "./kis-card";
-import { findKisCategory, formatNik, formatTtl } from "@/lib/kis";
+import { KIS_ACTIVE_YEAR, findKisCategory, formatNik, formatTtl } from "@/lib/kis";
 import { formatDate } from "@/lib/utils";
 
 // ISO/IEC 7810 ID-1 (CR80): 85.6 × 54 mm @ 300 DPI = 1011 × 638 px
@@ -102,7 +102,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
 
   const cat = data.category ? findKisCategory(data.category) : undefined;
   const issuedAt = data.issuedAt ? new Date(data.issuedAt) : new Date();
-  const validUntil = data.validUntil ? new Date(data.validUntil) : new Date(issuedAt.getFullYear(), 11, 31);
+  const validUntil = data.validUntil ? new Date(data.validUntil) : new Date(Math.max(issuedAt.getFullYear(), KIS_ACTIVE_YEAR), 11, 31);
   const group = cat?.group ?? (data.category?.startsWith("C") ? "Motor" : "Mobil");
 
   ctx.save();

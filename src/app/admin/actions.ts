@@ -11,6 +11,7 @@ import { createSession, destroySession, getCurrentUser, hashPassword, requireUse
 import { logAudit } from "@/lib/audit";
 import { rateLimit } from "@/lib/rate-limit";
 import { getResource } from "@/lib/resources";
+import { KIS_ACTIVE_YEAR, kisTypeCode } from "@/lib/kis";
 import { makeCode, slugifyId } from "@/lib/utils";
 
 export type ActionState = { ok: boolean; message: string; errors?: Record<string, string> };
@@ -251,9 +252,10 @@ export async function quickStatusAction(formData: FormData) {
 
 
 /* ----------------------------- pengajuan KIS ----------------------------- */
-async function nextKisNumber() {
-  const year = new Date().getFullYear();
-  const prefix = `KIS-BTN-${year}-`;
+async function nextKisNumber(category?: string | null) {
+  const year = Math.max(new Date().getFullYear(), KIS_ACTIVE_YEAR);
+  const typeCode = kisTypeCode(category);
+  const prefix = `KIS-BTN-${year}-${typeCode}-`;
   const existing = await prisma.registration.findMany({
     where: { kisNumber: { startsWith: prefix } },
     select: { kisNumber: true },
@@ -317,7 +319,7 @@ export async function createKisByAdmin(_prev: ActionState, formData: FormData): 
     photoUrl = await saveUploadFile(photoFile, `foto-${code}`);
   }
 
-  const kisNumber = issueNow ? await nextKisNumber() : null;
+  const kisNumber = issueNow ? await nextKisNumber(categoryCode) : null;
 
   const created = await prisma.registration.create({
     data: {
@@ -426,7 +428,7 @@ export async function updateKisByAdmin(_prev: ActionState, formData: FormData): 
   let status = existing.status;
 
   if (issueNow && !kisNumber) {
-    kisNumber = await nextKisNumber();
+    kisNumber = await nextKisNumber(categoryCode);
     paymentStatus = "terverifikasi";
     paidAt = paidAt ?? new Date();
     status = "disetujui";
@@ -520,7 +522,7 @@ export async function issueKisNumber(formData: FormData) {
   if (!reg) redirect("/admin/kis");
   if (reg.paymentStatus !== "terverifikasi") redirect("/admin/kis?needpay=1");
 
-  const number = await nextKisNumber();
+  const number = await nextKisNumber(reg.category);
 
   await prisma.registration.update({
     where: { id },
