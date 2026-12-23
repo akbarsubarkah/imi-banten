@@ -78,7 +78,7 @@ export function ResourceForm({ resource, id, values, relationOptions, canDelete 
               onClick={(e) => {
                 if (!window.confirm("Hapus data ini secara permanen?")) e.preventDefault();
               }}
-              className="flex items-center gap-1.5 border border-red/30 px-3 py-2.5 text-[11px] uppercase tracking-[0.1em] text-red transition hover:bg-red hover:text-white"
+              className="flex items-center gap-1.5 border border-red/30 px-3 py-2.5 text-[11px] uppercase tracking-[0.1em] text-red transition hover:bg-red hover:text-ink"
             >
               <Trash2 className="h-3.5 w-3.5" /> Hapus
             </button>
@@ -143,7 +143,7 @@ function FieldInput({
     case "switch":
       return (
         <label className="flex cursor-pointer items-center gap-2.5 py-2">
-          <input type="checkbox" name={field.name} defaultChecked={Boolean(value)} className="h-4 w-4 accent-[#e10600]" />
+          <input type="checkbox" name={field.name} defaultChecked={Boolean(value)} className="h-4 w-4 accent-[#f5e400]" />
           <span className="text-[11.5px] text-white/50">Aktifkan</span>
         </label>
       );
@@ -224,7 +224,7 @@ function MultiSelectInput({
               <span
                 className={cn(
                   "grid h-3.5 w-3.5 shrink-0 place-items-center border",
-                  active ? "border-red bg-red text-white" : "border-white/25 bg-black/30"
+                  active ? "border-red bg-red text-ink" : "border-white/25 bg-black/30"
                 )}
               >
                 {active && <Check className="h-2.5 w-2.5" />}

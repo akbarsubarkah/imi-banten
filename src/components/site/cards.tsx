@@ -17,7 +17,7 @@ export function NewsCard({ article, large = false, index }: { article: Article; 
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
         <div className="absolute left-0 top-0 flex items-center gap-0">
-          <span className="bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-white">
+          <span className="bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-ink">
             {article.category}
           </span>
           {index !== undefined && (

@@ -240,7 +240,7 @@ export default async function HomePage() {
               <Link href={`/berita/${lead.slug}`} className="group card-hover">
                 <div className="relative aspect-[16/10] overflow-hidden bg-ink-3">
                   <Image src={lead.cover ?? "/img/news-1.jpg"} alt={lead.title} fill sizes="(max-width: 1024px) 100vw, 55vw" className="zoom object-cover" />
-                  <span className="absolute left-0 top-0 bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-white">
+                  <span className="absolute left-0 top-0 bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-ink">
                     {lead.category}
                   </span>
                 </div>
@@ -458,7 +458,7 @@ export default async function HomePage() {
       </section>
 
       {/* ============================== CTA =============================== */}
-      <section className="relative overflow-hidden bg-red">
+      <section className="relative overflow-hidden bg-[#181058]">
         <div className="absolute inset-0 opacity-15" aria-hidden="true">
           <svg viewBox="0 0 1200 300" className="h-full w-full" preserveAspectRatio="none">
             <path d="M0 260 L1200 40" stroke="#fff" strokeWidth="2" />
@@ -468,14 +468,14 @@ export default async function HomePage() {
         </div>
         <div className="wrap relative flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
           <div>
-            <p className="eyebrow text-white/70">Layanan digital</p>
+            <p className="eyebrow text-red">Layanan digital</p>
             <h2 className="display mt-3 text-[34px] text-white sm:text-[46px]">Siap turun ke lintasan?</h2>
             <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-white/75">
               Ajukan Kartu Izin Start (KIS), ikuti agenda kejuaraan berikutnya, atau kolaborasi sebagai sponsor &amp; UMKM — seluruh proses tercatat dan dapat dilacak.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/kis" className="btn btn-lg !bg-white !text-ink hover:!bg-ink hover:!text-white">
+            <Link href="/kis" className="btn btn-lg">
               Buat Kartu KIS <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

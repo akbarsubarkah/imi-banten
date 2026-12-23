@@ -76,7 +76,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
             <ArrowLeft className="h-3.5 w-3.5" /> Semua agenda
           </Link>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <span className="bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-white">{event.category}</span>
+            <span className="bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-ink">{event.category}</span>
             <StatusPill status={event.status} />
           </div>
           <h1 className="display mt-5 max-w-4xl text-[clamp(30px,4.6vw,58px)] leading-[0.96] text-white">{event.title}</h1>

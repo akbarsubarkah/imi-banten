@@ -25,7 +25,7 @@ export default async function AdminHome() {
   ]);
 
   const totalRegs = statusGroups.reduce((a, b) => a + b._count._all, 0);
-  const statusColor: Record<string, string> = { baru: "#38bdf8", diproses: "#fbbf24", disetujui: "#34d399", ditolak: "#e10600" };
+  const statusColor: Record<string, string> = { baru: "#38bdf8", diproses: "#fbbf24", disetujui: "#34d399", ditolak: "#60a5fa" };
 
   const stats = [
     { label: "Berita", value: articles, icon: Newspaper, href: "/admin/berita", hint: "artikel tersimpan" },
@@ -176,7 +176,7 @@ export default async function AdminHome() {
               <div key={item.type} className="inline-flex border border-white/12">
                 <a
                   href={`/admin/export/${item.type}?format=pdf`}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] text-white/85 transition hover:bg-red hover:text-white"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] text-white/85 transition hover:bg-red hover:text-ink"
                 >
                   <Download className="h-3 w-3" /> {item.label} (PDF)
                 </a>

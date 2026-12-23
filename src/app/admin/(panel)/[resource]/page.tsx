@@ -119,7 +119,7 @@ export default async function ResourceListPage({
               <Link
                 key={s}
                 href={`/admin/${resource.key}?${new URLSearchParams({ ...(q ? { q } : {}), ...(status === s ? {} : { status: s }) }).toString()}`}
-                className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${status === s ? "border-red bg-red text-white" : "border-white/10 text-white/45 hover:border-white/30"}`}
+                className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${status === s ? "border-red bg-red text-ink" : "border-white/10 text-white/45 hover:border-white/30"}`}
               >
                 {s}
               </Link>

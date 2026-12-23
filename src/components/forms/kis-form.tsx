@@ -95,7 +95,7 @@ export function KisForm({ bank }: { bank: Bank }) {
               onClick={() => setCardSide("front")}
               className={`border px-2.5 py-1 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
                 cardSide === "front"
-                  ? "border-red bg-red text-white"
+                  ? "border-red bg-red text-ink"
                   : "border-white/15 text-white/50 hover:border-white/35 hover:text-white"
               }`}
             >
@@ -106,7 +106,7 @@ export function KisForm({ bank }: { bank: Bank }) {
               onClick={() => setCardSide("back")}
               className={`border px-2.5 py-1 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
                 cardSide === "back"
-                  ? "border-red bg-red text-white"
+                  ? "border-red bg-red text-ink"
                   : "border-white/15 text-white/50 hover:border-white/35 hover:text-white"
               }`}
             >
@@ -159,7 +159,7 @@ export function KisForm({ bank }: { bank: Bank }) {
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={onPhotoChange}
-                className="w-full border border-dashed border-white/15 bg-black/25 px-3 py-2.5 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
+                className="w-full border border-dashed border-white/15 bg-black/25 px-3 py-2.5 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-ink"
               />
               <p className="text-[11px] text-white/40">
                 Foto formal/setengah badan berlatar polos (JPG/PNG, maks. 8 MB). Akan dicetak di sisi kanan kartu KIS.
@@ -325,7 +325,7 @@ export function KisForm({ bank }: { bank: Bank }) {
 
         <div className="sm:col-span-2">
           <label className="flex cursor-pointer items-start gap-3 text-[12px] leading-relaxed text-white/55">
-            <input type="checkbox" name="consent" value="1" className="mt-0.5 h-4 w-4 shrink-0 accent-[#e10600]" />
+            <input type="checkbox" name="consent" value="1" className="mt-0.5 h-4 w-4 shrink-0 accent-[#f5e400]" />
             <span>
               Saya menyatakan data sesuai KTP adalah benar dan menyetujui penggunaannya untuk pembuatan Kartu Izin Start sesuai{" "}
               <Link href="/kebijakan-privasi" className="text-white underline decoration-white/30 underline-offset-2 hover:text-red">kebijakan privasi</Link>.
@@ -373,7 +373,7 @@ export function KisProofUploader({ code }: { code: string }) {
         name="proof"
         required
         accept="image/*,.pdf"
-        className="w-full border border-dashed border-white/15 bg-black/20 px-3 py-3 text-[12px] text-white/60 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
+        className="w-full border border-dashed border-white/15 bg-black/20 px-3 py-3 text-[12px] text-white/60 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-ink"
       />
       {proof.message && !proof.ok && <p className="text-[11px] text-red-2">{proof.message}</p>}
       <button type="submit" disabled={proofPending} className="btn w-full !py-3 text-[11px] disabled:opacity-60">

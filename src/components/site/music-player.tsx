@@ -239,7 +239,7 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
               className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10.5px] font-700 uppercase tracking-[0.14em] transition ${
                 skipLeft > 0
                   ? "cursor-not-allowed border-white/10 bg-white/5 text-white/50"
-                  : "touch-manipulation cursor-pointer border-white/25 bg-white/10 text-white hover:border-red hover:bg-red"
+                  : "touch-manipulation cursor-pointer border-white/25 bg-white/10 text-white hover:border-red hover:bg-red hover:text-ink"
               }`}
             >
               {skipLeft > 0 ? (
@@ -283,11 +283,11 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(225,6,0,0.22),transparent_62%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(245,228,0,0.2),transparent_62%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#e10600] to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#f5e400] to-transparent"
           />
 
           <div className="relative z-10 flex max-w-lg flex-col items-center">
@@ -306,7 +306,7 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
               className="display mt-2 text-[34px] leading-[1.02] tracking-tight text-white sm:text-[48px]"
             >
               IKATAN MOTOR INDONESIA
-              <span className="mt-1 block text-[#e10600]">PROVINSI BANTEN</span>
+              <span className="mt-1 block text-[#f5e400]">PROVINSI BANTEN</span>
             </h1>
 
             <p className="mt-4 max-w-md text-[13px] leading-relaxed text-white/60 sm:text-[14px]">
@@ -317,7 +317,7 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
               type="button"
               onClick={handleEnter}
               autoFocus
-              className="mt-7 inline-flex touch-manipulation cursor-pointer items-center justify-center gap-2.5 rounded-sm bg-[#e10600] px-7 py-3.5 font-sans text-[12.5px] font-bold uppercase tracking-[0.16em] text-white shadow-[0_10px_28px_rgba(225,6,0,0.35)] transition hover:bg-[#ff1e17] active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              className="mt-7 inline-flex touch-manipulation cursor-pointer items-center justify-center gap-2.5 rounded-sm bg-[#f5e400] px-7 py-3.5 font-sans text-[12.5px] font-bold uppercase tracking-[0.16em] text-ink shadow-[0_10px_28px_rgba(245,228,0,0.3)] transition hover:bg-[#ffe933] active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
               Masuk ke Portal <ArrowRight className="h-4 w-4" />
             </button>

@@ -130,7 +130,7 @@ export default async function LacakPage({ searchParams }: { searchParams: Promis
                       return (
                         <li key={s.key} className="relative flex gap-4 pb-6 last:pb-0">
                           {i < STEPS.length - 1 && <span className={`absolute left-[11px] top-6 h-full w-px ${done ? "bg-red/40" : "bg-white/10"}`} />}
-                          <span className={`relative z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full border ${done ? "border-red bg-red text-white" : "border-white/20 bg-ink text-white/30"}`}>
+                          <span className={`relative z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full border ${done ? "border-red bg-red text-ink" : "border-white/20 bg-ink text-white/30"}`}>
                             {done ? <Check className="h-3 w-3" /> : <CircleDot className="h-3 w-3" />}
                           </span>
                           <div className="pt-0.5">
@@ -294,7 +294,7 @@ export default async function LacakPage({ searchParams }: { searchParams: Promis
                       return (
                         <li key={s.key} className="relative flex gap-4 pb-6 last:pb-0">
                           {i < STEPS.length - 1 && <span className={`absolute left-[11px] top-6 h-full w-px ${done ? "bg-red/40" : "bg-white/10"}`} />}
-                          <span className={`relative z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full border ${done ? "border-red bg-red text-white" : "border-white/20 bg-ink text-white/30"}`}>
+                          <span className={`relative z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full border ${done ? "border-red bg-red text-ink" : "border-white/20 bg-ink text-white/30"}`}>
                             {done ? <Check className="h-3 w-3" /> : <CircleDot className="h-3 w-3" />}
                           </span>
                           <div className="pt-0.5">

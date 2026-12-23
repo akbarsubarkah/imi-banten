@@ -26,7 +26,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.name}
-                  className="grid h-9 w-9 place-items-center border border-white/12 text-white/55 transition hover:border-red hover:bg-red hover:text-white"
+                  className="grid h-9 w-9 place-items-center border border-white/12 text-white/55 transition hover:border-red hover:bg-red hover:text-ink"
                 >
                   <SocialIcon name={s.name} />
                 </a>

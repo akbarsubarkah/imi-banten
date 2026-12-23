@@ -125,7 +125,7 @@ export function AdminKisForm({
                 name="photo"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={onPhotoChange}
-                className="w-full border border-dashed border-white/15 bg-black/30 px-3 py-2 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
+                className="w-full border border-dashed border-white/15 bg-black/30 px-3 py-2 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-ink"
               />
               {state.errors?.photo && <p className="text-[11px] text-red-2">{state.errors.photo}</p>}
             </div>
@@ -243,7 +243,7 @@ export function AdminKisForm({
             value="1"
             checked={issueNow}
             onChange={(e) => setIssueNow(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-[#e10600]"
+            className="mt-0.5 h-4 w-4 accent-[#f5e400]"
           />
           <span>
             <strong>
@@ -268,7 +268,7 @@ export function AdminKisForm({
                   e.preventDefault();
                 }
               }}
-              className="inline-flex items-center justify-center gap-1.5 border border-red/35 px-4 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-red transition hover:bg-red hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 border border-red/35 px-4 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-red transition hover:bg-red hover:text-ink"
             >
               <Trash2 className="h-3.5 w-3.5" /> Hapus
             </button>
@@ -300,7 +300,7 @@ export function AdminKisForm({
                 type="button"
                 onClick={() => setSide("front")}
                 className={`border px-2 py-1 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.12em] ${
-                  side === "front" ? "border-red bg-red text-white" : "border-white/15 text-white/45"
+                  side === "front" ? "border-red bg-red text-ink" : "border-white/15 text-white/45"
                 }`}
               >
                 Depan
@@ -309,7 +309,7 @@ export function AdminKisForm({
                 type="button"
                 onClick={() => setSide("back")}
                 className={`border px-2 py-1 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.12em] ${
-                  side === "back" ? "border-red bg-red text-white" : "border-white/15 text-white/45"
+                  side === "back" ? "border-red bg-red text-ink" : "border-white/15 text-white/45"
                 }`}
               >
                 Belakang

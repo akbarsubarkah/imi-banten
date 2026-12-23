@@ -201,7 +201,7 @@ export function AdminShell({
                         </svg>
                         <span className="flex-1 truncate">{item.label}</span>
                         {count > 0 && (
-                          <span className="inline-flex min-w-[20px] items-center justify-center rounded-sm bg-red px-1.5 py-0.5 font-[family-name:var(--font-cond)] text-[10px] font-700 leading-none text-white">
+                          <span className="inline-flex min-w-[20px] items-center justify-center rounded-sm bg-red px-1.5 py-0.5 font-[family-name:var(--font-cond)] text-[10px] font-700 leading-none text-ink">
                             {count > 99 ? "99+" : count}
                           </span>
                         )}
@@ -257,7 +257,7 @@ export function AdminShell({
               >
                 <Bell className="h-4 w-4" strokeWidth={1.6} />
                 {notifs.total > 0 && (
-                  <span className="absolute -right-1.5 -top-1.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red px-1 font-[family-name:var(--font-cond)] text-[9.5px] font-700 leading-none text-white">
+                  <span className="absolute -right-1.5 -top-1.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red px-1 font-[family-name:var(--font-cond)] text-[9.5px] font-700 leading-none text-ink">
                     {notifs.total > 99 ? "99+" : notifs.total}
                   </span>
                 )}

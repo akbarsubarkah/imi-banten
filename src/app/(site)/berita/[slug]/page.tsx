@@ -72,7 +72,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_320px] lg:gap-16">
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-white">{article.category}</span>
+                <span className="bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-ink">{article.category}</span>
                 <time className="text-[11.5px] text-white/40" dateTime={published.toISOString()}>{formatDate(published, { withDay: true })}</time>
                 <span className="h-1 w-1 rounded-full bg-white/20" />
                 <span className="inline-flex items-center gap-1.5 text-[11.5px] text-white/40"><Eye className="h-3.5 w-3.5" />{article.views + 1}</span>
@@ -91,7 +91,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                     ["FB", `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`],
                     ["X", `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`],
                   ].map(([label, href]) => (
-                    <a key={label} href={href} target="_blank" rel="noreferrer" className="grid h-8 w-9 place-items-center border border-white/12 text-[10px] font-600 text-white/55 transition hover:border-red hover:bg-red hover:text-white">
+                    <a key={label} href={href} target="_blank" rel="noreferrer" className="grid h-8 w-9 place-items-center border border-white/12 text-[10px] font-600 text-white/55 transition hover:border-red hover:bg-red hover:text-ink">
                       {label}
                     </a>
                   ))}

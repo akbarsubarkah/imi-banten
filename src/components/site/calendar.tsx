@@ -75,7 +75,7 @@ export function EventCalendar({ events }: { events: CalEvent[] }) {
               onClick={() => setFilter(c)}
               className={cn(
                 "border px-2.5 py-1 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] transition",
-                filter === c ? "border-red bg-red text-white" : "border-white/12 text-white/50 hover:border-white/30 hover:text-white"
+                filter === c ? "border-red bg-red text-ink" : "border-white/12 text-white/50 hover:border-white/30 hover:text-white"
               )}
             >
               {c}

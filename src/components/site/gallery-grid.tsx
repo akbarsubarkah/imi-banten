@@ -38,7 +38,7 @@ export function GalleryGrid({ items }: { items: GalleryEntry[] }) {
             onClick={() => { setFilter(c); setActive(null); }}
             className={cn(
               "border px-4 py-2 font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.16em] transition",
-              filter === c ? "border-red bg-red text-white" : "border-white/12 text-white/55 hover:border-white/35 hover:text-white"
+              filter === c ? "border-red bg-red text-ink" : "border-white/12 text-white/55 hover:border-white/35 hover:text-white"
             )}
           >
             {c}

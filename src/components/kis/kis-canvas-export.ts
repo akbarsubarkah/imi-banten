@@ -114,9 +114,9 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   // Header
   ctx.fillStyle = "#0c1747";
   ctx.fillRect(0, 0, W, 126);
-  ctx.fillStyle = "#f5c800";
+  ctx.fillStyle = "#f5e400";
   ctx.fillRect(0, 126, W, 7);
-  ctx.fillStyle = "#e10600";
+  ctx.fillStyle = "#181058";
   ctx.fillRect(0, 133, W, 8);
 
   if (logoImg) {
@@ -134,10 +134,10 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillText("KARTU IZIN START (KIS)", 142, 100);
 
   // Group pill
-  ctx.fillStyle = group === "Motor" ? "#e10600" : "#f5c800";
+  ctx.fillStyle = group === "Motor" ? "#181058" : "#f5e400";
   roundRectPath(ctx, W - 166, 26, 132, 42, 8);
   ctx.fill();
-  ctx.fillStyle = group === "Motor" ? "#ffffff" : "#0c1747";
+  ctx.fillStyle = group === "Motor" ? "#f5e400" : "#0c1747";
   ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText(group.toUpperCase(), W - 100, 55);
@@ -162,7 +162,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   const catText = (cat?.label ?? data.category ?? "KIS").toUpperCase();
   ctx.font = "800 18px 'Segoe UI', Arial, sans-serif";
   const catW = Math.min(340, ctx.measureText(catText).width + 32);
-  ctx.fillStyle = "#e10600";
+  ctx.fillStyle = "#181058";
   roundRectPath(ctx, W - 34 - catW, 152, catW, 34, 6);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
@@ -236,7 +236,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = "#525d73";
   ctx.font = "700 16px 'Segoe UI', Arial, sans-serif";
   ctx.fillText("BERLAKU S.D.", px + pw / 2, py + ph + 28);
-  ctx.fillStyle = "#e10600";
+  ctx.fillStyle = "#181058";
   ctx.font = "900 24px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(formatDate(validUntil, { short: true }).toUpperCase(), px + pw / 2, py + ph + 56);
   ctx.textAlign = "left";
@@ -299,7 +299,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   // Header
   ctx.fillStyle = "#0c1747";
   ctx.fillRect(0, 0, W, 76);
-  ctx.fillStyle = "#e10600";
+  ctx.fillStyle = "#f5e400";
   ctx.fillRect(0, 76, W, 6);
 
   ctx.fillStyle = "#ffffff";

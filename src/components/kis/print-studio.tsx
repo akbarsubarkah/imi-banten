@@ -133,7 +133,7 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
               type="checkbox"
               checked={cropMarks}
               onChange={(e) => setCropMarks(e.target.checked)}
-              className="h-4 w-4 accent-[#e10600]"
+              className="h-4 w-4 accent-[#f5e400]"
             />
             <Scissors className="h-3.5 w-3.5 text-white/40" />
             Tampilkan tanda potong sudut (crop marks) untuk pemotongan rapi

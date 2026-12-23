@@ -38,7 +38,7 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
             <ArrowLeft className="h-3.5 w-3.5" /> Semua hasil
           </Link>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <span className="bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-white">{c.category}</span>
+            <span className="bg-red px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.16em] text-ink">{c.category}</span>
           </div>
           <h1 className="display mt-5 max-w-4xl text-[clamp(30px,4.6vw,56px)] leading-[0.96] text-white">{c.title}</h1>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-white/55">
@@ -83,7 +83,7 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
                 {c.entries.map((e) => (
                   <tr key={e.id} className="border-b border-white/6 last:border-0 hover:bg-white/[0.02]">
                     <td className="px-4 py-3.5">
-                      <span className={`grid h-7 w-7 place-items-center font-[family-name:var(--font-display)] text-[12px] font-700 ${e.position <= 3 ? "bg-red text-white" : "bg-white/8 text-white/70"}`}>{e.position}</span>
+                      <span className={`grid h-7 w-7 place-items-center font-[family-name:var(--font-display)] text-[12px] font-700 ${e.position <= 3 ? "bg-red text-ink" : "bg-white/8 text-white/70"}`}>{e.position}</span>
                     </td>
                     <td className="px-4 py-3.5 text-[13px] text-white/85">{e.name}</td>
                     <td className="px-4 py-3.5 text-[12.5px] text-white/45">{e.club ?? "—"}</td>

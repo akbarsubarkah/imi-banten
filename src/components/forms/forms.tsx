@@ -39,7 +39,7 @@ function Consent({ error }: { error?: string }) {
   return (
     <div className="sm:col-span-2">
       <label className="flex cursor-pointer items-start gap-3 text-[12px] leading-relaxed text-white/55">
-        <input type="checkbox" name="consent" value="1" className="mt-0.5 h-4 w-4 shrink-0 accent-[#e10600]" />
+        <input type="checkbox" name="consent" value="1" className="mt-0.5 h-4 w-4 shrink-0 accent-[#f5e400]" />
         <span>
           Saya menyetujui penggunaan data pribadi untuk keperluan verifikasi dan komunikasi resmi IMI Banten, sesuai{" "}
           <Link href="/kebijakan-privasi" className="text-white underline decoration-white/30 underline-offset-2 hover:text-red">kebijakan privasi</Link>.
@@ -269,7 +269,7 @@ export function RegistrationForm({
                 onClick={() => setActiveGroup(g.id)}
                 className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] transition ${
                   currentGroup.id === g.id
-                    ? "border-red bg-red text-white"
+                    ? "border-red bg-red text-ink"
                     : "border-white/12 bg-black/25 text-white/55 hover:border-white/30 hover:text-white"
                 }`}
               >
@@ -300,7 +300,7 @@ export function RegistrationForm({
               >
                 <span
                   className={`grid h-4 w-4 shrink-0 place-items-center border ${
-                    active ? "border-red bg-red text-white" : "border-white/25 bg-black/30"
+                    active ? "border-red bg-red text-ink" : "border-white/25 bg-black/30"
                   }`}
                 >
                   {active && <Check className="h-3 w-3" />}
@@ -390,7 +390,7 @@ export function RegistrationForm({
             required
             accept="image/*,.pdf"
             onChange={onProofChange}
-            className="w-full border border-dashed border-white/20 bg-black/30 px-3 py-3 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
+            className="w-full border border-dashed border-white/20 bg-black/30 px-3 py-3 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-ink"
           />
           <p className="mt-1.5 text-[11px] text-white/40">
             Wajib unggah foto struk ATM / screenshot m-banking / PDF bukti transfer (maks. 8 MB).

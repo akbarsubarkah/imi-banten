@@ -129,7 +129,7 @@ export default async function MitraPage({
                     </span>
                     <span
                       className={`px-2.5 py-1 font-[family-name:var(--font-cond)] text-[9.5px] font-700 uppercase tracking-[0.16em] ${
-                        idx === 0 ? "bg-red text-white" : "border border-white/15 text-white/60"
+                        idx === 0 ? "bg-red text-ink" : "border border-white/15 text-white/60"
                       }`}
                     >
                       {tier.badge}

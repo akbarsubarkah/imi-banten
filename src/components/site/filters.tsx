@@ -28,7 +28,7 @@ export function FilterChips({
         href={build(undefined)}
         className={cn(
           "border px-4 py-2 font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.16em] transition",
-          !current ? "border-red bg-red text-white" : "border-white/12 text-white/55 hover:border-white/35 hover:text-white"
+          !current ? "border-red bg-red text-ink" : "border-white/12 text-white/55 hover:border-white/35 hover:text-white"
         )}
       >
         Semua
@@ -39,7 +39,7 @@ export function FilterChips({
           href={build(o)}
           className={cn(
             "border px-4 py-2 font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.16em] transition",
-            current === o ? "border-red bg-red text-white" : "border-white/12 text-white/55 hover:border-white/35 hover:text-white"
+            current === o ? "border-red bg-red text-ink" : "border-white/12 text-white/55 hover:border-white/35 hover:text-white"
           )}
         >
           {o}
@@ -87,7 +87,7 @@ export function Pagination({
             aria-current={p === page ? "page" : undefined}
             className={cn(
               "grid h-9 w-9 place-items-center border text-[12px] transition",
-              p === page ? "border-red bg-red text-white" : "border-white/12 text-white/55 hover:border-white/35 hover:text-white"
+              p === page ? "border-red bg-red text-ink" : "border-white/12 text-white/55 hover:border-white/35 hover:text-white"
             )}
           >
             {p}

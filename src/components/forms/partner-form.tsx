@@ -138,7 +138,7 @@ export function PartnerForm({
           onClick={() => setType("sponsor")}
           className={`flex items-center justify-center gap-2.5 border px-4 py-3.5 font-[family-name:var(--font-cond)] text-[11.5px] font-700 uppercase tracking-[0.16em] transition ${
             type === "sponsor"
-              ? "border-red bg-red text-white"
+              ? "border-red bg-red text-ink"
               : "border-white/15 bg-black/25 text-white/55 hover:border-white/35 hover:text-white"
           }`}
         >
@@ -149,7 +149,7 @@ export function PartnerForm({
           onClick={() => setType("umkm")}
           className={`flex items-center justify-center gap-2.5 border px-4 py-3.5 font-[family-name:var(--font-cond)] text-[11.5px] font-700 uppercase tracking-[0.16em] transition ${
             type === "umkm"
-              ? "border-red bg-red text-white"
+              ? "border-red bg-red text-ink"
               : "border-white/15 bg-black/25 text-white/55 hover:border-white/35 hover:text-white"
           }`}
         >
@@ -299,7 +299,7 @@ export function PartnerForm({
                 name="logo"
                 accept="image/jpeg,image/png,image/webp,image/svg+xml"
                 onChange={onLogoChange}
-                className="w-full border border-dashed border-white/15 bg-black/25 px-3 py-2.5 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
+                className="w-full border border-dashed border-white/15 bg-black/25 px-3 py-2.5 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-ink"
               />
               <p className="text-[11px] text-white/35">Format JPG/PNG/WebP/SVG, maks. 8 MB.</p>
               {state.errors?.logo && <p className="text-[11px] text-red-2">{state.errors.logo}</p>}
@@ -345,7 +345,7 @@ export function PartnerForm({
 
         <div className="sm:col-span-2">
           <label className="flex cursor-pointer items-start gap-3 text-[12px] leading-relaxed text-white/55">
-            <input type="checkbox" name="consent" value="1" className="mt-0.5 h-4 w-4 shrink-0 accent-[#e10600]" />
+            <input type="checkbox" name="consent" value="1" className="mt-0.5 h-4 w-4 shrink-0 accent-[#f5e400]" />
             <span>
               Saya menyetujui data usaha digunakan untuk proses kurasi kemitraan &amp; komunikasi resmi IMI Banten sesuai{" "}
               <Link href="/kebijakan-privasi" className="text-white underline decoration-white/30 underline-offset-2 hover:text-red">

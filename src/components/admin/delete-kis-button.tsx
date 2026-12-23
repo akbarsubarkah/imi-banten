@@ -14,7 +14,7 @@ export function DeleteKisButton({ id, code }: { id: string; code: string }) {
             e.preventDefault();
           }
         }}
-        className="grid h-7 w-7 place-items-center border border-red/25 text-red/75 transition hover:border-red hover:bg-red hover:text-white"
+        className="grid h-7 w-7 place-items-center border border-red/25 text-red/75 transition hover:border-red hover:bg-red hover:text-ink"
         aria-label={`Hapus pengajuan KIS ${code}`}
         title="Hapus pengajuan KIS"
       >

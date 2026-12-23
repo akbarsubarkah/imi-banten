@@ -142,7 +142,7 @@ export default async function AdminKisPage({
               key={f.label}
               href={`/admin/kis${f.key ? `?status=${f.key}` : ""}`}
               className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
-                status === f.key ? "border-red bg-red text-white" : "border-white/10 text-white/45 hover:border-white/30"
+                status === f.key ? "border-red bg-red text-ink" : "border-white/10 text-white/45 hover:border-white/30"
               }`}
             >
               {f.label}
@@ -231,7 +231,7 @@ export default async function AdminKisPage({
                         </form>
                       )}
                       {r.kisNumber ? (
-                        <Link href={`/kis/cetak/${r.code}`} target="_blank" className="inline-flex items-center gap-1 border border-red/40 bg-red/15 px-2.5 py-1.5 text-[9.5px] uppercase tracking-[0.1em] text-white transition hover:bg-red">
+                        <Link href={`/kis/cetak/${r.code}`} target="_blank" className="inline-flex items-center gap-1 border border-red/40 bg-red/15 px-2.5 py-1.5 text-[9.5px] uppercase tracking-[0.1em] text-white transition hover:bg-red hover:text-ink">
                           <Printer className="h-3 w-3" /> Cetak KIS
                         </Link>
                       ) : (
