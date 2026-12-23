@@ -93,29 +93,95 @@ export default async function ProfilPage() {
           <SectionHeading
             index="03"
             label="Struktur kepengurusan"
-            title="Pengurus wilayah"
+            title="Pengurus wilayah & daerah"
             description="Susunan kepengurusan ditampilkan setelah penetapan resmi. Nama pada kartu berikut merupakan placeholder yang diisi melalui dashboard."
           />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {staff.map((p) => (
-              <Link key={p.id} href={`/profil/pengurus/${p.slug}`} className="group flex items-center gap-4 border border-white/10 bg-white/[0.02] p-5 transition hover:border-white/25">
-                <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden border border-white/12 bg-ink-3 font-[family-name:var(--font-display)] text-lg font-800 text-white/40">
-                  {p.photo ? (
-                    <Image src={p.photo} alt={p.name} width={64} height={64} className="h-full w-full object-cover" />
+
+          {(() => {
+            const pengcab = staff.filter((p) => p.bidang === "Pengcab Kabupaten/Kota");
+            const badan = staff.filter((p) => (p.bidang ?? "").toLowerCase().includes("badan"));
+            const wilayah = staff.filter(
+              (p) => p.bidang !== "Pengcab Kabupaten/Kota" && !(p.bidang ?? "").toLowerCase().includes("badan")
+            );
+
+            const renderGrid = (items: typeof staff) => (
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map((p) => (
+                  <Link
+                    key={p.id}
+                    href={`/profil/pengurus/${p.slug}`}
+                    className="group flex items-center gap-4 border border-white/10 bg-white/[0.02] p-5 transition hover:border-white/25"
+                  >
+                    <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden border border-white/12 bg-ink-3 font-[family-name:var(--font-display)] text-lg font-800 text-white/40">
+                      {p.photo ? (
+                        <Image src={p.photo} alt={p.name} width={64} height={64} className="h-full w-full object-cover" />
+                      ) : (
+                        p.name.split(" ").slice(-2).map((w) => w[0]).join("")
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.16em] text-red">{p.position}</p>
+                      <p className="mt-1 truncate font-[family-name:var(--font-display)] text-[15px] font-700 text-white">{p.name}</p>
+                      <p className="mt-0.5 truncate text-[11px] text-white/35">{p.bidang}</p>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-white/20 transition group-hover:text-red" />
+                  </Link>
+                ))}
+              </div>
+            );
+
+            if (staff.length === 0) {
+              return <p className="mt-8 text-sm text-white/40">Data pengurus belum tersedia.</p>;
+            }
+
+            return (
+              <div className="mt-12 space-y-14">
+                <div>
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                    <h3 className="font-[family-name:var(--font-display)] text-[20px] font-700 uppercase tracking-[0.02em] text-white">
+                      Pengurus Wilayah
+                    </h3>
+                    <span className="font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.18em] text-white/40">
+                      {wilayah.length} Posisi
+                    </span>
+                  </div>
+                  {renderGrid(wilayah)}
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                    <h3 className="font-[family-name:var(--font-display)] text-[20px] font-700 uppercase tracking-[0.02em] text-white">
+                      Badan Pengurus
+                    </h3>
+                    <span className="font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.18em] text-white/40">
+                      {badan.length} Badan
+                    </span>
+                  </div>
+                  {badan.length > 0 ? (
+                    renderGrid(badan)
                   ) : (
-                    p.name.split(" ").slice(-2).map((w) => w[0]).join("")
+                    <p className="mt-4 text-sm text-white/40">Data badan pengurus belum tersedia.</p>
                   )}
                 </div>
-                <div className="min-w-0 flex-1">
-                  <p className="font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.16em] text-red">{p.position}</p>
-                  <p className="mt-1 truncate font-[family-name:var(--font-display)] text-[15px] font-700 text-white">{p.name}</p>
-                  <p className="mt-0.5 truncate text-[11px] text-white/35">{p.bidang}</p>
+
+                <div>
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                    <h3 className="font-[family-name:var(--font-display)] text-[20px] font-700 uppercase tracking-[0.02em] text-white">
+                      Pengurus 8 Kota / Kabupaten
+                    </h3>
+                    <span className="font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.18em] text-white/40">
+                      {pengcab.length} Pengcab
+                    </span>
+                  </div>
+                  {pengcab.length > 0 ? (
+                    renderGrid(pengcab)
+                  ) : (
+                    <p className="mt-4 text-sm text-white/40">Data pengurus 8 kota/kabupaten belum tersedia.</p>
+                  )}
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-white/20 transition group-hover:text-red" />
-              </Link>
-            ))}
-          </div>
-          {staff.length === 0 && <p className="mt-8 text-sm text-white/40">Data pengurus belum tersedia.</p>}
+              </div>
+            );
+          })()}
         </div>
       </section>
 
