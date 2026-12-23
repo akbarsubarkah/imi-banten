@@ -313,8 +313,8 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   // Rules
   const rules = [
     "1. Kartu Izin Start ini merupakan izin resmi dari Ikatan Motor Indonesia Banten (IMI Banten) dalam mengikuti Kejuaraan Olahraga Bermotor dan Olahraga Mobil.",
-    "2. Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.",
-    "3. Pemegang Kartu Izin Start wajib mengikuti Peraturan Nasional Olahraga Kendaraan Bermotor (PNOKB) dan Peraturan Pelengkap Perlombaan.",
+    "2. Pemegang Kartu Izin Start wajib mengikuti Peraturan Nasional Olahraga Kendaraan Bermotor (PNOKB) dan Peraturan Pelengkap Perlombaan.",
+    "3. Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.",
     "4. Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten.",
   ];
 
