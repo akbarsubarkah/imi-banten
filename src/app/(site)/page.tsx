@@ -264,7 +264,7 @@ export default async function HomePage() {
             )}
 
             <div className="divide-y divide-ink/10">
-              {rest.map((a, i) => (
+              {rest.map((a) => (
                 <Link key={a.id} href={`/berita/${a.slug}`} className="group flex gap-5 py-5 first:pt-0">
                   <div className="relative h-[84px] w-[118px] shrink-0 overflow-hidden bg-ink-3">
                     <Image src={a.cover ?? "/img/news-1.jpg"} alt={a.title} fill sizes="120px" className="zoom object-cover" />
@@ -339,7 +339,7 @@ export default async function HomePage() {
           />
         </div>
         <div className="mt-12 grid grid-cols-2 gap-px bg-white/10 md:grid-cols-3 xl:grid-cols-6">
-          {DISCIPLINES.map((d, i) => (
+          {DISCIPLINES.map((d) => (
             <Link key={d.slug} href={`/agenda?kategori=${encodeURIComponent(d.name)}`} className="group relative aspect-[3/4] overflow-hidden bg-ink">
               <Image src={d.image} alt={d.name} fill sizes="(max-width: 768px) 50vw, 17vw" className="zoom object-cover opacity-70 grayscale-[0.35] transition group-hover:opacity-95 group-hover:grayscale-0" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/10" />

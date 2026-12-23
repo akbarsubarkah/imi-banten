@@ -8,9 +8,9 @@ import { buildPdfTable, type PdfColumn } from "@/lib/pdf-table";
 
 export const dynamic = "force-dynamic";
 
-type ExportType = "pendaftaran" | "kis" | "mitra" | "pesan";
+type ExportType = "kis" | "mitra" | "pesan";
 
-const ALLOWED: ExportType[] = ["pendaftaran", "kis", "mitra", "pesan"];
+const ALLOWED: ExportType[] = ["kis", "mitra", "pesan"];
 
 function fmtDate(d?: Date | string | null) {
   if (!d) return "";
@@ -247,88 +247,6 @@ export async function GET(
       { label: "Transaksi Terverifikasi", value: `${verifiedRows.length} transaksi` },
       { label: "Total Nominal Semua", value: rupiah(totalAll) },
       { label: "Total Nominal Terverifikasi", value: rupiah(totalVerified) },
-    ];
-  } else if (type === "pendaftaran") {
-    const where: Record<string, unknown> = { type: "event" };
-    if (status) where.status = status;
-    if (q) {
-      where.OR = [
-        { code: { contains: q } },
-        { name: { contains: q } },
-        { email: { contains: q } },
-        { club: { contains: q } },
-        { category: { contains: q } },
-      ];
-    }
-    const data = await prisma.registration.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      include: { event: { select: { title: true, registrationFee: true } } },
-    });
-    title = "Data Pendaftaran Event IMI Banten";
-    headers = [
-      "Kode",
-      "Status",
-      "Nama Peserta",
-      "Email",
-      "WhatsApp",
-      "Klub / Tim",
-      "Agenda / Event",
-      "Kelas / Kategori",
-      "Biaya Pendaftaran",
-      "No. KIS / Lisensi",
-      "Status Bayar",
-      "Bukti Transfer",
-      "Catatan",
-      "Tanggal Daftar",
-    ];
-    textCols = new Set([0, 4, 9]);
-    rows = data.map((r) => [
-      r.code,
-      r.status,
-      r.name,
-      r.email,
-      r.phone,
-      r.club ?? "",
-      r.event?.title ?? "",
-      r.category ?? "",
-      r.event?.registrationFee ?? 0,
-      r.licenseNo ?? "",
-      PAYMENT_STATUS_LABEL[r.paymentStatus] ?? r.paymentStatus,
-      r.paymentProof ? "Sudah diunggah" : "Belum",
-      r.notes ?? "",
-      fmtDate(r.createdAt),
-    ]);
-    pdfCols = [
-      { label: "No", weight: 0.4 },
-      { label: "Kode", weight: 1.15 },
-      { label: "Nama Peserta", weight: 1.5 },
-      { label: "WhatsApp / Email", weight: 1.55 },
-      { label: "Agenda Event", weight: 1.75 },
-      { label: "Kelas & Klub", weight: 1.5 },
-      { label: "Biaya & Bukti", weight: 1.3 },
-      { label: "Status", weight: 0.85 },
-      { label: "Tgl Daftar", weight: 1.0 },
-    ];
-    pdfRows = data.map((r, i) => [
-      String(i + 1),
-      r.code,
-      r.name,
-      `${r.phone} | ${r.email}`,
-      r.event?.title ?? "-",
-      [r.category, r.club].filter(Boolean).join(" | ") || "-",
-      `${r.event?.registrationFee ? rupiah(r.event.registrationFee) : "Gratis"} | ${r.paymentProof ? PAYMENT_STATUS_LABEL[r.paymentStatus] ?? "Diunggah" : "Belum"}`,
-      r.status.toUpperCase(),
-      fmtDate(r.createdAt),
-    ]);
-    const totalFee = data.reduce((sum, r) => sum + (r.event?.registrationFee ?? 0), 0);
-    const approvedRows = data.filter((r) => r.status === "disetujui" || r.paymentStatus === "terverifikasi");
-    const totalApprovedFee = approvedRows.reduce((sum, r) => sum + (r.event?.registrationFee ?? 0), 0);
-    summary = [
-      { label: "Jumlah Transaksi", value: `${data.length} transaksi` },
-      { label: "Transaksi Disetujui", value: `${approvedRows.length} transaksi` },
-      { label: "Total Biaya Terdaftar", value: rupiah(totalFee) },
-      { label: "Total Biaya Disetujui", value: rupiah(totalApprovedFee) },
     ];
   } else if (type === "mitra") {
     const where: Record<string, unknown> = {};

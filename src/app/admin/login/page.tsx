@@ -37,7 +37,7 @@ export default async function LoginPage() {
             Akses terbatas untuk pengurus. Seluruh aktivitas penting dicatat pada audit log dan diatur berdasarkan peran pengguna.
           </p>
           <div className="mt-8 grid grid-cols-3 gap-px border border-white/10 bg-white/8">
-            {[["5", "Peran akses"], ["13", "Modul data"], ["100%", "Tercatat"]].map(([v, l]) => (
+            {[["5", "Peran akses"], ["12", "Modul data"], ["100%", "Tercatat"]].map(([v, l]) => (
               <div key={l} className="bg-ink px-4 py-3">
                 <p className="font-[family-name:var(--font-display)] text-[22px] font-800 leading-none text-white">{v}</p>
                 <p className="mt-1 font-[family-name:var(--font-cond)] text-[8.5px] uppercase tracking-[0.14em] text-white/35">{l}</p>

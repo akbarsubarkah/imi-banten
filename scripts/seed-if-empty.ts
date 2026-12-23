@@ -1,4 +1,5 @@
 import { execSync } from "node:child_process";
+import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
@@ -99,6 +100,26 @@ async function main() {
         bio: "Profil pengurus belum tersedia. Data ini adalah placeholder yang dapat diubah melalui dashboard admin.",
         published: true,
       },
+    });
+  }
+
+  // Pastikan akun pengguna per bidang tersedia
+  const bidangPassHash = await bcrypt.hash("Bidang2027!", 10);
+  const bidangUsers = [
+    { name: "Ketua Bidang Organisasi", email: "bidang.organisasi@imi-banten.example", role: "pengurus" },
+    { name: "Ketua Bidang Olahraga Sepeda Motor", email: "bidang.motor@imi-banten.example", role: "operator" },
+    { name: "Ketua Bidang Olahraga Mobil", email: "bidang.mobil@imi-banten.example", role: "operator" },
+    { name: "Ketua Bidang Wisata & Sport Tourism", email: "bidang.tourism@imi-banten.example", role: "pengurus" },
+    { name: "Ketua Bidang Teknik & Keselamatan", email: "bidang.teknik@imi-banten.example", role: "operator" },
+    { name: "Ketua Bidang Pembinaan Atlet & Usia Dini", email: "bidang.atlet@imi-banten.example", role: "pengurus" },
+    { name: "Ketua Bidang Hukum & Regulasi", email: "bidang.hukum@imi-banten.example", role: "pengurus" },
+    { name: "Ketua Bidang Media, Humas & Kemitraan", email: "bidang.humas@imi-banten.example", role: "editor" },
+  ];
+  for (const u of bidangUsers) {
+    await prisma.user.upsert({
+      where: { email: u.email },
+      update: {},
+      create: { ...u, passwordHash: bidangPassHash, active: true },
     });
   }
 

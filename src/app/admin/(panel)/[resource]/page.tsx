@@ -55,7 +55,7 @@ export default async function ResourceListPage({
   ]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const exportable = ["pendaftaran", "mitra", "pesan"].includes(resource.key);
+  const exportable = ["mitra", "pesan"].includes(resource.key);
   const exportQuery = new URLSearchParams({
     ...(status ? { status } : {}),
     ...(q ? { q } : {}),

@@ -69,7 +69,7 @@ const VIEW: Record<Role, string[] | "*"> = {
   super_admin: "*",
   admin: "*",
   editor: ["berita", "galeri"],
-  operator: ["agenda", "pendaftaran", "kis", "mitra", "pesan", "berita"],
+  operator: ["agenda", "kis", "mitra", "pesan", "berita"],
   pengurus: ["berita", "agenda", "galeri", "klub", "atlet", "prestasi", "hasil", "pengurus", "mitra"],
 };
 

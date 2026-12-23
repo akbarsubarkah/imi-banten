@@ -20,7 +20,6 @@ const ICONS: Record<string, string> = {
   prestasi: "M8 4h8v5a4 4 0 0 1-8 0V4z M8 6H5v2a3 3 0 0 0 3 3 M16 6h3v2a3 3 0 0 1-3 3 M12 13v4 M9 20h6",
   hasil: "M4 20V8 M10 20V4 M16 20v-7 M22 20H2",
   pengurus: "M4 20v-2a5 5 0 0 1 10 0v2 M9 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M17 20v-2a4 4 0 0 0-2-3.4 M16 9.5a3 3 0 1 0 0-6",
-  pendaftaran: "M9 4h6v3H9z M7 5H5v16h14V5h-2 M9 12h6 M9 16h4",
   kis: "M3 6h18v12H3z M7 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3 M5 16c.5-1.4 3.5-1.4 4 0 M13 10h5 M13 13.5h5",
   mitra: "M3 9l2-5h14l2 5 M4 9h16v11H4z M9 20v-6h6v6",
   pesan: "M3 6h18v12H3z M3 6l9 7 9-7",
@@ -30,7 +29,6 @@ const ICONS: Record<string, string> = {
 };
 
 const TAG_STYLE: Record<string, string> = {
-  pendaftaran: "border-sky-400/35 bg-sky-400/10 text-sky-300",
   kis: "border-red/40 bg-red/15 text-red-2",
   mitra: "border-amber-400/35 bg-amber-400/10 text-amber-300",
   pesan: "border-emerald-400/35 bg-emerald-400/10 text-emerald-300",
@@ -286,7 +284,6 @@ export function AdminShell({
                   {/* Ringkasan per modul operasional */}
                   <div className="grid grid-cols-2 gap-px border-b border-white/8 bg-white/8">
                     {[
-                      { key: "pendaftaran" as const, label: "Event", href: "/admin/pendaftaran?status=baru" },
                       { key: "kis" as const, label: "KIS", href: "/admin/kis" },
                       { key: "mitra" as const, label: "Sponsor/UMKM", href: "/admin/mitra?status=baru" },
                       { key: "pesan" as const, label: "Pesan", href: "/admin/pesan?status=baru" },

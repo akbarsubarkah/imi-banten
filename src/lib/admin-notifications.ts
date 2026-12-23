@@ -2,7 +2,6 @@ import { prisma } from "./db";
 import { canView } from "./rbac";
 
 export type OperationalCounts = {
-  pendaftaran: number;
   kis: number;
   mitra: number;
   pesan: number;
@@ -38,33 +37,21 @@ const KIS_PENDING_WHERE = {
 };
 
 export async function getOperationalNotifications(role: string): Promise<OperationalNotifications> {
-  const allowEvent = canView(role, "pendaftaran");
   const allowKis = canView(role, "kis");
   const allowMitra = canView(role, "mitra");
   const allowPesan = canView(role, "pesan");
 
   const [
-    eventCount,
     kisCount,
     mitraCount,
     pesanCount,
-    latestEvents,
     latestKis,
     latestMitra,
     latestPesan,
   ] = await Promise.all([
-    allowEvent ? prisma.registration.count({ where: { type: "event", status: "baru" } }) : Promise.resolve(0),
     allowKis ? prisma.registration.count({ where: KIS_PENDING_WHERE }) : Promise.resolve(0),
     allowMitra ? prisma.partnerApplication.count({ where: { status: "baru" } }) : Promise.resolve(0),
     allowPesan ? prisma.message.count({ where: { status: "baru" } }) : Promise.resolve(0),
-    allowEvent
-      ? prisma.registration.findMany({
-          where: { type: "event", status: "baru" },
-          orderBy: { createdAt: "desc" },
-          take: 4,
-          include: { event: { select: { title: true } } },
-        })
-      : Promise.resolve([]),
     allowKis
       ? prisma.registration.findMany({
           where: KIS_PENDING_WHERE,
@@ -89,15 +76,6 @@ export async function getOperationalNotifications(role: string): Promise<Operati
   ]);
 
   const items: OperationalItem[] = [
-    ...latestEvents.map((r) => ({
-      id: `evt-${r.id}`,
-      key: "pendaftaran" as const,
-      tag: "Event",
-      title: r.name,
-      subtitle: `${r.code} · ${r.event?.title ?? r.category ?? "Pendaftaran event baru"}`,
-      href: `/admin/pendaftaran/${r.id}`,
-      createdAt: r.createdAt.toISOString(),
-    })),
     ...latestKis.map((k) => ({
       id: `kis-${k.id}`,
       key: "kis" as const,
@@ -135,7 +113,6 @@ export async function getOperationalNotifications(role: string): Promise<Operati
     .slice(0, 10);
 
   const counts: OperationalCounts = {
-    pendaftaran: eventCount,
     kis: kisCount,
     mitra: mitraCount,
     pesan: pesanCount,
@@ -143,7 +120,7 @@ export async function getOperationalNotifications(role: string): Promise<Operati
 
   return {
     counts,
-    total: eventCount + kisCount + mitraCount + pesanCount,
+    total: kisCount + mitraCount + pesanCount,
     items,
   };
 }

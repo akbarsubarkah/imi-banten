@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { makeCode } from "@/lib/utils";
-import { findKisCategory, KIS_CATEGORIES } from "@/lib/kis";
+import { findKisCategory } from "@/lib/kis";
 import { MAX_UPLOAD_BYTES, saveUpload } from "@/lib/upload";
 import { rateLimit } from "@/lib/rate-limit";
 import { revalidatePath } from "next/cache";
