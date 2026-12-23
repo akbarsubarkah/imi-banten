@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -350,12 +351,19 @@ export function KisForm({ bank }: { bank: Bank }) {
 }
 
 export function KisProofUploader({ code }: { code: string }) {
+  const router = useRouter();
   const [proof, proofAction, proofPending] = useActionState(uploadPaymentProof, initial);
+
+  useEffect(() => {
+    if (!proof.ok || !code) return;
+    router.push(`/lacak?kode=${encodeURIComponent(code)}`);
+    router.refresh();
+  }, [proof.ok, code, router]);
 
   if (proof.ok) {
     return (
       <div className="mt-3 flex items-start gap-2 border border-emerald-400/25 bg-emerald-400/[0.07] px-4 py-3 text-[12.5px] text-emerald-200">
-        <Check className="mt-0.5 h-4 w-4 shrink-0" /> {proof.message}
+        <Check className="mt-0.5 h-4 w-4 shrink-0" /> {proof.message} Mengalihkan ke halaman lacak kode pengajuan…
       </div>
     );
   }
