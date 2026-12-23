@@ -520,7 +520,7 @@ select.field option { background: #101214; color: #fff; }
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.72mm;
+  gap: 0.52mm;
 }
 .kis-ktp-dl > div {
   display: flex;
@@ -529,7 +529,7 @@ select.field option { background: #101214; color: #fff; }
   line-height: 1.18;
 }
 .kis-ktp-dl dt {
-  flex: 0 0 18.2mm;
+  flex: 0 0 19.6mm;
   font-family: var(--font-cond);
   font-size: 1.68mm;
   font-weight: 700;

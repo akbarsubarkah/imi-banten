@@ -96,19 +96,22 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
                 <dd>{formatTtl(data.birthPlace, data.birthDate)}</dd>
               </div>
               <div>
-                <dt>J. Kel / Gol. Darah</dt>
-                <dd className="kis-ktp-inline">
-                  <span>{data.gender || "—"}</span>
-                  {data.bloodType && <span className="kis-ktp-blood">{data.bloodType}</span>}
-                </dd>
+                <dt>Jenis Kelamin</dt>
+                <dd>{data.gender || "—"}</dd>
               </div>
               <div>
                 <dt>Alamat</dt>
                 <dd className="kis-ktp-addr">{fullAddress}</dd>
               </div>
               <div>
-                <dt>Klub / Tim</dt>
+                <dt>Klub</dt>
                 <dd>{data.club?.trim() || "Independen / Umum"}</dd>
+              </div>
+              <div>
+                <dt>Golongan Darah</dt>
+                <dd>
+                  {data.bloodType ? <span className="kis-ktp-blood">{data.bloodType}</span> : "—"}
+                </dd>
               </div>
             </dl>
           </div>
