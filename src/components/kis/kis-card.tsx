@@ -1,5 +1,5 @@
 import { formatDate } from "@/lib/utils";
-import { KIS_ACTIVE_YEAR, findKisCategory, formatNik, formatTtl, kisTypeCode } from "@/lib/kis";
+import { KIS_ACTIVE_YEAR, KIS_VALID_UNTIL_YEAR, findKisCategory, formatNik, formatTtl, kisTypeCode } from "@/lib/kis";
 
 export type KisCardData = {
   code: string;
@@ -34,7 +34,7 @@ function toDate(v?: Date | string | null) {
 export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; cropMarks?: boolean }) {
   const cat = data.category ? findKisCategory(data.category) : undefined;
   const issuedAt = toDate(data.issuedAt);
-  const validUntil = data.validUntil ? toDate(data.validUntil) : new Date(Math.max(issuedAt.getFullYear(), KIS_ACTIVE_YEAR), 11, 31);
+  const validUntil = data.validUntil ? toDate(data.validUntil) : new Date(KIS_VALID_UNTIL_YEAR, 11, 31);
   const group = cat?.group ?? (data.category?.startsWith("C") ? "Motor" : "Mobil");
   const fullAddress = [data.address?.trim(), data.city?.trim()].filter(Boolean).join(", ") || "—";
 
@@ -69,7 +69,7 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
             <span className={`kis-ktp-group ${group === "Motor" ? "is-motor" : "is-mobil"}`}>
               {group.toUpperCase()}
             </span>
-            <span className="kis-ktp-year">{validUntil.getFullYear()}</span>
+            <span className="kis-ktp-year">{KIS_ACTIVE_YEAR}</span>
           </div>
         </header>
 
@@ -77,7 +77,7 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
         <div className="kis-ktp-nobar">
           <span className="kis-ktp-nolabel">NO. KIS</span>
           <span className="kis-ktp-noval">
-            {data.kisNumber || (data.preview ? `KIS-BTN-${validUntil.getFullYear()}-${kisTypeCode(data.category)}-XXXX` : "BELUM TERBIT")}
+            {data.kisNumber || (data.preview ? `KIS-BTN-${KIS_ACTIVE_YEAR}-${kisTypeCode(data.category)}-XXXX` : "BELUM TERBIT")}
           </span>
           <span className="kis-ktp-catpill">{cat?.label ?? data.category ?? "KATEGORI KIS"}</span>
         </div>

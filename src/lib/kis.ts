@@ -1,5 +1,6 @@
 // Tabel biaya KIS Banten 2027
 export const KIS_ACTIVE_YEAR = 2027;
+export const KIS_VALID_UNTIL_YEAR = 2028;
 
 export type KisGroup = "Mobil" | "Motor";
 

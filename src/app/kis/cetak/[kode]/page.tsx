@@ -7,7 +7,7 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { getSettings } from "@/lib/site";
-import { KIS_ACTIVE_YEAR, KIS_SIGNER_DEFAULTS } from "@/lib/kis";
+import { KIS_ACTIVE_YEAR, KIS_SIGNER_DEFAULTS, KIS_VALID_UNTIL_YEAR } from "@/lib/kis";
 import { KisPrintStudio } from "@/components/kis/print-studio";
 import type { KisCardData } from "@/components/kis/kis-card";
 
@@ -46,7 +46,7 @@ export default async function PrintKisPage({ params }: { params: Promise<{ kode:
   ]);
 
   const issuedAt = reg.paidAt ?? reg.updatedAt;
-  const validUntil = new Date(Math.max(issuedAt.getFullYear(), KIS_ACTIVE_YEAR), 11, 31);
+  const validUntil = new Date(KIS_VALID_UNTIL_YEAR, 11, 31);
   const issued = Boolean(reg.kisNumber);
 
   const cardData: KisCardData = {

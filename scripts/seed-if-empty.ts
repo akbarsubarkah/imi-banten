@@ -40,6 +40,23 @@ async function main() {
     data: { value: "Ikatan Motor Indonesia · Provinsi Banten" },
   });
 
+  // Perbarui nomor KIS lama (KIS-BTN-2026-XXXX) ke format baru (KIS-BTN-2027-JENIS-XXXX)
+  const oldKisRows = await prisma.registration.findMany({
+    where: { kisNumber: { startsWith: "KIS-BTN-2026-" } },
+    select: { id: true, kisNumber: true, category: true },
+  });
+  for (const row of oldKisRows) {
+    const match = /^KIS-BTN-2026-(\d+)$/.exec(row.kisNumber ?? "");
+    if (!match) continue;
+    const typeCode =
+      (row.category ?? "").trim().toUpperCase().split(/\s+/)[0]?.replace(/[^A-Z0-9]/g, "") || "UMUM";
+    const nextNo = `KIS-BTN-2027-${typeCode}-${match[1]}`;
+    await prisma.registration.update({
+      where: { id: row.id },
+      data: { kisNumber: nextNo },
+    });
+  }
+
   // Pastikan pengaturan tiktok tersedia pada database yang sudah ter-seed
   await prisma.setting.upsert({
     where: { key: "tiktok" },

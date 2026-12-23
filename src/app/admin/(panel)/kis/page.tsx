@@ -261,7 +261,7 @@ export default async function AdminKisPage({
       </div>
 
       <p className="text-[11px] text-white/30">
-        Terakhir dimuat: {formatDate(new Date())}. Nomor KIS menggunakan format KIS-BTN-TAHUN-URUT.
+        Terakhir dimuat: {formatDate(new Date())}. Nomor KIS menggunakan format KIS-BTN-2027-JENIS-URUT.
       </p>
     </div>
   );
