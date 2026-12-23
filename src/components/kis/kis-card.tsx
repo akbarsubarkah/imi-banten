@@ -109,9 +109,7 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
               </div>
               <div>
                 <dt>Golongan Darah</dt>
-                <dd>
-                  {data.bloodType ? <span className="kis-ktp-blood">{data.bloodType}</span> : "—"}
-                </dd>
+                <dd>{data.bloodType || "—"}</dd>
               </div>
             </dl>
           </div>
