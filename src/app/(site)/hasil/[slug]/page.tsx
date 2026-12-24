@@ -109,7 +109,7 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
           </div>
 
           <p className="mt-8 border-t border-white/8 pt-5 text-[11px] leading-relaxed text-white/30">
-            Catatan: hasil pada halaman ini merupakan data contoh untuk demonstrasi. Hasil resmi diverifikasi oleh panitia dan pengurus wilayah sebelum dipublikasikan.
+            Catatan: hasil pada halaman ini merupakan data contoh untuk demonstrasi. Hasil resmi diverifikasi oleh panitia dan pengurus provinsi sebelum dipublikasikan.
           </p>
         </div>
       </section>

@@ -160,7 +160,7 @@ export default async function HasilPage({
               ))}
             </div>
           ) : (
-            <EmptyState title="Belum ada hasil kejuaraan" description="Hasil kompetisi akan dipublikasikan setelah verifikasi panitia dan pengurus wilayah." />
+            <EmptyState title="Belum ada hasil kejuaraan" description="Hasil kompetisi akan dipublikasikan setelah verifikasi panitia dan pengurus provinsi." />
           )}
         </div>
       </section>

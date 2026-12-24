@@ -60,7 +60,7 @@ async function main() {
       { name: "Super Admin", email: "superadmin@imi-banten.example", passwordHash: await pass("SuperAdmin2026!"), role: "super_admin" },
       { name: "Administrator", email: "admin@imi-banten.example", passwordHash: await pass("Admin2026!"), role: "admin" },
       { name: "Editor Redaksi", email: "editor@imi-banten.example", passwordHash: await pass("Editor2026!"), role: "editor" },
-      { name: "Pengurus Wilayah", email: "pengurus@imi-banten.example", passwordHash: await pass("Pengurus2026!"), role: "pengurus" },
+      { name: "Pengurus Provinsi", email: "pengurus@imi-banten.example", passwordHash: await pass("Pengurus2026!"), role: "pengurus" },
       { name: "Operator Event", email: "operator@imi-banten.example", passwordHash: await pass("Operator2026!"), role: "operator" },
       { name: "Staff Persuratan", email: "persuratan@imi-banten.example", passwordHash: await pass("Persuratan2026!"), role: "persuratan" },
       { name: "Ketua Bidang Organisasi", email: "bidang.organisasi@imi-banten.example", passwordHash: await pass("Bidang2027!"), role: "pengurus" },
@@ -117,7 +117,7 @@ Dua dari tiga pembalap mencatatkan finis di sepuluh besar pada seluruh putaran, 
 ## Dampak bagi pembinaan daerah
 Hasil ini memperkuat argumen bahwa pembinaan berbasis klub di daerah dapat menghasilkan pembalap kompetitif di level nasional, tanpa harus memindahkan pusat latihan ke luar provinsi.
 
-Pengurus wilayah mencatat bahwa dukungan mekanik, logistik, dan pendampingan administrasi lisensi memainkan peran besar dalam pencapaian tersebut.`,
+Pengurus provinsi mencatat bahwa dukungan mekanik, logistik, dan pendampingan administrasi lisensi memainkan peran besar dalam pencapaian tersebut.`,
     },
     {
       title: "Standar Keselamatan Baru untuk Sirkuit Daerah",
@@ -209,7 +209,7 @@ Dokumen utama meliputi identitas, surat keterangan klub, hasil pemeriksaan keseh
       featured: false,
       excerpt:
         "Pembahasan bersama pemerintah daerah menyoroti kebutuhan fasilitas latihan permanen dan pengelolaan bersama.",
-      content: `Pengurus wilayah membahas rencana penyediaan fasilitas latihan permanen bersama pemerintah daerah, termasuk skema pengelolaan bersama yang melibatkan klub.
+      content: `Pengurus provinsi membahas rencana penyediaan fasilitas latihan permanen bersama pemerintah daerah, termasuk skema pengelolaan bersama yang melibatkan klub.
 
 ## Kebutuhan utama
 Fasilitas yang diusulkan mencakup lintasan latihan multi-disiplin, area paddock, ruang medis, dan akomodasi sederhana untuk pembalap luar kota.

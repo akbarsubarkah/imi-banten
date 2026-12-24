@@ -266,7 +266,7 @@ export const RESOURCES: Resource[] = [
     singular: "Pengurus",
     model: "staff",
     permission: "staff.write",
-    description: "Susunan kepengurusan dan profil pengurus wilayah.",
+    description: "Susunan kepengurusan dan profil pengurus provinsi.",
     columns: [
       { key: "name", label: "Nama" },
       { key: "position", label: "Jabatan" },

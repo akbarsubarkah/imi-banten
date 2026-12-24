@@ -93,7 +93,7 @@ export default async function ProfilPage() {
           <SectionHeading
             index="03"
             label="Struktur kepengurusan"
-            title="Pengurus wilayah & daerah"
+            title="Pengurus provinsi"
             description="Susunan kepengurusan ditampilkan setelah penetapan resmi. Nama pada kartu berikut merupakan placeholder yang diisi melalui dashboard."
           />
 
@@ -139,7 +139,7 @@ export default async function ProfilPage() {
                 <div>
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <h3 className="font-[family-name:var(--font-display)] text-[20px] font-700 uppercase tracking-[0.02em] text-white">
-                      Pengurus Wilayah
+                      Pengurus Provinsi
                     </h3>
                     <span className="font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.18em] text-white/40">
                       {wilayah.length} Posisi
