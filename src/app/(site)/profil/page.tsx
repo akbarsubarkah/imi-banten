@@ -141,8 +141,8 @@ export default async function ProfilPage() {
               existing.items.push(item);
             }
 
-            const renderGrid = (items: typeof staff) => (
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            const renderGrid = (items: typeof staff, colsClass = "sm:grid-cols-2 lg:grid-cols-3") => (
+              <div className={`mt-4 grid gap-3 ${colsClass}`}>
                 {items.map((p) => (
                   <Link
                     key={p.id}
@@ -223,7 +223,7 @@ export default async function ProfilPage() {
                         <p className="font-[family-name:var(--font-cond)] text-[11px] font-700 uppercase tracking-[0.18em] text-white/55">
                           Pimpinan, Sekretariat &amp; Keuangan
                         </p>
-                        {renderGrid(pimpinan)}
+                        {renderGrid(pimpinan, "sm:grid-cols-2")}
                       </div>
                     )}
 
@@ -232,7 +232,7 @@ export default async function ProfilPage() {
                         <p className="font-[family-name:var(--font-cond)] text-[11px] font-700 uppercase tracking-[0.18em] text-white/55">
                           Ketua Bidang
                         </p>
-                        {renderGrid(ketuaBidang)}
+                        {renderGrid(ketuaBidang, "sm:grid-cols-2 lg:grid-cols-4")}
                       </div>
                     )}
 
@@ -272,7 +272,7 @@ export default async function ProfilPage() {
                 <div>
                   {renderSectionHeader("IV. Pengurus 8 Kota / Kabupaten", `${pengcab.length} Pengcab`)}
                   {pengcab.length > 0 ? (
-                    renderGrid(pengcab)
+                    renderGrid(pengcab, "sm:grid-cols-2 lg:grid-cols-4")
                   ) : (
                     <p className="mt-4 text-sm text-white/40">Data pengurus 8 kota/kabupaten belum tersedia.</p>
                   )}
