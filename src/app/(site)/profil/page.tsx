@@ -94,7 +94,7 @@ export default async function ProfilPage() {
             index="03"
             label="Struktur kepengurusan"
             title="Pengurus provinsi"
-            description="Susunan kepengurusan ditampilkan setelah penetapan resmi. Nama pada kartu berikut merupakan placeholder yang diisi melalui dashboard."
+            description="Susunan personalia pengurus IMI Banten Masa Bakti 2022 – 2027 sesuai Surat Keputusan IMI Pusat Nomor 065/IMI/KEP/IV/2024."
           />
 
           {(() => {
