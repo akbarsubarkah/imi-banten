@@ -71,6 +71,22 @@ async function main() {
     create: { key: "tiktok", value: "https://www.tiktok.com/" },
   });
 
+  // Perbarui nomor WhatsApp resmi KIS, Sekretariat, serta Sponsor & UMKM
+  const whatsappSettings: Record<string, string> = {
+    phone: "+62 878-1118-8012",
+    whatsapp: "6287811188012",
+    kis_whatsapp: "62818744050",
+    sponsor_whatsapp: "6282111043287",
+    umkm_whatsapp: "6282111043287",
+  };
+  for (const [key, value] of Object.entries(whatsappSettings)) {
+    await prisma.setting.upsert({
+      where: { key },
+      update: { value },
+      create: { key, value },
+    });
+  }
+
   // Sinkronkan susunan Pengurus Provinsi IMI Banten Masa Bakti 2022–2027 (SK 065/IMI/KEP/IV/2024)
   await prisma.staff.deleteMany({
     where: { slug: { in: PLACEHOLDER_STAFF_SLUGS } },
