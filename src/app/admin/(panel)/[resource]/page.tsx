@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Plus, Search, Pencil, Trash2, ArrowLeft, ArrowRight, Download } from "lucide-react";
+import { Plus, Search, Pencil, Trash2, ArrowLeft, ArrowRight, Download, Printer } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can, canView, isReadOnly } from "@/lib/rbac";
@@ -56,7 +56,7 @@ export default async function ResourceListPage({
   ]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const exportable = ["mitra", "pesan"].includes(resource.key);
+  const exportable = ["mitra", "pesan", "persuratan"].includes(resource.key);
   const exportQuery = new URLSearchParams({
     ...(status ? { status } : {}),
     ...(q ? { q } : {}),
@@ -177,6 +177,16 @@ export default async function ResourceListPage({
                   })}
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-1.5">
+                      {resource.key === "persuratan" && (
+                        <Link
+                          href={`/admin/persuratan/cetak/${row.id}`}
+                          target="_blank"
+                          className="inline-flex items-center gap-1 border border-red/40 bg-red/15 px-2 py-1.5 text-[9.5px] uppercase tracking-[0.1em] text-white transition hover:bg-red hover:text-ink"
+                          aria-label="Cetak"
+                        >
+                          <Printer className="h-3 w-3" /> Cetak
+                        </Link>
+                      )}
                       {resource.quickStatus && writable && row.status !== "disetujui" && row.status !== "dibalas" && (
                         <form action={quickStatusAction}>
                           <input type="hidden" name="__resource" value={resource.key} />

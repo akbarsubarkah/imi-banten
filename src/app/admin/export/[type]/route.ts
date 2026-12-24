@@ -1,16 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { canView } from "@/lib/rbac";
+import { can, canView } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
 import { kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
 import { buildPdfTable, type PdfColumn } from "@/lib/pdf-table";
 
 export const dynamic = "force-dynamic";
 
-type ExportType = "kis" | "mitra" | "pesan";
+type ExportType = "kis" | "mitra" | "pesan" | "persuratan";
 
-const ALLOWED: ExportType[] = ["kis", "mitra", "pesan"];
+const ALLOWED: ExportType[] = ["kis", "mitra", "pesan", "persuratan"];
 
 function fmtDate(d?: Date | string | null) {
   if (!d) return "";
@@ -131,7 +131,8 @@ export async function GET(
   if (!user) {
     return NextResponse.json({ error: "Harus masuk terlebih dahulu" }, { status: 401 });
   }
-  if (!canView(user.role, type)) {
+  const allowed = type === "persuratan" ? can(user.role, "letters.write") : canView(user.role, type);
+  if (!allowed) {
     return NextResponse.json({ error: "Tidak memiliki izin mengekspor data ini" }, { status: 403 });
   }
 
@@ -328,6 +329,72 @@ export async function GET(
       { label: "Sponsor", value: `${data.filter((p) => p.type === "sponsor").length} data` },
       { label: "UMKM", value: `${data.filter((p) => p.type === "umkm").length} data` },
       { label: "Disetujui", value: `${data.filter((p) => p.status === "disetujui").length} data` },
+    ];
+  } else if (type === "persuratan") {
+    const where: Record<string, unknown> = {};
+    if (status) where.status = status;
+    if (q) {
+      where.OR = [
+        { letterNumber: { contains: q } },
+        { subject: { contains: q } },
+        { sender: { contains: q } },
+        { recipient: { contains: q } },
+        { category: { contains: q } },
+      ];
+    }
+    const data = await prisma.letter.findMany({ where, orderBy: { letterDate: "desc" } });
+    title = "Rekap Persuratan IMI Banten";
+    headers = [
+      "No. Surat",
+      "Jenis",
+      "Kategori",
+      "Perihal",
+      "Pengirim",
+      "Penerima",
+      "Tanggal Surat",
+      "Tanggal Diterima/Dikirim",
+      "Status",
+      "Ringkasan",
+    ];
+    textCols = new Set([0]);
+    rows = data.map((l) => [
+      l.letterNumber,
+      l.type === "masuk" ? "Surat Masuk" : "Surat Keluar",
+      l.category,
+      l.subject,
+      l.sender,
+      l.recipient,
+      fmtDate(l.letterDate),
+      fmtDate(l.receivedAt),
+      l.status,
+      l.summary ?? "",
+    ]);
+    pdfCols = [
+      { label: "No", weight: 0.4 },
+      { label: "No. Surat", weight: 1.4 },
+      { label: "Jenis", weight: 0.8 },
+      { label: "Kategori", weight: 0.9 },
+      { label: "Perihal", weight: 2.2 },
+      { label: "Pengirim", weight: 1.4 },
+      { label: "Penerima", weight: 1.4 },
+      { label: "Tgl Surat", weight: 1.0 },
+      { label: "Status", weight: 0.85 },
+    ];
+    pdfRows = data.map((l, i) => [
+      String(i + 1),
+      l.letterNumber,
+      l.type === "masuk" ? "Masuk" : "Keluar",
+      l.category,
+      l.subject,
+      l.sender,
+      l.recipient,
+      fmtDate(l.letterDate),
+      l.status.toUpperCase(),
+    ]);
+    summary = [
+      { label: "Jumlah Surat", value: `${data.length} surat` },
+      { label: "Surat Masuk", value: `${data.filter((l) => l.type === "masuk").length} surat` },
+      { label: "Surat Keluar", value: `${data.filter((l) => l.type === "keluar").length} surat` },
     ];
   } else {
     const where: Record<string, unknown> = {};

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { Printer } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can, canView } from "@/lib/rbac";
@@ -42,10 +44,17 @@ export default async function EditResourcePage({ params }: { params: Promise<{ r
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.2em] text-red">Ubah data</p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-[26px] font-800 uppercase leading-none tracking-[-0.02em] text-white">{resource.singular}</h1>
-        <p className="mt-2 text-[12px] text-white/40">Perubahan langsung diterapkan setelah disimpan.</p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.2em] text-red">Ubah data</p>
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-[26px] font-800 uppercase leading-none tracking-[-0.02em] text-white">{resource.singular}</h1>
+          <p className="mt-2 text-[12px] text-white/40">Perubahan langsung diterapkan setelah disimpan.</p>
+        </div>
+        {key === "persuratan" && (
+          <Link href={`/admin/persuratan/cetak/${id}`} target="_blank" className="btn btn-outline !px-4 !py-2.5 text-[11px]">
+            <Printer className="h-3.5 w-3.5" /> Cetak / PDF
+          </Link>
+        )}
       </div>
       <ResourceForm resource={resource} id={id} values={values} relationOptions={relationOptions} canDelete />
     </div>
