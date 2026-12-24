@@ -38,7 +38,7 @@ const run = (cmd) => {
 run("npx prisma generate");
 
 if (isPostgres) {
-  run("npx prisma db push");
+  run("npx prisma db push --accept-data-loss");
   run("npx tsx scripts/seed-if-empty.ts");
 }
 

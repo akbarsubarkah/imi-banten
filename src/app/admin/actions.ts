@@ -28,26 +28,26 @@ async function clientIp() {
 
 /* ---------------------------------- auth --------------------------------- */
 export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const email = String(formData.get("email") ?? "").trim();
+  const identifier = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const ip = await clientIp();
   const limit = rateLimit(`login:${ip}`, 6, 10 * 60 * 1000);
   if (!limit.allowed) {
     return { ok: false, message: `Terlalu banyak percobaan masuk. Coba lagi dalam ${Math.ceil(limit.retryAfter / 60)} menit.` };
   }
-  if (!email || !password) {
-    return { ok: false, message: "Email dan kata sandi wajib diisi." };
+  if (!identifier || !password) {
+    return { ok: false, message: "Email/username dan kata sandi wajib diisi." };
   }
 
-  const user = await verifyCredentials(email, password);
+  const user = await verifyCredentials(identifier, password);
   if (!user) {
-    await logAudit({ userName: email || "tidak dikenal", action: "login", entity: "auth", detail: "Login gagal" });
-    return { ok: false, message: "Email atau kata sandi tidak sesuai." };
+    await logAudit({ userName: identifier || "tidak dikenal", action: "login", entity: "auth", detail: "Login gagal atau akun nonaktif" });
+    return { ok: false, message: "Email/username atau kata sandi salah, atau akun dinonaktifkan." };
   }
 
   await createSession(user.id);
-  await logAudit({ userId: user.id, userName: user.name, action: "login", entity: "auth", detail: "Login berhasil" });
-  redirect("/admin");
+  await logAudit({ userId: user.id, userName: user.name, action: "login", entity: "auth", detail: `Login berhasil (${user.role})` });
+  redirect(user.role === "petugas" ? "/admin/scan-kis" : "/admin");
 }
 
 export async function logoutAction() {
@@ -134,6 +134,17 @@ export async function saveResource(_prev: ActionState, formData: FormData): Prom
 
   if (Object.keys(errors).length) {
     return { ok: false, message: "Periksa kembali kolom yang ditandai.", errors };
+  }
+
+  // Pastikan hanya ada satu akun Admin Utama (super_admin)
+  if (resource.key === "pengguna" && data.role === "super_admin") {
+    const existingSuper = await prisma.user.findFirst({
+      where: { role: "super_admin", ...(id ? { NOT: { id } } : {}) },
+      select: { id: true },
+    });
+    if (existingSuper) {
+      return { ok: false, message: "Hanya boleh ada satu akun Admin Utama dalam sistem." };
+    }
   }
 
   // slug otomatis

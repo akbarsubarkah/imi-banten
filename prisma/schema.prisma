@@ -13,15 +13,17 @@ datasource db {
 }
 
 model User {
-  id           String    @id @default(cuid())
+  id           String       @id @default(cuid())
   name         String
-  email        String    @unique
+  username     String?      @unique
+  email        String       @unique
   passwordHash String
-  role         String    @default("editor") // super_admin | admin | editor | pengurus | operator | persuratan
-  active       Boolean   @default(true)
+  role         String       @default("editor") // super_admin | admin | editor | pengurus | operator | persuratan | petugas
+  active       Boolean      @default(true)
   lastLoginAt  DateTime?
-  createdAt    DateTime  @default(now())
+  createdAt    DateTime     @default(now())
   auditLogs    AuditLog[]
+  kisScans     KisScanLog[]
 }
 
 model AuditLog {
@@ -323,4 +325,25 @@ model Letter {
   @@index([type])
   @@index([status])
   @@index([letterDate])
+}
+
+model KisScanLog {
+  id              String   @id @default(cuid())
+  officerId       String
+  officerName     String
+  officerUsername String
+  registrationId  String?
+  kisNumber       String
+  participantName String
+  eventId         String?
+  eventName       String
+  result          String   // valid | ditolak | sudah-diperiksa
+  notes           String?
+  scannedAt       DateTime @default(now())
+  officer         User     @relation(fields: [officerId], references: [id], onDelete: Cascade)
+
+  @@index([officerId])
+  @@index([kisNumber])
+  @@index([scannedAt])
+  @@index([result])
 }

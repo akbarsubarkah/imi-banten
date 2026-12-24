@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ArrowUpRight, Plus, Newspaper, CalendarDays, Users, Inbox, Trophy, Building2, Download } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
@@ -10,6 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminHome() {
   const user = await requireUser();
+  if (user.role === "petugas") redirect("/admin/scan-kis");
   const now = new Date();
 
   const [articles, events, partners, athletes, pendingKis, newMsgs, recentKis, recentAudit, statusGroups] = await Promise.all([

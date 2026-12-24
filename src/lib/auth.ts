@@ -55,6 +55,7 @@ export async function destroySession() {
 export type SessionUser = {
   id: string;
   name: string;
+  username: string | null;
   email: string;
   role: string;
   active: boolean;
@@ -68,7 +69,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
   if (!uid) return null;
   const user = await prisma.user.findUnique({
     where: { id: uid },
-    select: { id: true, name: true, email: true, role: true, active: true },
+    select: { id: true, name: true, username: true, email: true, role: true, active: true },
   });
   if (!user || !user.active) return null;
   return user;
@@ -86,8 +87,14 @@ export async function requirePermission(permission: Permission): Promise<Session
   return user;
 }
 
-export async function verifyCredentials(email: string, password: string) {
-  const user = await prisma.user.findUnique({ where: { email: email.toLowerCase().trim() } });
+export async function verifyCredentials(identifier: string, password: string) {
+  const key = identifier.toLowerCase().trim();
+  if (!key) return null;
+  const user = await prisma.user.findFirst({
+    where: key.includes("@")
+      ? { email: key }
+      : { OR: [{ username: key }, { email: key }] },
+  });
   if (!user || !user.active) return null;
   const ok = await bcrypt.compare(password, user.passwordHash);
   if (!ok) return null;

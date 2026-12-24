@@ -21,8 +21,10 @@ const ICONS: Record<string, string> = {
   hasil: "M4 20V8 M10 20V4 M16 20v-7 M22 20H2",
   pengurus: "M4 20v-2a5 5 0 0 1 10 0v2 M9 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M17 20v-2a4 4 0 0 0-2-3.4 M16 9.5a3 3 0 1 0 0-6",
   kis: "M3 6h18v12H3z M7 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3 M5 16c.5-1.4 3.5-1.4 4 0 M13 10h5 M13 13.5h5",
+  "scan-kis": "M4 8V4h4 M16 4h4v4 M4 16v4h4 M16 20h4v-4 M8 8h3v3H8z M13 8h3v3h-3z M8 13h3v3H8z M13 13h3v3h-3z",
   mitra: "M3 9l2-5h14l2 5 M4 9h16v11H4z M9 20v-6h6v6",
   pesan: "M3 6h18v12H3z M3 6l9 7 9-7",
+  petugas: "M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0 M3 21v-1a7 7 0 0 1 11-5.8 M19 16v6 M16 19h6",
   pengguna: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M4 21v-1a8 8 0 0 1 16 0v1",
   persuratan: "M4 5h16v14H4z M4 7l8 6 8-6 M8 15h8",
   pengaturan: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.4A1.7 1.7 0 0 0 10.6 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6 1h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1z",
@@ -117,6 +119,8 @@ export function AdminShell({
       if (item.key === "pengaturan") return can(user.role, "settings.write");
       if (item.key === "audit") return can(user.role, "audit.read");
       if (item.key === "pengguna") return user.role === "super_admin";
+      if (item.key === "petugas") return can(user.role, "officers.manage");
+      if (item.key === "scan-kis") return can(user.role, "kis.scan");
       if (item.key === "persuratan") return can(user.role, "letters.write");
       return canView(user.role, item.key);
     }),
@@ -152,18 +156,20 @@ export function AdminShell({
         </div>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4">
-          <Link
-            href="/admin"
-            className={cn(
-              "mb-4 flex items-center gap-2.5 px-3 py-2.5 text-[12.5px] transition",
-              pathname === "/admin" ? "bg-white/[0.07] text-white" : "text-white/50 hover:bg-white/[0.03] hover:text-white"
-            )}
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M4 4h7v7H4z M13 4h7v4h-7z M13 11h7v9h-7z M4 13h7v7H4z" />
-            </svg>
-            Ringkasan
-          </Link>
+          {user.role !== "petugas" && (
+            <Link
+              href="/admin"
+              className={cn(
+                "mb-4 flex items-center gap-2.5 px-3 py-2.5 text-[12.5px] transition",
+                pathname === "/admin" ? "bg-white/[0.07] text-white" : "text-white/50 hover:bg-white/[0.03] hover:text-white"
+              )}
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M4 4h7v7H4z M13 4h7v4h-7z M13 11h7v9h-7z M4 13h7v7H4z" />
+              </svg>
+              Ringkasan
+            </Link>
+          )}
 
           {nav.map((group) => {
             const isOps = group.group === "Operasional";

@@ -465,6 +465,7 @@ export const ADMIN_NAV: { group: string; items: { key: string; label: string }[]
     group: "Operasional",
     items: [
       { key: "kis", label: "Pengajuan KIS" },
+      { key: "scan-kis", label: "Scan QR KIS" },
       { key: "mitra", label: "Sponsor & UMKM" },
       { key: "pesan", label: "Pesan masuk" },
     ],
@@ -473,6 +474,7 @@ export const ADMIN_NAV: { group: string; items: { key: string; label: string }[]
     group: "Sistem",
     items: [
       { key: "persuratan", label: "Persuratan" },
+      { key: "petugas", label: "Manajemen Petugas" },
       { key: "pengguna", label: "Pengguna" },
       { key: "pengaturan", label: "Pengaturan" },
       { key: "audit", label: "Audit log" },
