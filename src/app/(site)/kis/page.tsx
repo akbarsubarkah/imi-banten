@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Landmark, ShieldCheck, Clock, FileCheck2, ArrowUpRight } from "lucide-react";
+import { Landmark, ShieldCheck, Clock, FileCheck2, ArrowUpRight, MessageCircle } from "lucide-react";
 import { getSettings } from "@/lib/site";
 import { KIS_CATEGORIES, KIS_BANK_DEFAULTS, rupiah } from "@/lib/kis";
 import { PageHero } from "@/components/ui/page-hero";
@@ -20,6 +20,13 @@ export default async function KisPage() {
     holder: s.kis_bank_holder ?? KIS_BANK_DEFAULTS.kis_bank_holder,
     note: s.kis_transfer_note ?? KIS_BANK_DEFAULTS.kis_transfer_note,
   };
+  const kisPicName = s.kis_pic_name || "Pengurus KIS IMI Banten";
+  const rawWa = (s.kis_whatsapp || s.whatsapp || "").replace(/\D/g, "");
+  const normalizedWa = rawWa.startsWith("0") ? `62${rawWa.slice(1)}` : rawWa;
+  const kisWaDisplay = normalizedWa ? `+${normalizedWa}` : s.phone || "—";
+  const kisWaUrl = normalizedWa
+    ? `https://wa.me/${normalizedWa}?text=${encodeURIComponent("Halo Pengurus KIS IMI Banten, saya ingin menanyakan mengenai pengajuan KIS.")}`
+    : "/kontak";
 
   const mobil = KIS_CATEGORIES.filter((c) => c.group === "Mobil");
   const motor = KIS_CATEGORIES.filter((c) => c.group === "Motor");
@@ -128,12 +135,24 @@ export default async function KisPage() {
               <p className="mt-3 border-t border-white/8 pt-3 text-[11px] leading-relaxed text-white/35">{bank.note}</p>
             </div>
 
-            <div className="border border-white/10 p-6">
-              <p className="eyebrow text-white/35">Butuh bantuan?</p>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
-                Kendala pengajuan atau pembayaran dapat disampaikan ke sekretariat dengan menyertakan kode pengajuan.
+            <div className="border border-emerald-400/25 bg-emerald-400/[0.05] p-6">
+              <p className="eyebrow text-emerald-300">WhatsApp Pengurus KIS</p>
+              <p className="mt-2 text-[13px] font-600 text-white/85">{kisPicName}</p>
+              <p className="mt-1 font-[family-name:var(--font-display)] text-[17px] font-700 tracking-[0.03em] text-white">
+                {kisWaDisplay}
               </p>
-              <Link href="/kontak" className="btn btn-outline mt-4 w-full">Hubungi sekretariat <ArrowUpRight className="h-3 w-3" /></Link>
+              <p className="mt-2 text-[12px] leading-relaxed text-white/55">
+                Kendala pengajuan, verifikasi pembayaran, atau cetak kartu dapat menghubungi pengurus KIS dengan menyertakan kode pengajuan.
+              </p>
+              <a
+                href={kisWaUrl}
+                target={normalizedWa ? "_blank" : undefined}
+                rel={normalizedWa ? "noreferrer" : undefined}
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 border border-emerald-400/40 bg-emerald-500/15 px-3 py-2.5 font-[family-name:var(--font-cond)] text-[10.5px] font-700 uppercase tracking-[0.16em] text-emerald-200 transition hover:bg-emerald-500 hover:text-white"
+              >
+                <MessageCircle className="h-3.5 w-3.5" /> Hubungi WA Pengurus KIS
+              </a>
+              <Link href="/kontak" className="btn btn-outline mt-2.5 w-full">Hubungi sekretariat <ArrowUpRight className="h-3 w-3" /></Link>
             </div>
           </aside>
         </div>

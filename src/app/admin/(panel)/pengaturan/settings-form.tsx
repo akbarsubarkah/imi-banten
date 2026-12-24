@@ -40,6 +40,8 @@ const GROUPS: { title: string; fields: { key: string; label: string; type?: "tex
       { key: "kis_transfer_note", label: "Catatan transfer", type: "textarea" },
       { key: "kis_signer_name", label: "Nama pejabat penandatangan KIS" },
       { key: "kis_signer_title", label: "Jabatan penandatangan KIS" },
+      { key: "kis_pic_name", label: "Nama / Jabatan Pengurus KIS" },
+      { key: "kis_whatsapp", label: "Nomor WhatsApp Pengurus KIS (format 62…)" },
     ],
   },
   {
