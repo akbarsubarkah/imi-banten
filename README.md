@@ -25,13 +25,13 @@ Reset data: `pnpm db:reset` (hapus + seed ulang).
 
 ## Akun dashboard
 
-| Peran | Email | Kata sandi | Cakupan |
-|---|---|---|---|
-| Super Admin | `superadmin@imi-banten.example` | `SuperAdmin2026!` | semua modul + pengguna, pengaturan, audit |
-| Administrator | `admin@imi-banten.example` | `Admin2026!` | seluruh konten & operasional |
-| Editor | `editor@imi-banten.example` | `Editor2026!` | berita & galeri |
-| Pengurus | `pengurus@imi-banten.example` | `Pengurus2026!` | baca data organisasi |
-| Operator | `operator@imi-banten.example` | `Operator2026!` | agenda, pendaftaran, pesan |
+| Peran         | Email                           | Kata sandi        | Cakupan                                   |
+| ------------- | ------------------------------- | ----------------- | ----------------------------------------- |
+| Super Admin   | `superadmin@imi-banten.example` | `SuperAdmin2026!` | semua modul + pengguna, pengaturan, audit |
+| Administrator | `admin@imi-banten.example`      | `Admin2026!`      | seluruh konten & operasional              |
+| Editor        | `editor@imi-banten.example`     | `Editor2026!`     | berita & galeri                           |
+| Pengurus      | `pengurus@imi-banten.example`   | `Pengurus2026!`   | baca data organisasi                      |
+| Operator      | `operator@imi-banten.example`   | `Operator2026!`   | agenda, pendaftaran, pesan                |
 
 > Ganti seluruh akun sebelum publikasi. Kata sandi di-hash dengan bcrypt (10 rounds).
 
@@ -85,15 +85,15 @@ Data pada seed adalah **contoh** dan ditandai pada antarmuka (footer, direktori,
 
 Aplikasi berjalan di **https://imibanten.brfx.my.id** pada aaPanel (Ubuntu 22.04):
 
-| Item | Nilai |
-|---|---|
-| Folder | `/www/wwwroot/imibanten.brfx.my.id` |
-| Proses | PM2 `imi-banten`, port `127.0.0.1:8200` |
-| Node | `/www/server/nodejs/v24.18.0/bin` (wajib di `PATH` saat build) |
-| Nginx | `/www/server/panel/vhost/nginx/imibanten.brfx.my.id.conf` (reverse proxy, `proxy_cache off`) |
-| Database | SQLite `prisma/prod.db` |
-| Backup | `scripts/backup-db.sh`, cron 02:15, retensi 14 hari di `backups/` |
-| Log | `/www/wwwlogs/imibanten.next.*.log`, `imibanten.brfx.my.id*.log` |
+| Item     | Nilai                                                                                        |
+| -------- | -------------------------------------------------------------------------------------------- |
+| Folder   | `/www/wwwroot/imibanten.brfx.my.id`                                                          |
+| Proses   | PM2 `imi-banten`, port `127.0.0.1:8200`                                                      |
+| Node     | `/www/server/nodejs/v24.18.0/bin` (wajib di `PATH` saat build)                               |
+| Nginx    | `/www/server/panel/vhost/nginx/imibanten.brfx.my.id.conf` (reverse proxy, `proxy_cache off`) |
+| Database | SQLite `prisma/prod.db`                                                                      |
+| Backup   | `scripts/backup-db.sh`, cron 02:15, retensi 14 hari di `backups/`                            |
+| Log      | `/www/wwwlogs/imibanten.next.*.log`, `imibanten.brfx.my.id*.log`                             |
 
 Perintah operasional:
 
@@ -111,13 +111,13 @@ Catatan: jika vhost diedit ulang dari panel aaPanel, blok `location /` (proxy ke
 
 Alur pengajuan KIS mengikuti tabel biaya resmi 2026 (Mobil Rp275.000 · Motor Rp175.000) dan pembayaran transfer ke rekening IMI Banten.
 
-| Bagian | Lokasi |
-|---|---|
-| Formulir publik | `/layanan/kis` |
-| Tabel biaya | `src/lib/kis.ts` (16 kategori) |
-| Rekening | Pengaturan → *Pembayaran KIS* (`kis_bank_name`, `kis_bank_account`, `kis_bank_holder`, `kis_transfer_note`) |
-| Dashboard | `/admin/kis` — verifikasi bukti, tolak, terbitkan nomor KIS |
-| Pelacakan | `/lacak?kode=KIS-...` |
+| Bagian          | Lokasi                                                                                                      |
+| --------------- | ----------------------------------------------------------------------------------------------------------- |
+| Formulir publik | `/layanan/kis`                                                                                              |
+| Tabel biaya     | `src/lib/kis.ts` (16 kategori)                                                                              |
+| Rekening        | Pengaturan → _Pembayaran KIS_ (`kis_bank_name`, `kis_bank_account`, `kis_bank_holder`, `kis_transfer_note`) |
+| Dashboard       | `/admin/kis` — verifikasi bukti, tolak, terbitkan nomor KIS                                                 |
+| Pelacakan       | `/lacak?kode=KIS-...`                                                                                       |
 
 Cara kerja:
 

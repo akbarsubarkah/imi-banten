@@ -138,13 +138,13 @@ export function RegistrationForm({
   const allowedGroups =
     configuredClasses.length > 0
       ? [
-          {
-            id: "event-custom",
-            label: activeEvent?.category || "Kelas Agenda",
-            eventCategories: [],
-            classes: configuredClasses,
-          },
-        ]
+        {
+          id: "event-custom",
+          label: activeEvent?.category || "Kelas Agenda",
+          eventCategories: [],
+          classes: configuredClasses,
+        },
+      ]
       : getClassGroupsForEvent(activeEvent?.category, activeEvent?.title);
 
   const [activeGroup, setActiveGroup] = useState(() => allowedGroups[0]?.id ?? "");
@@ -156,10 +156,10 @@ export function RegistrationForm({
   const activeBank: BankInfo | undefined =
     activeEvent?.paymentAccount && activeEvent?.paymentBank
       ? {
-          name: activeEvent.paymentBank,
-          account: activeEvent.paymentAccount,
-          holder: activeEvent.paymentHolder || bank?.holder || "IMI Provinsi Banten",
-        }
+        name: activeEvent.paymentBank,
+        account: activeEvent.paymentAccount,
+        holder: activeEvent.paymentHolder || bank?.holder || "IMI Provinsi Banten",
+      }
       : bank;
 
   const toggleClass = (cls: string) => {
@@ -267,11 +267,10 @@ export function RegistrationForm({
                 key={g.id}
                 type="button"
                 onClick={() => setActiveGroup(g.id)}
-                className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] transition ${
-                  currentGroup.id === g.id
+                className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] transition ${currentGroup.id === g.id
                     ? "border-red bg-red text-ink"
                     : "border-white/12 bg-black/25 text-white/55 hover:border-white/30 hover:text-white"
-                }`}
+                  }`}
               >
                 {g.label}
               </button>
@@ -292,16 +291,14 @@ export function RegistrationForm({
                 key={cls}
                 type="button"
                 onClick={() => toggleClass(cls)}
-                className={`flex items-center gap-2.5 border px-3 py-2 text-left text-[12px] transition ${
-                  active
+                className={`flex items-center gap-2.5 border px-3 py-2 text-left text-[12px] transition ${active
                     ? "border-red bg-red/15 text-white"
                     : "border-white/10 bg-white/[0.02] text-white/65 hover:border-white/25 hover:text-white"
-                }`}
+                  }`}
               >
                 <span
-                  className={`grid h-4 w-4 shrink-0 place-items-center border ${
-                    active ? "border-red bg-red text-ink" : "border-white/25 bg-black/30"
-                  }`}
+                  className={`grid h-4 w-4 shrink-0 place-items-center border ${active ? "border-red bg-red text-ink" : "border-white/25 bg-black/30"
+                    }`}
                 >
                   {active && <Check className="h-3 w-3" />}
                 </span>

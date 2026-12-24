@@ -24,6 +24,7 @@ const ICONS: Record<string, string> = {
   mitra: "M3 9l2-5h14l2 5 M4 9h16v11H4z M9 20v-6h6v6",
   pesan: "M3 6h18v12H3z M3 6l9 7 9-7",
   pengguna: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M4 21v-1a8 8 0 0 1 16 0v1",
+  persuratan: "M4 5h16v14H4z M4 7l8 6 8-6 M8 15h8",
   pengaturan: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.4A1.7 1.7 0 0 0 10.6 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6 1h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1z",
   audit: "M9 11l2 2 4-4 M4 5h16v16H4z",
 };
@@ -116,6 +117,7 @@ export function AdminShell({
       if (item.key === "pengaturan") return can(user.role, "settings.write");
       if (item.key === "audit") return can(user.role, "audit.read");
       if (item.key === "pengguna") return user.role === "super_admin";
+      if (item.key === "persuratan") return can(user.role, "letters.write");
       return canView(user.role, item.key);
     }),
   })).filter((g) => g.items.length > 0);

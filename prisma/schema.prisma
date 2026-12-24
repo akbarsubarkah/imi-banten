@@ -17,7 +17,7 @@ model User {
   name         String
   email        String    @unique
   passwordHash String
-  role         String    @default("editor") // super_admin | admin | editor | pengurus | operator
+  role         String    @default("editor") // super_admin | admin | editor | pengurus | operator | persuratan
   active       Boolean   @default(true)
   lastLoginAt  DateTime?
   createdAt    DateTime  @default(now())
@@ -302,4 +302,25 @@ model StoredFile {
   mimeType  String
   data      Bytes
   createdAt DateTime @default(now())
+}
+
+model Letter {
+  id           String    @id @default(cuid())
+  letterNumber String    @unique
+  type         String    @default("masuk") // masuk | keluar
+  category     String    @default("Umum") // Umum | Undangan | Rekomendasi | Tugas | Keputusan | Pemberitahuan | Lainnya
+  subject      String
+  sender       String
+  recipient    String
+  letterDate   DateTime
+  receivedAt   DateTime?
+  summary      String?
+  fileUrl      String?
+  status       String    @default("baru") // baru | diproses | disetujui | selesai
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([type])
+  @@index([status])
+  @@index([letterDate])
 }

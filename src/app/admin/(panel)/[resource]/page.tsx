@@ -31,6 +31,7 @@ export default async function ResourceListPage({
 
   const user = await requireUser();
   if (resource.superOnly && user.role !== "super_admin") redirect("/admin?denied=1");
+  if (resource.permissionOnly && !can(user.role, resource.permission)) redirect("/admin?denied=1");
   if (!canView(user.role, resource.key)) redirect("/admin?denied=1");
   const writable = can(user.role, resource.permission) && !isReadOnly(user.role);
 

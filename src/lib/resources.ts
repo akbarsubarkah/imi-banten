@@ -36,6 +36,7 @@ export type Resource = {
   include?: Record<string, unknown>;
   baseWhere?: Record<string, unknown>;
   superOnly?: boolean;
+  permissionOnly?: boolean;
   quickStatus?: string[];
 };
 
@@ -394,12 +395,46 @@ export const RESOURCES: Resource[] = [
       { name: "name", label: "Nama", type: "text", required: true },
       { name: "email", label: "Email", type: "text", required: true },
       { name: "password", label: "Kata sandi", type: "password", help: "Kosongkan bila tidak ingin mengubah. Minimal 8 karakter." },
-      { name: "role", label: "Peran", type: "select", required: true, options: ["super_admin", "admin", "editor", "pengurus", "operator"] },
+      { name: "role", label: "Peran", type: "select", required: true, options: ["super_admin", "admin", "editor", "pengurus", "operator", "persuratan"] },
       { name: "active", label: "Akun aktif", type: "switch" },
     ],
     search: ["name", "email", "role"],
     orderBy: { createdAt: "desc" },
     superOnly: true,
+  },
+  {
+    key: "persuratan",
+    label: "Persuratan",
+    singular: "Surat",
+    model: "letter",
+    permission: "letters.write",
+    permissionOnly: true,
+    description: "Kelola surat masuk, surat keluar, disposisi, dan arsip persuratan organisasi.",
+    columns: [
+      { key: "letterNumber", label: "No. Surat" },
+      { key: "type", label: "Jenis" },
+      { key: "subject", label: "Perihal" },
+      { key: "sender", label: "Pengirim" },
+      { key: "recipient", label: "Penerima" },
+      { key: "letterDate", label: "Tanggal", type: "date" },
+      { key: "status", label: "Status", type: "status" },
+    ],
+    fields: [
+      { name: "letterNumber", label: "Nomor surat", type: "text", required: true, placeholder: "001/IMI-BTN/XII/2026" },
+      { name: "type", label: "Jenis surat", type: "select", required: true, options: ["masuk", "keluar"] },
+      { name: "category", label: "Kategori", type: "select", required: true, options: ["Umum", "Undangan", "Rekomendasi", "Tugas", "Keputusan", "Pemberitahuan", "Lainnya"] },
+      { name: "status", label: "Status", type: "select", required: true, options: ["baru", "diproses", "disetujui", "selesai"] },
+      { name: "subject", label: "Perihal", type: "text", required: true, span: 2 },
+      { name: "sender", label: "Pengirim", type: "text", required: true },
+      { name: "recipient", label: "Penerima / Tujuan", type: "text", required: true },
+      { name: "letterDate", label: "Tanggal surat", type: "date", required: true },
+      { name: "receivedAt", label: "Tanggal diterima / dikirim", type: "date" },
+      { name: "fileUrl", label: "Lampiran surat (PDF / Gambar)", type: "file", span: 2 },
+      { name: "summary", label: "Ringkasan / Catatan disposisi", type: "textarea", rows: 4, span: 2 },
+    ],
+    search: ["letterNumber", "subject", "sender", "recipient", "category"],
+    orderBy: { letterDate: "desc" },
+    quickStatus: ["baru", "diproses", "disetujui", "selesai"],
   },
 ];
 
@@ -437,6 +472,7 @@ export const ADMIN_NAV: { group: string; items: { key: string; label: string }[]
   {
     group: "Sistem",
     items: [
+      { key: "persuratan", label: "Persuratan" },
       { key: "pengguna", label: "Pengguna" },
       { key: "pengaturan", label: "Pengaturan" },
       { key: "audit", label: "Audit log" },
