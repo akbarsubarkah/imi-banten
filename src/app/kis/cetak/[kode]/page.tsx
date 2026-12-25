@@ -68,7 +68,7 @@ export default async function PrintKisPage({ params }: { params: Promise<{ kode:
     signerName: settings.kis_signer_name || KIS_SIGNER_DEFAULTS.kis_signer_name,
     signerTitle: settings.kis_signer_title || KIS_SIGNER_DEFAULTS.kis_signer_title,
     siteHost: site,
-    officeContact: settings.email || "Sekretariat IMI Provinsi Banten",
+    officeContact: "Sekretariat IMI Provinsi Banten",
     qrSvg,
     qrDataUrl,
   };
