@@ -318,7 +318,9 @@ export async function createKisByAdmin(_prev: ActionState, formData: FormData): 
   if (!category) errors.category = "Jenis KIS tidak valid.";
 
   const photoFile = formData.get("photo");
-  if (photoFile instanceof File && photoFile.size > 0) {
+  if (!(photoFile instanceof File) || photoFile.size === 0) {
+    errors.photo = "Pas foto 3×4 wajib diunggah.";
+  } else {
     if (photoFile.size > 8 * 1024 * 1024) errors.photo = "Ukuran foto maksimal 8 MB.";
     if (!(photoFile.type || "").startsWith("image/")) errors.photo = "Pas foto harus berupa gambar.";
   }
@@ -429,6 +431,8 @@ export async function updateKisByAdmin(_prev: ActionState, formData: FormData): 
   if (photoFile instanceof File && photoFile.size > 0) {
     if (photoFile.size > 8 * 1024 * 1024) errors.photo = "Ukuran foto maksimal 8 MB.";
     if (!(photoFile.type || "").startsWith("image/")) errors.photo = "Pas foto harus berupa gambar.";
+  } else if (!existing.photo) {
+    errors.photo = "Pas foto 3×4 wajib diunggah.";
   }
 
   if (Object.keys(errors).length) {
