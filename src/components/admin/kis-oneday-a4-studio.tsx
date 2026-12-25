@@ -154,7 +154,7 @@ export function KisOneDayA4Studio({
               <ArrowLeft className="h-3.5 w-3.5" /> Kembali
             </Link>
             <div>
-              <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-sky-300">
+              <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-red">
                 Cetak Format A4 · 210 × 297 mm Portrait
               </p>
               <p className="text-[12.5px] text-white/75">
@@ -169,7 +169,7 @@ export function KisOneDayA4Studio({
               onClick={() => setMode("single")}
               className={cn(
                 "inline-flex items-center gap-1.5 border px-3 py-2 text-[11px] font-600 uppercase tracking-wider transition",
-                mode === "single" ? "border-sky-400 bg-sky-500/20 text-white" : "border-white/15 text-white/55 hover:text-white"
+                mode === "single" ? "border-red bg-red/15 text-white" : "border-white/15 text-white/55 hover:text-white"
               )}
             >
               <CreditCard className="h-3.5 w-3.5" /> Satu Kartu / Hal
@@ -179,7 +179,7 @@ export function KisOneDayA4Studio({
               onClick={() => setMode("batch")}
               className={cn(
                 "inline-flex items-center gap-1.5 border px-3 py-2 text-[11px] font-600 uppercase tracking-wider transition",
-                mode === "batch" ? "border-sky-400 bg-sky-500/20 text-white" : "border-white/15 text-white/55 hover:text-white"
+                mode === "batch" ? "border-red bg-red/15 text-white" : "border-white/15 text-white/55 hover:text-white"
               )}
             >
               <Grid2x2 className="h-3.5 w-3.5" /> Massal (2×5 = 10 / Hal)
@@ -197,7 +197,7 @@ export function KisOneDayA4Studio({
               type="button"
               onClick={() => void handlePrint("cetak")}
               disabled={printing || selectedCards.length === 0}
-              className="btn !bg-sky-500 !text-white hover:!bg-sky-400 !px-4 !py-2 text-[11px] disabled:opacity-50"
+              className="btn !px-4 !py-2 text-[11px] disabled:opacity-50"
             >
               <Printer className="h-3.5 w-3.5" /> Cetak Langsung
             </button>
@@ -259,10 +259,10 @@ export function KisOneDayA4Studio({
                   onClick={() => toggleId(c.id)}
                   className={cn(
                     "flex items-center gap-2.5 border px-3 py-2 text-left transition",
-                    checked ? "border-sky-400/50 bg-sky-500/15 text-white" : "border-white/10 bg-white/[0.02] text-white/60 hover:border-white/25"
+                    checked ? "border-red/50 bg-red/15 text-white" : "border-white/10 bg-white/[0.02] text-white/60 hover:border-white/25"
                   )}
                 >
-                  {checked ? <CheckSquare className="h-4 w-4 shrink-0 text-sky-300" /> : <Square className="h-4 w-4 shrink-0 text-white/30" />}
+                  {checked ? <CheckSquare className="h-4 w-4 shrink-0 text-red" /> : <Square className="h-4 w-4 shrink-0 text-white/30" />}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12px] font-600">{c.fullName}</p>
                     <p className="truncate font-mono text-[10px] text-white/45">

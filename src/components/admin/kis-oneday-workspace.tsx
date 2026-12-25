@@ -291,7 +291,7 @@ export function KisOneDayWorkspace({
                 className={cn(
                   "inline-flex items-center gap-2 border px-3.5 py-2 font-[family-name:var(--font-cond)] text-[10.5px] font-700 uppercase tracking-[0.14em] transition",
                   active
-                    ? "border-sky-400 bg-sky-500/20 text-white"
+                    ? "border-red bg-red/15 text-white"
                     : "border-white/10 bg-white/[0.02] text-white/55 hover:border-white/25 hover:text-white"
                 )}
               >
@@ -312,7 +312,7 @@ export function KisOneDayWorkspace({
           <button
             type="button"
             onClick={() => setTab("registrasi")}
-            className="btn !bg-sky-500 !text-white hover:!bg-sky-400 !px-4 !py-2.5 text-[11px]"
+            className="btn !px-4 !py-2.5 text-[11px]"
           >
             <UserPlus className="h-3.5 w-3.5" /> DAFTAR PESERTA BARU
           </button>
@@ -324,7 +324,7 @@ export function KisOneDayWorkspace({
         <div className="space-y-6">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {[
-              { label: "Peserta Hari Ini", value: stats.todayCount, cls: "text-sky-300" },
+              { label: "Peserta Hari Ini", value: stats.todayCount, cls: "text-red" },
               { label: "Total Pendaftaran", value: stats.totalCount, cls: "text-white" },
               { label: "Total Disetujui", value: stats.approvedCount, cls: "text-emerald-300" },
               { label: "Total Kartu Dicetak", value: stats.printedCount, cls: "text-amber-300" },
@@ -347,7 +347,7 @@ export function KisOneDayWorkspace({
                 <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-white/45">
                   Pelayanan Terbaru
                 </p>
-                <button type="button" onClick={() => setTab("data")} className="text-[11px] text-sky-300 hover:underline">
+                <button type="button" onClick={() => setTab("data")} className="text-[11px] text-red hover:underline">
                   Lihat semua
                 </button>
               </div>
@@ -369,7 +369,7 @@ export function KisOneDayWorkspace({
                         {(r.status === "disetujui" || r.status === "selesai") && (
                           <Link
                             href={`/admin/kis-oneday/cetak/${r.id}`}
-                            className="border border-sky-400/35 bg-sky-500/15 px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-sky-200 hover:bg-sky-500 hover:text-white"
+                            className="border border-red/40 bg-red/15 px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-red-2 hover:bg-red hover:text-ink"
                           >
                             Cetak
                           </Link>
@@ -408,7 +408,7 @@ export function KisOneDayWorkspace({
               <button
                 type="button"
                 onClick={() => setTab("registrasi")}
-                className="btn mt-5 w-full !bg-sky-500 !text-white hover:!bg-sky-400"
+                className="btn mt-5 w-full"
               >
                 <UserPlus className="h-4 w-4" /> DAFTAR PESERTA BARU
               </button>
@@ -422,7 +422,7 @@ export function KisOneDayWorkspace({
         <form action={formAction} className="admin-card space-y-6 p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 pb-4">
             <div>
-              <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-sky-300">
+              <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-red">
                 One-Stop Service · Walk-In Registration
               </p>
               <h2 className="mt-1 font-[family-name:var(--font-display)] text-[20px] font-800 uppercase text-white">
@@ -433,7 +433,7 @@ export function KisOneDayWorkspace({
               <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.14em] text-white/40">
                 Nomor KIS
               </p>
-              <p className="font-mono text-[12px] font-700 text-sky-300">KIS-BTN-TAHUN-OD-KATEGORI-XXXX</p>
+              <p className="font-mono text-[12px] font-700 text-red">KIS-BTN-TAHUN-OD-KATEGORI-XXXX</p>
             </div>
           </div>
 
@@ -491,7 +491,7 @@ export function KisOneDayWorkspace({
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={onPhotoChange}
-                  className="w-full border border-dashed border-white/15 bg-black/25 px-3 py-2 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-sky-500 file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
+                  className="w-full border border-dashed border-white/15 bg-black/25 px-3 py-2 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-ink"
                 />
                 <p className="text-[11px] text-white/40">Foto berlatar polos (JPG/PNG/WebP, maks. 8 MB).</p>
               </div>
@@ -577,7 +577,7 @@ export function KisOneDayWorkspace({
             </div>
 
             <div>
-              <label htmlFor="institution" className="admin-label">Klub / Tim / Instansi</label>
+              <label htmlFor="institution" className="admin-label">Klub / Tim / Instansi (opsional)</label>
               <input id="institution" name="institution" type="text" className="admin-input mt-1" placeholder="Nama klub / instansi (opsional)" />
             </div>
 
@@ -667,7 +667,7 @@ export function KisOneDayWorkspace({
             </div>
 
             <div>
-              <label htmlFor="purpose" className="admin-label">Keperluan Pendaftaran</label>
+              <label htmlFor="purpose" className="admin-label">Keperluan Pendaftaran (opsional)</label>
               <input
                 id="purpose"
                 name="purpose"
@@ -698,7 +698,7 @@ export function KisOneDayWorkspace({
               name="intent"
               value="approve"
               disabled={submitting}
-              className="btn !bg-sky-500 !text-white hover:!bg-sky-400 !px-6 !py-2.5 text-[11px] disabled:opacity-50"
+              className="btn !px-6 !py-2.5 text-[11px] disabled:opacity-50"
             >
               <CheckCircle2 className="h-4 w-4" />
               {submitting ? "Memproses…" : "SETUJUI DAN TERBITKAN"}
@@ -757,7 +757,7 @@ export function KisOneDayWorkspace({
                     const st = STATUS_STYLE[r.status] ?? STATUS_STYLE.draft;
                     return (
                       <tr key={r.id} className="hover:bg-white/[0.015]">
-                        <td className="px-4 py-3 font-mono text-[11.5px] text-sky-300">
+                        <td className="px-4 py-3 font-mono text-[11.5px] text-red">
                           {r.registrationNumber ?? "DRAFT"}
                         </td>
                         <td className="px-4 py-3">
@@ -786,7 +786,7 @@ export function KisOneDayWorkspace({
                             {r.status === "draft" && (
                               <form action={approveKisOneDayAction}>
                                 <input type="hidden" name="id" value={r.id} />
-                                <button type="submit" className="border border-sky-400/40 bg-sky-500/15 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.1em] text-sky-200 hover:bg-sky-500 hover:text-white">
+                                <button type="submit" className="border border-red/40 bg-red/15 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.1em] text-red-2 hover:bg-red hover:text-ink">
                                   Setujui &amp; Terbitkan
                                 </button>
                               </form>
@@ -794,7 +794,7 @@ export function KisOneDayWorkspace({
                             {(r.status === "disetujui" || r.status === "selesai") && (
                               <Link
                                 href={`/admin/kis-oneday/cetak/${r.id}`}
-                                className="inline-flex items-center gap-1 border border-sky-400/40 bg-sky-500/15 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.1em] text-sky-200 hover:bg-sky-500 hover:text-white"
+                                className="inline-flex items-center gap-1 border border-red/40 bg-red/15 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.1em] text-red-2 hover:bg-red hover:text-ink"
                               >
                                 <Printer className="h-3 w-3" /> {r.printCount > 0 ? "Cetak Ulang" : "Cetak Kartu"}
                               </Link>
@@ -867,7 +867,7 @@ export function KisOneDayWorkspace({
                 {histories.map((h) => (
                   <tr key={h.id} className="hover:bg-white/[0.015]">
                     <td className="px-4 py-3 text-[11.5px] text-white/50">{fmtDateTime(h.createdAt)}</td>
-                    <td className="px-4 py-3 font-mono text-[11.5px] text-sky-300">{h.registrationNumber ?? "DRAFT"}</td>
+                    <td className="px-4 py-3 font-mono text-[11.5px] text-red">{h.registrationNumber ?? "DRAFT"}</td>
                     <td className="px-4 py-3 text-[12px] text-white/85">{h.fullName}</td>
                     <td className="px-4 py-3 text-[11.5px] text-white/70">
                       {h.fromStatus ? `${h.fromStatus} → ${h.toStatus}` : h.toStatus}
@@ -895,7 +895,7 @@ export function KisOneDayWorkspace({
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="admin-card p-5">
               <p className="font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.18em] text-white/45">Total Kartu Diterbitkan</p>
-              <p className="mt-2 font-[family-name:var(--font-display)] text-[28px] font-800 text-sky-300">{stats.approvedCount}</p>
+              <p className="mt-2 font-[family-name:var(--font-display)] text-[28px] font-800 text-red">{stats.approvedCount}</p>
             </div>
             <div className="admin-card p-5">
               <p className="font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.18em] text-white/45">Selesai Dicetak</p>
@@ -918,7 +918,7 @@ export function KisOneDayWorkspace({
                   <div key={d.label} className="flex flex-1 flex-col items-center gap-1.5">
                     <span className="text-[10px] text-white/60">{d.count}</span>
                     <div
-                      className="w-full bg-sky-500/80 transition-all"
+                      className="w-full bg-red/80 transition-all"
                       style={{ height: `${Math.max(4, Math.round((d.count / maxDaily) * 110))}px` }}
                     />
                     <span className="text-[9.5px] text-white/40">{d.label}</span>
@@ -1000,7 +1000,7 @@ export function KisOneDayWorkspace({
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {officerStats.map((o) => (
                   <span key={o.id} className="border border-white/10 bg-white/[0.02] px-3 py-1.5 text-[11.5px] text-white/75">
-                    {o.name}: <strong className="text-sky-300">{o.count}</strong>
+                    {o.name}: <strong className="text-red">{o.count}</strong>
                   </span>
                 ))}
               </div>
@@ -1010,7 +1010,7 @@ export function KisOneDayWorkspace({
           {/* Pengaturan Ukuran & Header Kartu */}
           <form action={settingsAction} className="admin-card space-y-4 p-6">
             <div className="flex items-center gap-2 border-b border-white/8 pb-3">
-              <Settings className="h-4 w-4 text-sky-300" />
+              <Settings className="h-4 w-4 text-red" />
               <p className="font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.18em] text-white/75">
                 Pengaturan Kartu KIS One Day
               </p>

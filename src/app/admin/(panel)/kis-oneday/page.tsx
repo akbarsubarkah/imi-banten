@@ -112,7 +112,7 @@ export default async function KisOneDayPage({
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.2em] text-sky-300">
+        <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.2em] text-red">
           Offline Walk-In Registration · One-Stop Service
         </p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-[26px] font-800 uppercase leading-none tracking-[-0.02em] text-white">

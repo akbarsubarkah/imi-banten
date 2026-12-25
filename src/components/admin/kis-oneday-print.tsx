@@ -75,7 +75,7 @@ export function KisOneDayPrintStudio({
               <ArrowLeft className="h-3.5 w-3.5" /> Kembali
             </Link>
             <div>
-              <p className="font-mono text-[12px] font-700 text-sky-300">{card.registrationNumber}</p>
+              <p className="font-mono text-[12px] font-700 text-red">{card.registrationNumber}</p>
               <p className="text-[12px] text-white/60">
                 {card.fullName} · Dicetak {card.printCount}x
               </p>
@@ -113,7 +113,7 @@ export function KisOneDayPrintStudio({
               type="button"
               onClick={() => void handlePrint("cetak")}
               disabled={printing}
-              className="btn !bg-sky-500 !text-white hover:!bg-sky-400 !px-4 !py-2 text-[11px]"
+              className="btn !px-4 !py-2 text-[11px]"
             >
               {card.printCount > 0 ? <RotateCcw className="h-3.5 w-3.5" /> : <Printer className="h-3.5 w-3.5" />}
               {card.printCount > 0 ? "CETAK ULANG" : "CETAK KARTU"}
