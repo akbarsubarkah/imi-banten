@@ -78,7 +78,7 @@ export function KisOneDayCard({
       </div>
 
       {/* Isi Kartu */}
-      <div className="relative z-10 flex min-h-0 flex-1 items-center gap-[2.6mm] px-[3mm] py-[2mm]">
+      <div className="relative z-10 flex min-h-0 flex-1 items-start gap-[2.6mm] px-[3mm] pt-[1.8mm] pb-[1.5mm]">
         <div className="min-w-0 flex-1">
           <p className="truncate text-[2.65mm] font-extrabold uppercase tracking-tight text-[#0a1440]">
             {card.fullName}
