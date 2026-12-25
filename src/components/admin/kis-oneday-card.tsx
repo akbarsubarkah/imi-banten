@@ -138,7 +138,7 @@ export function KisOneDayCard({
 
       {/* Footer */}
       <footer className="relative z-10 flex items-center justify-between bg-[#0a1440] px-[3mm] py-[1mm] text-[1.42mm] font-semibold text-white/85">
-        <span>Petugas Penerbit: {card.officerName}</span>
+        <span>Sekretariat IMI Provinsi Banten</span>
         <span className="text-[#f5e400]">SAH UNTUK EVENT TERTERA</span>
       </footer>
     </div>
