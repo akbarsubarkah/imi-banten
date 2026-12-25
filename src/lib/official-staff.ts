@@ -108,10 +108,16 @@ export const OFFICIAL_PROVINCE_STAFF: OfficialStaffSeed[] = [
 ];
 
 export const PLACEHOLDER_STAFF_SLUGS = [
+  "tb-roy-fachroji-basuni",
   "pengurus-1",
   "pengurus-2",
   "pengurus-3",
   "pengurus-4",
+  "pengurus-5",
+  "pengurus-6",
+  "pengurus-7",
+  "pengurus-8",
+  "pengurus-9",
   "bidang-1-organisasi",
   "bidang-2-olahraga-motor",
   "bidang-3-olahraga-mobil",

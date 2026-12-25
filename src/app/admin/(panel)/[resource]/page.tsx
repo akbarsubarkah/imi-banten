@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Plus, Search, Pencil, Trash2, ArrowLeft, ArrowRight, Download, Printer } from "lucide-react";
+import { Plus, Search, Pencil, Trash2, ArrowLeft, ArrowRight, Download, Printer, RefreshCw } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can, canView, isReadOnly } from "@/lib/rbac";
 import { getResource } from "@/lib/resources";
-import { deleteResource, quickStatusAction } from "@/app/admin/actions";
+import { deleteResource, quickStatusAction, syncOfficialStaffAction } from "@/app/admin/actions";
 import { StatusPill } from "@/components/ui/badge";
 import { formatDate } from "@/lib/utils";
 
@@ -22,7 +22,7 @@ export default async function ResourceListPage({
   searchParams,
 }: {
   params: Promise<{ resource: string }>;
-  searchParams: Promise<{ q?: string; page?: string; saved?: string; deleted?: string; updated?: string; status?: string }>;
+  searchParams: Promise<{ q?: string; page?: string; saved?: string; deleted?: string; updated?: string; synced?: string; status?: string }>;
 }) {
   const { resource: key } = await params;
   const sp = await searchParams;
@@ -94,6 +94,13 @@ export default async function ResourceListPage({
               </a>
             </>
           )}
+          {writable && resource.key === "pengurus" && (
+            <form action={syncOfficialStaffAction}>
+              <button type="submit" className="btn btn-outline !px-3.5 !py-2.5 text-[10.5px]">
+                <RefreshCw className="h-3.5 w-3.5" /> Sinkronkan Pengurus Provinsi
+              </button>
+            </form>
+          )}
           {writable && (
             <Link href={`/admin/${resource.key}/new`} className="btn !px-4 !py-2.5 text-[11px]">
               <Plus className="h-3.5 w-3.5" /> Tambah
@@ -102,9 +109,15 @@ export default async function ResourceListPage({
         </div>
       </div>
 
-      {(sp.saved || sp.deleted || sp.updated) && (
+      {(sp.saved || sp.deleted || sp.updated || sp.synced) && (
         <div className="border border-emerald-400/25 bg-emerald-400/[0.07] px-4 py-3 text-[12px] text-emerald-200">
-          {sp.saved ? "Data berhasil disimpan." : sp.deleted ? "Data berhasil dihapus." : "Status berhasil diperbarui."}
+          {sp.synced
+            ? "Seluruh Pengurus Provinsi (75 posisi SK 065/IMI/KEP/IV/2024) berhasil disinkronkan ke manajemen data pengurus."
+            : sp.saved
+              ? "Data berhasil disimpan."
+              : sp.deleted
+                ? "Data berhasil dihapus."
+                : "Status berhasil diperbarui."}
         </div>
       )}
 

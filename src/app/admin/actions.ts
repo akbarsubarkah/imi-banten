@@ -6,7 +6,8 @@ import { headers } from "next/headers";
 import { saveUpload as saveUploadFile } from "@/lib/upload";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
-import { can, type Permission } from "@/lib/rbac";
+import { can, isReadOnly, type Permission } from "@/lib/rbac";
+import { OFFICIAL_PROVINCE_STAFF, OFFICIAL_STAFF_BIO, OFFICIAL_STAFF_PERIOD, PLACEHOLDER_STAFF_SLUGS } from "@/lib/official-staff";
 import { createSession, destroySession, getCurrentUser, hashPassword, requireUser, verifyCredentials } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 import { rateLimit } from "@/lib/rate-limit";
@@ -645,5 +646,50 @@ export async function changeOwnPassword(_prev: ActionState, formData: FormData):
   await prisma.user.update({ where: { id: user.id }, data: { passwordHash: await hashPassword(password) } });
   await logAudit({ userId: user.id, userName: user.name, action: "update", entity: "user", entityId: user.id, detail: "Mengubah kata sandi sendiri" });
   return { ok: true, message: "Kata sandi berhasil diperbarui." };
+}
+
+export async function syncOfficialStaffAction() {
+  const user = await requireUser();
+  if (!can(user.role, "staff.write") || isReadOnly(user.role)) {
+    redirect("/admin/pengurus?denied=1");
+  }
+
+  await prisma.staff.deleteMany({
+    where: { slug: { in: PLACEHOLDER_STAFF_SLUGS } },
+  });
+
+  for (const s of OFFICIAL_PROVINCE_STAFF) {
+    await prisma.staff.upsert({
+      where: { slug: s.slug },
+      update: {
+        name: s.name,
+        position: s.position,
+        bidang: s.bidang,
+        order: s.order,
+        period: OFFICIAL_STAFF_PERIOD,
+        bio: OFFICIAL_STAFF_BIO,
+        published: true,
+      },
+      create: {
+        ...s,
+        photo: null,
+        period: OFFICIAL_STAFF_PERIOD,
+        bio: OFFICIAL_STAFF_BIO,
+        published: true,
+      },
+    });
+  }
+
+  await logAudit({
+    userId: user.id,
+    userName: user.name,
+    action: "sync",
+    entity: "staff",
+    detail: `Menyinkronkan ${OFFICIAL_PROVINCE_STAFF.length} pengurus provinsi (SK 065/IMI/KEP/IV/2024)`,
+  });
+
+  revalidatePath("/admin/pengurus");
+  revalidatePath("/profil");
+  redirect("/admin/pengurus?synced=1");
 }
 
