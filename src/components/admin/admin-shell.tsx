@@ -246,6 +246,7 @@ export function AdminShell({
 
           <div className="flex items-center gap-3">
             {/* Lonceng notifikasi operasional */}
+            {user.role !== "petugas" && (
             <div className="relative" ref={notifRef}>
               <button
                 type="button"
@@ -358,6 +359,7 @@ export function AdminShell({
                 </div>
               )}
             </div>
+            )}
 
             <span className="hidden border border-white/10 px-2.5 py-1 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/40 sm:inline-block">
               {ROLE_LABEL[user.role] ?? user.role}
