@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
     });
     if (existing) {
       result = "sudah-diperiksa";
-      notes = `Kartu sudah diperiksa pada ${fmtWaktu(existing.scannedAt)} oleh ${existing.officerName}.`;
+      notes = `Kartu ini sudah pernah diperiksa pada ${fmtWaktu(existing.scannedAt)} oleh ${existing.officerName}. Tidak perlu scan ulang.`;
     }
   }
 

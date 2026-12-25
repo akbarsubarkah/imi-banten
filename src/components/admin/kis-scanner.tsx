@@ -124,6 +124,8 @@ export function KisScanner({
         setLastResult(data);
         setLogs((prev) => [data.scan, ...prev].slice(0, 50));
         setManualCode("");
+        // Hentikan kamera otomatis setelah hasil keluar agar tidak terpindai berkali-kali
+        stopCamera();
       } catch {
         setCameraError("Koneksi bermasalah saat memvalidasi QR KIS.");
       } finally {
@@ -131,7 +133,7 @@ export function KisScanner({
         setBusy(false);
       }
     },
-    [eventId, customEvent]
+    [eventId, customEvent, stopCamera]
   );
 
   const tick = useCallback(() => {
@@ -359,6 +361,23 @@ export function KisScanner({
                 <div className="border-t border-white/8 pt-3 text-[11px] text-white/40">
                   Event: <span className="text-white/75">{lastResult.scan.eventName}</span> · Waktu:{" "}
                   <span className="text-white/75">{fmtTime(lastResult.scan.scannedAt)}</span>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border border-sky-400/25 bg-sky-400/[0.06] px-4 py-3">
+                  <p className="text-[11.5px] text-sky-200">
+                    Kartu sudah diproses dan kamera dijeda otomatis agar tidak terpindai berkali-kali.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLastResult(null);
+                      lastScannedRef.current = { value: "", at: 0 };
+                      void startCamera();
+                    }}
+                    className="btn shrink-0 !px-3.5 !py-2 text-[10.5px]"
+                  >
+                    <Camera className="h-3.5 w-3.5" /> Scan Kartu Berikutnya
+                  </button>
                 </div>
               </div>
             )}
