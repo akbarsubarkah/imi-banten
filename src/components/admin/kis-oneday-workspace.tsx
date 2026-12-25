@@ -914,12 +914,32 @@ export function KisOneDayWorkspace({
           </div>
 
           {/* Filter & Ekspor PDF / Excel */}
-          <div className="admin-card space-y-4 p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-white/45">
-                Filter Laporan &amp; Ekspor ({filteredRecords.length} data)
-              </p>
-              <div className="flex flex-wrap gap-2">
+          <div className="admin-card space-y-5 p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/8 pb-4">
+              <div>
+                <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-white/60">
+                  Filter Laporan &amp; Ekspor ({filteredRecords.length} data)
+                </p>
+                <p className="mt-1 text-[11.5px] text-white/40">
+                  Saring data peserta berdasarkan tanggal daftar, bulan, event, petugas, atau status sebelum mengunduh PDF / Excel.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {(dateFilter || monthFilter || eventFilter || officerFilter || statusFilter) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDateFilter("");
+                      setMonthFilter("");
+                      setEventFilter("");
+                      setOfficerFilter("");
+                      setStatusFilter("");
+                    }}
+                    className="btn btn-outline !px-3 !py-2 text-[10.5px] text-white/65"
+                  >
+                    Reset Filter
+                  </button>
+                )}
                 <a
                   href={`/admin/export/kis-oneday?format=pdf${exportQuery ? `&${exportQuery}` : ""}`}
                   className="btn btn-outline !px-3.5 !py-2 text-[10.5px]"
@@ -935,28 +955,70 @@ export function KisOneDayWorkspace({
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              <input type="date" value={dateFilter} onChange={(e) => setDateFilter(e.target.value)} className="admin-input text-[12px]" aria-label="Filter tanggal" />
-              <input type="month" value={monthFilter} onChange={(e) => setMonthFilter(e.target.value)} className="admin-input text-[12px]" aria-label="Filter bulan" />
-              <select value={eventFilter} onChange={(e) => setEventFilter(e.target.value)} className="admin-input text-[12px]">
-                <option value="">Semua Event</option>
-                {events.map((ev) => (
-                  <option key={ev.id} value={ev.id}>{ev.title}</option>
-                ))}
-              </select>
-              <select value={officerFilter} onChange={(e) => setOfficerFilter(e.target.value)} className="admin-input text-[12px]">
-                <option value="">Semua Petugas</option>
-                {officers.map((o) => (
-                  <option key={o.id} value={o.id}>{o.name}</option>
-                ))}
-              </select>
-              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="admin-input text-[12px]">
-                <option value="">Semua Status</option>
-                <option value="draft">Draft</option>
-                <option value="disetujui">Disetujui</option>
-                <option value="selesai">Selesai</option>
-                <option value="dibatalkan">Dibatalkan</option>
-              </select>
+            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+              <div>
+                <label htmlFor="rep-date" className="admin-label">Tanggal Daftar</label>
+                <input
+                  id="rep-date"
+                  type="date"
+                  value={dateFilter}
+                  onChange={(e) => setDateFilter(e.target.value)}
+                  className="admin-input mt-1 text-[12px]"
+                />
+              </div>
+              <div>
+                <label htmlFor="rep-month" className="admin-label">Bulan Daftar</label>
+                <input
+                  id="rep-month"
+                  type="month"
+                  value={monthFilter}
+                  onChange={(e) => setMonthFilter(e.target.value)}
+                  className="admin-input mt-1 text-[12px]"
+                />
+              </div>
+              <div>
+                <label htmlFor="rep-event" className="admin-label">Event</label>
+                <select
+                  id="rep-event"
+                  value={eventFilter}
+                  onChange={(e) => setEventFilter(e.target.value)}
+                  className="admin-input mt-1 text-[12px]"
+                >
+                  <option value="">Semua Event</option>
+                  {events.map((ev) => (
+                    <option key={ev.id} value={ev.id}>{ev.title}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="rep-officer" className="admin-label">Petugas Penerbit</label>
+                <select
+                  id="rep-officer"
+                  value={officerFilter}
+                  onChange={(e) => setOfficerFilter(e.target.value)}
+                  className="admin-input mt-1 text-[12px]"
+                >
+                  <option value="">Semua Petugas</option>
+                  {officers.map((o) => (
+                    <option key={o.id} value={o.id}>{o.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="rep-status" className="admin-label">Status Kartu</label>
+                <select
+                  id="rep-status"
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="admin-input mt-1 text-[12px]"
+                >
+                  <option value="">Semua Status</option>
+                  <option value="draft">Draft</option>
+                  <option value="disetujui">Disetujui</option>
+                  <option value="selesai">Selesai</option>
+                  <option value="dibatalkan">Dibatalkan</option>
+                </select>
+              </div>
             </div>
 
             {/* Rekap per Petugas */}
