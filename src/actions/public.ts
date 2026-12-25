@@ -202,7 +202,7 @@ const kisSchema = person.extend({
     .string()
     .trim()
     .regex(/^\d{16}$/, "NIK harus tepat 16 digit angka"),
-  ktaNumber: z.string().trim().max(40, "No. KTA maksimal 40 karakter").optional().default(""),
+  ktaNumber: z.string().trim().min(3, "No. KTA IMI wajib diisi").max(40, "No. KTA maksimal 40 karakter"),
   birthPlace: z.string().trim().min(2, "Tempat lahir wajib diisi").max(60),
   birthDate: z
     .string()

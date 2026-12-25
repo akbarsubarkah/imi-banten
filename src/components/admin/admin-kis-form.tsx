@@ -158,14 +158,15 @@ export function AdminKisForm({
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="ktaNumber" className="admin-label">No. KTA IMI</label>
+            <label htmlFor="ktaNumber" className="admin-label">No. KTA IMI *</label>
             <input
               id="ktaNumber"
               name="ktaNumber"
+              required
               value={ktaNumber}
               onChange={(e) => setKtaNumber(e.target.value)}
               className="admin-input font-mono tracking-[0.06em]"
-              placeholder="Nomor Kartu Tanda Anggota (opsional)"
+              placeholder="Nomor Kartu Tanda Anggota IMI"
             />
             {state.errors?.ktaNumber && <p className="mt-1 text-[11px] text-red-2">{state.errors.ktaNumber}</p>}
           </div>

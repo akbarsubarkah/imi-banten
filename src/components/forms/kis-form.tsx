@@ -203,14 +203,15 @@ export function KisForm({ bank }: { bank: Bank }) {
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="ktaNumber" className="field-label">No. KTA IMI</label>
+          <label htmlFor="ktaNumber" className="field-label">No. KTA IMI <span className="text-red">*</span></label>
           <input
             id="ktaNumber"
             name="ktaNumber"
+            required
             value={ktaNumber}
             onChange={(e) => setKtaNumber(e.target.value)}
             className="field font-mono tracking-[0.06em]"
-            placeholder="Nomor Kartu Tanda Anggota (jika sudah memiliki KTA)"
+            placeholder="Nomor Kartu Tanda Anggota IMI"
           />
           {state.errors?.ktaNumber && <p className="mt-1.5 text-[11px] text-red-2">{state.errors.ktaNumber}</p>}
         </div>

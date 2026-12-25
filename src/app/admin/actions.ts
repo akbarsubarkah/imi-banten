@@ -307,6 +307,7 @@ export async function createKisByAdmin(_prev: ActionState, formData: FormData): 
   const errors: Record<string, string> = {};
   if (name.length < 3) errors.name = "Nama minimal 3 karakter.";
   if (nik && nik.length !== 16) errors.nik = "NIK harus tepat 16 digit angka.";
+  if (!ktaNumber) errors.ktaNumber = "No. KTA IMI wajib diisi.";
   if (!birthPlace) errors.birthPlace = "Tempat lahir wajib diisi.";
   if (!birthDate) errors.birthDate = "Tanggal lahir wajib diisi.";
   if (!address) errors.address = "Alamat wajib diisi.";
@@ -415,6 +416,7 @@ export async function updateKisByAdmin(_prev: ActionState, formData: FormData): 
   const errors: Record<string, string> = {};
   if (name.length < 3) errors.name = "Nama minimal 3 karakter.";
   if (nik && nik.length !== 16) errors.nik = "NIK harus tepat 16 digit angka.";
+  if (!ktaNumber) errors.ktaNumber = "No. KTA IMI wajib diisi.";
   if (!birthPlace) errors.birthPlace = "Tempat lahir wajib diisi.";
   if (!birthDate) errors.birthDate = "Tanggal lahir wajib diisi.";
   if (!address) errors.address = "Alamat wajib diisi.";
