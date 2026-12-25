@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { formatDate } from "@/lib/utils";
-import { getKisActiveYear, kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
+import { getKisActiveYear, kisGroupWhere, kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
 import { issueKisNumber, rejectKisPayment, verifyKisPayment } from "@/app/admin/actions";
 import { DeleteKisButton } from "@/components/admin/delete-kis-button";
 
@@ -19,6 +19,12 @@ const FILTERS = [
   { key: "ditolak", label: "Ditolak" },
 ];
 
+const GROUP_FILTERS = [
+  { key: "", label: "Semua Jenis" },
+  { key: "Motor", label: "Motor" },
+  { key: "Mobil", label: "Mobil" },
+];
+
 const pill: Record<string, string> = {
   "belum-bayar": "border-white/20 bg-white/5 text-white/55",
   "menunggu-verifikasi": "border-amber-400/40 bg-amber-400/10 text-amber-300",
@@ -29,20 +35,23 @@ const pill: Record<string, string> = {
 export default async function AdminKisPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; q?: string; verified?: string; rejected?: string; issued?: string; needpay?: string; created?: string; saved?: string; deleted?: string }>;
+  searchParams: Promise<{ status?: string; group?: string; q?: string; verified?: string; rejected?: string; issued?: string; needpay?: string; created?: string; saved?: string; deleted?: string }>;
 }) {
   const user = await requireUser();
   if (!can(user.role, "registrations.write")) redirect("/admin?denied=1");
 
   const sp = await searchParams;
   const status = sp.status ?? "";
+  const group = sp.group === "Motor" || sp.group === "Mobil" ? sp.group : "";
   const q = sp.q?.trim() ?? "";
 
   const isKis = { OR: [{ type: "kis" }, { code: { startsWith: "KIS-" } }] };
+  const groupFilter = kisGroupWhere(group);
   const where = {
     AND: [
       isKis,
       ...(status ? [{ paymentStatus: status }] : []),
+      ...(groupFilter ? [groupFilter] : []),
       ...(q ? [{ OR: [{ code: { contains: q } }, { name: { contains: q } }, { email: { contains: q } }, { nik: { contains: q } }, { kisNumber: { contains: q } }] }] : []),
     ],
   };
@@ -73,6 +82,7 @@ export default async function AdminKisPage({
 
   const exportParams = new URLSearchParams({
     ...(status ? { status } : {}),
+    ...(group ? { group } : {}),
     ...(q ? { q } : {}),
   }).toString();
 
@@ -137,22 +147,50 @@ export default async function AdminKisPage({
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex flex-wrap gap-1.5">
-          {FILTERS.map((f) => (
-            <Link
-              key={f.label}
-              href={`/admin/kis${f.key ? `?status=${f.key}` : ""}`}
-              className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
-                status === f.key ? "border-red bg-red text-ink" : "border-white/10 text-white/45 hover:border-white/30"
-              }`}
-            >
-              {f.label}
-            </Link>
-          ))}
+          {FILTERS.map((f) => {
+            const p = new URLSearchParams({
+              ...(f.key ? { status: f.key } : {}),
+              ...(group ? { group } : {}),
+              ...(q ? { q } : {}),
+            }).toString();
+            return (
+              <Link
+                key={f.label}
+                href={`/admin/kis${p ? `?${p}` : ""}`}
+                className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
+                  status === f.key ? "border-red bg-red text-ink" : "border-white/10 text-white/45 hover:border-white/30"
+                }`}
+              >
+                {f.label}
+              </Link>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap gap-1.5 border-l border-white/10 pl-3">
+          {GROUP_FILTERS.map((g) => {
+            const p = new URLSearchParams({
+              ...(status ? { status } : {}),
+              ...(g.key ? { group: g.key } : {}),
+              ...(q ? { q } : {}),
+            }).toString();
+            return (
+              <Link
+                key={g.label}
+                href={`/admin/kis${p ? `?${p}` : ""}`}
+                className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
+                  group === g.key ? "border-amber-400 bg-amber-400 text-ink" : "border-white/10 text-white/45 hover:border-white/30"
+                }`}
+              >
+                {g.label}
+              </Link>
+            );
+          })}
         </div>
         <form action="/admin/kis" className="flex items-center gap-2 border border-white/10 bg-black/25 px-3">
           <Search className="h-3.5 w-3.5 text-white/25" />
           <input name="q" defaultValue={q} placeholder="Cari kode / nama / email…" className="w-[220px] bg-transparent py-2 text-[12px] text-white outline-none placeholder:text-white/25" />
           {status && <input type="hidden" name="status" value={status} />}
+          {group && <input type="hidden" name="group" value={group} />}
         </form>
       </div>
 

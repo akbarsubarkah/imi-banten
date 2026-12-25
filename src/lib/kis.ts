@@ -37,6 +37,32 @@ export function findKisCategory(code: string) {
   return KIS_CATEGORIES.find((c) => c.code === code);
 }
 
+export function getKisGroup(category?: string | null): KisGroup | null {
+  const raw = (category ?? "").trim().toUpperCase();
+  if (!raw) return null;
+  const matched = KIS_CATEGORIES.find((c) => c.code.toUpperCase() === raw);
+  if (matched) return matched.group;
+  if (/^(A\d|B\d)/.test(raw) || raw.includes("MOBIL") || raw.includes("KARTING") || raw.includes("SLALOM") || raw.includes("DRIFT") || raw.includes("RALLY") || raw.includes("DRAGRACE")) {
+    return "Mobil";
+  }
+  if (/^C\d/.test(raw) || raw.includes("MOTOR") || raw.includes("MOTOCROSS") || raw.includes("GRASSTRACK") || raw.includes("SUPERMOTO") || raw.includes("DRAGBIKE") || raw.includes("TRAIL")) {
+    return "Motor";
+  }
+  return null;
+}
+
+export function kisGroupWhere(group?: string | null) {
+  if (group !== "Motor" && group !== "Mobil") return null;
+  const codes = KIS_CATEGORIES.filter((c) => c.group === group).map((c) => c.code);
+  const prefixes = group === "Motor" ? ["C1", "C2", "C3"] : ["A1", "B1", "B2", "B3", "B4", "B5", "B6"];
+  return {
+    OR: [
+      { category: { in: codes } },
+      ...prefixes.map((p) => ({ category: { startsWith: p } })),
+    ],
+  };
+}
+
 export function kisTypeCode(category?: string | null): string {
   const raw = (category ?? "").trim().toUpperCase();
   if (!raw) return "UMUM";

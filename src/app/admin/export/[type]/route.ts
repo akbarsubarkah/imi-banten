@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { can, canView } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
-import { kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
+import { getKisGroup, kisGroupWhere, kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
 import { buildPdfTable, type PdfColumn } from "@/lib/pdf-table";
 
 export const dynamic = "force-dynamic";
@@ -149,6 +149,7 @@ export async function GET(
   const rawFormat = sp.get("format");
   const format = rawFormat === "csv" ? "csv" : rawFormat === "pdf" ? "pdf" : "excel";
   const status = sp.get("status")?.trim() ?? "";
+  const group = sp.get("group")?.trim() ?? "";
   const q = sp.get("q")?.trim() ?? "";
 
   let title = "";
@@ -161,10 +162,12 @@ export async function GET(
 
   if (type === "kis") {
     const isKis = { OR: [{ type: "kis" }, { code: { startsWith: "KIS-" } }] };
+    const groupFilter = kisGroupWhere(group);
     const where = {
       AND: [
         isKis,
         ...(status ? [{ paymentStatus: status }] : []),
+        ...(groupFilter ? [groupFilter] : []),
         ...(q
           ? [
               {
@@ -181,7 +184,12 @@ export async function GET(
       ],
     };
     const data = await prisma.registration.findMany({ where, orderBy: { createdAt: "desc" } });
-    title = "Data Pengajuan KIS IMI Banten";
+    title =
+      group === "Motor"
+        ? "Data Pengajuan KIS Motor IMI Banten"
+        : group === "Mobil"
+          ? "Data Pengajuan KIS Mobil IMI Banten"
+          : "Data Pengajuan KIS IMI Banten";
     headers = [
       "Kode Pengajuan",
       "Nomor KIS Terbit",
@@ -252,8 +260,14 @@ export async function GET(
     const totalAll = data.reduce((sum, r) => sum + kisTotal(r.amount ?? 0, r.paymentCode), 0);
     const verifiedRows = data.filter((r) => r.paymentStatus === "terverifikasi");
     const totalVerified = verifiedRows.reduce((sum, r) => sum + kisTotal(r.amount ?? 0, r.paymentCode), 0);
+    const motorRows = data.filter((r) => getKisGroup(r.category) === "Motor");
+    const mobilRows = data.filter((r) => getKisGroup(r.category) === "Mobil");
+    const totalMotor = motorRows.reduce((sum, r) => sum + kisTotal(r.amount ?? 0, r.paymentCode), 0);
+    const totalMobil = mobilRows.reduce((sum, r) => sum + kisTotal(r.amount ?? 0, r.paymentCode), 0);
     summary = [
       { label: "Jumlah Transaksi", value: `${data.length} transaksi` },
+      { label: "KIS Motor", value: `${motorRows.length} pengajuan (${rupiah(totalMotor)})` },
+      { label: "KIS Mobil", value: `${mobilRows.length} pengajuan (${rupiah(totalMobil)})` },
       { label: "Transaksi Terverifikasi", value: `${verifiedRows.length} transaksi` },
       { label: "Total Nominal Semua", value: rupiah(totalAll) },
       { label: "Total Nominal Terverifikasi", value: rupiah(totalVerified) },
@@ -731,6 +745,7 @@ export async function GET(
   if (format === "pdf") {
     const filterInfo = [
       status ? `Filter: ${status}` : "Semua status",
+      group ? `Jenis: ${group}` : "",
       q ? `Cari: "${q}"` : "",
       `${rows.length} data`,
     ]
