@@ -11,7 +11,6 @@ import {
   XCircle,
   Search,
   QrCode,
-  Download,
   Volume2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -113,12 +112,10 @@ function isOneDayQr(raw: string): boolean {
 
 export function KisScanner({
   events,
-  initialLogs,
-  isSuperAdmin,
 }: {
   events: ScanEventOption[];
-  initialLogs: ScanLogRow[];
-  isSuperAdmin: boolean;
+  initialLogs?: ScanLogRow[];
+  isSuperAdmin?: boolean;
 }) {
   const [eventId, setEventId] = useState<string>(events[0]?.id ?? "");
   const [customEvent, setCustomEvent] = useState<string>("");
@@ -128,8 +125,6 @@ export function KisScanner({
   const [busy, setBusy] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<UnifiedResult | null>(null);
-  const [logs, setLogs] = useState<ScanLogRow[]>(initialLogs);
-  const [historyFilter, setHistoryFilter] = useState<"all" | "kis" | "oneday">("all");
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -206,21 +201,6 @@ export function KisScanner({
               : null,
           };
           setLastResult(unified);
-          setLogs((prev) => [
-            {
-              id: c.id,
-              source: "oneday" as const,
-              officerName: c.scannerName,
-              officerUsername: "",
-              kisNumber: c.registrationNumber,
-              participantName: c.participantName,
-              eventName: c.eventName,
-              result: c.checkinStatus,
-              notes: c.reason,
-              scannedAt: c.checkinTime,
-            },
-            ...prev,
-          ].slice(0, 80));
           playTone(c.checkinStatus);
         } else {
           const res = await fetch("/api/kis/scan", {
@@ -256,21 +236,6 @@ export function KisScanner({
               : null,
           };
           setLastResult(unified);
-          setLogs((prev) => [
-            {
-              id: s.id,
-              source: "kis" as const,
-              officerName: s.officerName,
-              officerUsername: s.officerUsername,
-              kisNumber: s.kisNumber,
-              participantName: s.participantName,
-              eventName: s.eventName,
-              result: s.result,
-              notes: s.notes,
-              scannedAt: s.scannedAt,
-            },
-            ...prev,
-          ].slice(0, 80));
           playTone(s.result);
         }
 
@@ -343,8 +308,6 @@ export function KisScanner({
     },
     [facing, stopCamera, tick]
   );
-
-  const visibleLogs = logs.filter((l) => (historyFilter === "all" ? true : l.source === historyFilter));
 
   return (
     <div className="space-y-6">
@@ -546,93 +509,6 @@ export function KisScanner({
               </div>
             )}
           </div>
-        </div>
-      </div>
-
-      {/* Riwayat Scan Gabungan */}
-      <div className="admin-card overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 px-5 py-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {[
-              { key: "all" as const, label: `Semua (${logs.length})` },
-              { key: "kis" as const, label: `KIS Tahunan (${logs.filter((l) => l.source === "kis").length})` },
-              { key: "oneday" as const, label: `KIS One Day (${logs.filter((l) => l.source === "oneday").length})` },
-            ].map((t) => (
-              <button
-                key={t.key}
-                type="button"
-                onClick={() => setHistoryFilter(t.key)}
-                className={cn(
-                  "border px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.14em] transition",
-                  historyFilter === t.key ? "border-red bg-red/20 text-white" : "border-white/10 text-white/50 hover:text-white"
-                )}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-
-          {isSuperAdmin && (
-            <div className="flex flex-wrap gap-2">
-              <a href="/admin/export/gate-checkin?format=pdf" download className="btn btn-outline !px-3 !py-1.5 text-[10.5px]">
-                <Download className="h-3.5 w-3.5" /> PDF Check-In One Day
-              </a>
-              <a href="/admin/export/gate-checkin?format=excel" download className="btn btn-outline !px-3 !py-1.5 text-[10.5px]">
-                <Download className="h-3.5 w-3.5" /> Excel Check-In One Day
-              </a>
-            </div>
-          )}
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] text-left">
-            <thead>
-              <tr className="border-b border-white/8 bg-white/[0.02]">
-                <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Waktu</th>
-                <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Jenis</th>
-                <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">No. Kartu</th>
-                <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Peserta</th>
-                <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Event</th>
-                {isSuperAdmin && (
-                  <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Petugas</th>
-                )}
-                <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Hasil</th>
-                <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Keterangan</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/6">
-              {visibleLogs.map((row) => {
-                const badge = RESULT_BADGE[row.result] ?? { label: row.result, cls: "border-white/20 text-white/60" };
-                return (
-                  <tr key={`${row.source}-${row.id}`} className="hover:bg-white/[0.015]">
-                    <td className="px-4 py-3 text-[11.5px] text-white/50">{fmtTime(row.scannedAt)}</td>
-                    <td className="px-4 py-3 text-[10.5px] uppercase tracking-wider text-white/65">
-                      {row.source === "oneday" ? "One Day" : "KIS"}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-[11.5px] text-white/80">{row.kisNumber}</td>
-                    <td className="px-4 py-3 text-[12px] text-white/85">{row.participantName}</td>
-                    <td className="px-4 py-3 text-[12px] text-white/60">{row.eventName}</td>
-                    {isSuperAdmin && (
-                      <td className="px-4 py-3 text-[11.5px] text-white/60">{row.officerName}</td>
-                    )}
-                    <td className="px-4 py-3">
-                      <span className={cn("inline-flex border px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9.5px] font-700 uppercase tracking-[0.12em]", badge.cls)}>
-                        {badge.label}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-[11.5px] text-white/50">{row.notes ?? "—"}</td>
-                  </tr>
-                );
-              })}
-              {visibleLogs.length === 0 && (
-                <tr>
-                  <td colSpan={isSuperAdmin ? 8 : 7} className="px-4 py-10 text-center text-[12.5px] text-white/40">
-                    Belum ada riwayat pemeriksaan.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
         </div>
       </div>
     </div>
