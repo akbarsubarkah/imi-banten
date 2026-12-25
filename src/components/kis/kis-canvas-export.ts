@@ -134,19 +134,22 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.font = "900 38px 'Segoe UI', Arial, sans-serif";
   ctx.fillText("KARTU IZIN START (KIS)", 142, 100);
 
-  // Group pill
+  // Group pill (presisi di tengah kolom pas foto: pw = 224, right = W - 34)
+  const photoW = 224;
+  const photoCenterX = W - 34 - photoW / 2;
+  const pillW = 132;
   ctx.fillStyle = group === "Motor" ? "#f5e400" : "#f5c800";
-  roundRectPath(ctx, W - 166, 26, 132, 42, 8);
+  roundRectPath(ctx, photoCenterX - pillW / 2, 26, pillW, 42, 8);
   ctx.fill();
   ctx.fillStyle = "#0c1747";
   ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(group.toUpperCase(), W - 100, 48);
+  ctx.fillText(group.toUpperCase(), photoCenterX, 48);
 
   ctx.fillStyle = "rgba(255,255,255,0.75)";
   ctx.font = "700 22px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(String(KIS_ACTIVE_YEAR), W - 100, 96);
+  ctx.fillText(String(KIS_ACTIVE_YEAR), photoCenterX, 96);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 
@@ -161,10 +164,10 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.font = "900 28px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(data.kisNumber || "BELUM TERBIT", 136, 179);
 
-  // Category pill on strip
+  // Category pill on strip (minimal selebar pas foto agar sejajar presisi)
   const catText = (cat?.label ?? data.category ?? "KIS").toUpperCase();
   ctx.font = "800 18px 'Segoe UI', Arial, sans-serif";
-  const catW = Math.min(340, ctx.measureText(catText).width + 36);
+  const catW = Math.max(photoW, Math.min(340, ctx.measureText(catText).width + 36));
   ctx.fillStyle = "#181058";
   roundRectPath(ctx, W - 34 - catW, 152, catW, 34, 6);
   ctx.fill();
