@@ -185,7 +185,6 @@ export function KisOneDayWorkspace({
   const [eventFilter, setEventFilter] = useState("");
   const [officerFilter, setOfficerFilter] = useState("");
   const [dateFilter, setDateFilter] = useState("");
-  const [monthFilter, setMonthFilter] = useState("");
 
   useEffect(() => {
     const clean = nikValue.replace(/\D/g, "");
@@ -226,7 +225,6 @@ export function KisOneDayWorkspace({
       if (eventFilter && r.eventId !== eventFilter) return false;
       if (officerFilter && r.registeredById !== officerFilter) return false;
       if (dateFilter && toInputDate(r.createdAt) !== dateFilter) return false;
-      if (monthFilter && !r.createdAt.startsWith(monthFilter)) return false;
       if (q.trim()) {
         const needle = q.trim().toLowerCase();
         const hay = `${r.registrationNumber ?? ""} ${r.fullName} ${r.nik} ${r.institution} ${r.eventName}`.toLowerCase();
@@ -234,7 +232,7 @@ export function KisOneDayWorkspace({
       }
       return true;
     });
-  }, [records, statusFilter, eventFilter, officerFilter, dateFilter, monthFilter, q]);
+  }, [records, statusFilter, eventFilter, officerFilter, dateFilter, q]);
 
   const printableRecords = useMemo(
     () => filteredRecords.filter((r) => r.status === "disetujui" || r.status === "selesai"),
@@ -246,7 +244,6 @@ export function KisOneDayWorkspace({
     ...(eventFilter ? { eventId: eventFilter } : {}),
     ...(officerFilter ? { officerId: officerFilter } : {}),
     ...(dateFilter ? { date: dateFilter } : {}),
-    ...(monthFilter ? { month: monthFilter } : {}),
     ...(q.trim() ? { q: q.trim() } : {}),
   }).toString();
 
@@ -921,16 +918,15 @@ export function KisOneDayWorkspace({
                   Filter Laporan &amp; Ekspor ({filteredRecords.length} data)
                 </p>
                 <p className="mt-1 text-[11.5px] text-white/40">
-                  Saring data peserta berdasarkan tanggal daftar, bulan, event, petugas, atau status sebelum mengunduh PDF / Excel.
+                  Saring data peserta berdasarkan tanggal daftar, event, petugas, atau status sebelum mengunduh PDF / Excel.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                {(dateFilter || monthFilter || eventFilter || officerFilter || statusFilter) && (
+                {(dateFilter || eventFilter || officerFilter || statusFilter) && (
                   <button
                     type="button"
                     onClick={() => {
                       setDateFilter("");
-                      setMonthFilter("");
                       setEventFilter("");
                       setOfficerFilter("");
                       setStatusFilter("");
@@ -955,7 +951,7 @@ export function KisOneDayWorkspace({
               </div>
             </div>
 
-            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label htmlFor="rep-date" className="admin-label">Tanggal Daftar</label>
                 <input
@@ -963,16 +959,6 @@ export function KisOneDayWorkspace({
                   type="date"
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
-                  className="admin-input mt-1 text-[12px]"
-                />
-              </div>
-              <div>
-                <label htmlFor="rep-month" className="admin-label">Bulan Daftar</label>
-                <input
-                  id="rep-month"
-                  type="month"
-                  value={monthFilter}
-                  onChange={(e) => setMonthFilter(e.target.value)}
                   className="admin-input mt-1 text-[12px]"
                 />
               </div>
