@@ -331,6 +331,17 @@ export function KisForm({ bank }: { bank: Bank }) {
         </div>
 
         <div className="sm:col-span-2">
+          <label htmlFor="licenseNo" className="field-label">Nomor KIS lama</label>
+          <input
+            id="licenseNo"
+            name="licenseNo"
+            className="field font-mono tracking-[0.04em]"
+            placeholder="Isi bila perpanjangan (opsional)"
+          />
+          {state.errors?.licenseNo && <p className="mt-1.5 text-[11px] text-red-2">{state.errors.licenseNo}</p>}
+        </div>
+
+        <div className="sm:col-span-2">
           <label htmlFor="notes" className="field-label">Keterangan</label>
           <textarea id="notes" name="notes" rows={2} className="field" placeholder="Informasi tambahan (opsional)" />
         </div>
