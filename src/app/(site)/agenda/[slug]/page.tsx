@@ -141,12 +141,10 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
             )}
 
             <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6">
-              {event.regulationUrl ? (
+              {event.regulationUrl && (
                 <a href={event.regulationUrl} download className="btn btn-outline">
                   <Download className="h-3.5 w-3.5" /> Unduh Juknis / Regulasi
                 </a>
-              ) : (
-                <Link href="/profil#dokumen" className="btn btn-outline">Unduh formulir</Link>
               )}
               {waPanitiaUrl && (
                 <a href={waPanitiaUrl} target="_blank" rel="noreferrer" className="btn !bg-emerald-600 hover:!bg-emerald-500">

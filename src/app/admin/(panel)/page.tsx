@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowUpRight, Plus, Newspaper, CalendarDays, Users, Inbox, Trophy, Building2, Download } from "lucide-react";
+import { ArrowUpRight, Plus, Newspaper, CalendarDays, Inbox, Trophy, Building2, Download } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can, canView } from "@/lib/rbac";

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Membangun aset gambar produksi dari kurasi foto (crop + kompresi).
 const sharp = require("sharp");
 const fs = require("fs");

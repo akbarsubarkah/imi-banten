@@ -1,4 +1,3 @@
-import fs from "node:fs";
 process.env.DATABASE_URL = "file:./prod.db";
 const { PrismaClient } = await import("@prisma/client");
 const p = new PrismaClient();
