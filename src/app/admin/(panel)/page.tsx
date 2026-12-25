@@ -12,6 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminHome() {
   const user = await requireUser();
   if (user.role === "petugas") redirect("/admin/scan-kis");
+  if (user.role === "petugas_oneday") redirect("/admin/kis-oneday");
   const now = new Date();
 
   const [articles, events, partners, athletes, pendingKis, newMsgs, recentKis, recentAudit, statusGroups] = await Promise.all([

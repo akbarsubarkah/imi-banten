@@ -8,9 +8,9 @@ import { buildPdfTable, type PdfColumn } from "@/lib/pdf-table";
 
 export const dynamic = "force-dynamic";
 
-type ExportType = "kis" | "mitra" | "pesan" | "persuratan";
+type ExportType = "kis" | "mitra" | "pesan" | "persuratan" | "kis-oneday";
 
-const ALLOWED: ExportType[] = ["kis", "mitra", "pesan", "persuratan"];
+const ALLOWED: ExportType[] = ["kis", "mitra", "pesan", "persuratan", "kis-oneday"];
 
 function fmtDate(d?: Date | string | null) {
   if (!d) return "";
@@ -131,7 +131,12 @@ export async function GET(
   if (!user) {
     return NextResponse.json({ error: "Harus masuk terlebih dahulu" }, { status: 401 });
   }
-  const allowed = type === "persuratan" ? can(user.role, "letters.write") : canView(user.role, type);
+  const allowed =
+    type === "persuratan"
+      ? can(user.role, "letters.write")
+      : type === "kis-oneday"
+      ? can(user.role, "kis_oneday.manage")
+      : canView(user.role, type);
   if (!allowed) {
     return NextResponse.json({ error: "Tidak memiliki izin mengekspor data ini" }, { status: 403 });
   }
@@ -395,6 +400,103 @@ export async function GET(
       { label: "Jumlah Surat", value: `${data.length} surat` },
       { label: "Surat Masuk", value: `${data.filter((l) => l.type === "masuk").length} surat` },
       { label: "Surat Keluar", value: `${data.filter((l) => l.type === "keluar").length} surat` },
+    ];
+  } else if (type === "kis-oneday") {
+    const eventId = sp.get("eventId")?.trim() ?? "";
+    const officerId = sp.get("officerId")?.trim() ?? "";
+    const date = sp.get("date")?.trim() ?? "";
+    const month = sp.get("month")?.trim() ?? "";
+
+    const ands: Record<string, unknown>[] = [];
+    if (status) ands.push({ status });
+    if (eventId) ands.push({ eventId });
+    if (officerId) ands.push({ registeredById: officerId });
+    if (date) {
+      const start = new Date(`${date}T00:00:00+07:00`);
+      const end = new Date(`${date}T23:59:59.999+07:00`);
+      if (!Number.isNaN(start.getTime())) ands.push({ createdAt: { gte: start, lte: end } });
+    } else if (month && /^\d{4}-\d{2}$/.test(month)) {
+      const [y, m] = month.split("-").map(Number);
+      const start = new Date(y, m - 1, 1);
+      const end = new Date(y, m, 0, 23, 59, 59, 999);
+      ands.push({ createdAt: { gte: start, lte: end } });
+    }
+    if (q) {
+      ands.push({
+        OR: [
+          { registrationNumber: { contains: q } },
+          { fullName: { contains: q } },
+          { nik: { contains: q } },
+          { institution: { contains: q } },
+          { eventName: { contains: q } },
+        ],
+      });
+    }
+
+    const data = await prisma.kisOneDay.findMany({
+      where: ands.length ? { AND: ands } : {},
+      orderBy: { createdAt: "desc" },
+      include: { registeredBy: { select: { name: true } } },
+    });
+
+    title = "Laporan KIS One Day IMI Banten";
+    headers = [
+      "No. Registrasi",
+      "Nama Lengkap",
+      "NIK",
+      "Telepon",
+      "Instansi/Perusahaan",
+      "Keperluan",
+      "Nama Event",
+      "Tanggal Event",
+      "Lokasi Event",
+      "Petugas",
+      "Status",
+      "Jml Cetak",
+      "Tgl Daftar",
+    ];
+    textCols = new Set([0, 2, 3]);
+    rows = data.map((r) => [
+      r.registrationNumber ?? "DRAFT",
+      r.fullName,
+      r.nik,
+      r.phone,
+      r.institution,
+      r.purpose,
+      r.eventName,
+      fmtDate(r.eventDate),
+      r.eventLocation,
+      r.registeredBy.name,
+      r.status.toUpperCase(),
+      r.printCount,
+      fmtDate(r.createdAt),
+    ]);
+    pdfCols = [
+      { label: "No", weight: 0.4 },
+      { label: "No. Reg", weight: 1.5 },
+      { label: "Nama Peserta", weight: 1.7 },
+      { label: "NIK", weight: 1.45 },
+      { label: "Instansi", weight: 1.3 },
+      { label: "Event", weight: 1.8 },
+      { label: "Petugas", weight: 1.1 },
+      { label: "Status", weight: 0.85 },
+      { label: "Cetak", weight: 0.55 },
+    ];
+    pdfRows = data.map((r, i) => [
+      String(i + 1),
+      r.registrationNumber ?? "DRAFT",
+      r.fullName,
+      r.nik,
+      r.institution,
+      r.eventName,
+      r.registeredBy.name,
+      r.status.toUpperCase(),
+      `${r.printCount}x`,
+    ]);
+    summary = [
+      { label: "Total Peserta", value: `${data.length} peserta` },
+      { label: "Disetujui / Terbit", value: `${data.filter((r) => r.status === "disetujui" || r.status === "selesai").length} kartu` },
+      { label: "Selesai Dicetak", value: `${data.filter((r) => r.status === "selesai").length} kartu` },
     ];
   } else {
     const where: Record<string, unknown> = {};

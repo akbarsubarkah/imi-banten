@@ -1,4 +1,4 @@
-export const ROLES = ["super_admin", "admin", "editor", "pengurus", "operator", "persuratan", "petugas"] as const;
+export const ROLES = ["super_admin", "admin", "editor", "pengurus", "operator", "persuratan", "petugas", "petugas_oneday"] as const;
 export type Role = (typeof ROLES)[number];
 
 export const ROLE_LABEL: Record<string, string> = {
@@ -9,16 +9,18 @@ export const ROLE_LABEL: Record<string, string> = {
   operator: "Operator",
   persuratan: "Persuratan",
   petugas: "Petugas Pemeriksaan",
+  petugas_oneday: "Petugas KIS One Day",
 };
 
 export const ROLE_DESCRIPTION: Record<string, string> = {
   super_admin: "Akses penuh termasuk pengguna, petugas pemeriksaan, pengaturan, dan audit log.",
-  admin: "Mengelola seluruh konten, pendaftaran, dan pesan masuk.",
+  admin: "Mengelola seluruh konten, pendaftaran, KIS One Day, dan pesan masuk.",
   editor: "Mengelola berita, artikel, dan galeri multimedia.",
   pengurus: "Melihat data organisasi, klub, atlet, dan prestasi (baca saja).",
   operator: "Mengelola agenda, event, dan pendaftaran peserta.",
   persuratan: "Mengelola surat masuk, surat keluar, dan arsip persuratan.",
   petugas: "Mengakses fitur Scan QR Code KIS dan melihat riwayat pemeriksaan miliknya.",
+  petugas_oneday: "Melayani registrasi walk-in, persetujuan, penerbitan, dan cetak kartu KIS One Day.",
 };
 
 export type Permission =
@@ -34,6 +36,8 @@ export type Permission =
   | "messages.write"
   | "letters.write"
   | "kis.scan"
+  | "kis_oneday.serve"
+  | "kis_oneday.manage"
   | "officers.manage"
   | "users.write"
   | "settings.write"
@@ -43,19 +47,20 @@ const MATRIX: Record<Role, Permission[]> = {
   super_admin: [
     "news.write", "events.write", "clubs.write", "athletes.write", "results.write",
     "gallery.write", "staff.write", "documents.write", "registrations.write",
-    "messages.write", "letters.write", "kis.scan", "officers.manage",
-    "users.write", "settings.write", "audit.read",
+    "messages.write", "letters.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
+    "officers.manage", "users.write", "settings.write", "audit.read",
   ],
   admin: [
     "news.write", "events.write", "clubs.write", "athletes.write", "results.write",
     "gallery.write", "staff.write", "documents.write", "registrations.write",
-    "messages.write", "audit.read",
+    "messages.write", "kis_oneday.serve", "kis_oneday.manage", "audit.read",
   ],
   editor: ["news.write", "gallery.write"],
   pengurus: [],
   operator: ["events.write", "registrations.write"],
   persuratan: ["letters.write"],
   petugas: ["kis.scan"],
+  petugas_oneday: ["kis_oneday.serve"],
 };
 
 export function can(role: string, permission: Permission) {
@@ -83,6 +88,7 @@ const VIEW: Record<Role, string[] | "*"> = {
   pengurus: ["berita", "agenda", "galeri", "klub", "atlet", "prestasi", "hasil", "pengurus", "mitra"],
   persuratan: ["persuratan"],
   petugas: ["scan-kis"],
+  petugas_oneday: ["kis-oneday"],
 };
 
 export function canView(role: string, resourceKey: string) {

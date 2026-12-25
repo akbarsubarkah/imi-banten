@@ -13,17 +13,21 @@ datasource db {
 }
 
 model User {
-  id           String       @id @default(cuid())
-  name         String
-  username     String?      @unique
-  email        String       @unique
-  passwordHash String
-  role         String       @default("editor") // super_admin | admin | editor | pengurus | operator | persuratan | petugas
-  active       Boolean      @default(true)
-  lastLoginAt  DateTime?
-  createdAt    DateTime     @default(now())
-  auditLogs    AuditLog[]
-  kisScans     KisScanLog[]
+  id                     String             @id @default(cuid())
+  name                   String
+  username               String?            @unique
+  email                  String             @unique
+  passwordHash           String
+  role                   String             @default("editor") // super_admin | admin | editor | pengurus | operator | persuratan | petugas | petugas_oneday
+  active                 Boolean            @default(true)
+  lastLoginAt            DateTime?
+  createdAt              DateTime           @default(now())
+  auditLogs              AuditLog[]
+  kisScans               KisScanLog[]
+  kisOneDayRegistered    KisOneDay[]        @relation("KisOneDayRegisteredBy")
+  kisOneDayApproved      KisOneDay[]        @relation("KisOneDayApprovedBy")
+  kisOneDayStatusChanges KisStatusHistory[]
+  kisOneDayPrints        KisPrintHistory[]
 }
 
 model AuditLog {
@@ -97,6 +101,7 @@ model Event {
   updatedAt        DateTime             @updatedAt
   registrations    Registration[]
   partners         PartnerApplication[]
+  kisOneDays       KisOneDay[]
 
   @@index([startAt])
 }
@@ -346,4 +351,74 @@ model KisScanLog {
   @@index([kisNumber])
   @@index([scannedAt])
   @@index([result])
+}
+
+model KisOneDay {
+  id                 String             @id @default(cuid())
+  registrationNumber String?            @unique
+  verifyToken        String             @unique
+  fullName           String
+  nik                String
+  phone              String
+  birthPlace         String
+  birthDate          String
+  gender             String
+  institution        String
+  purpose            String
+  eventId            String?
+  eventDate          DateTime
+  eventName          String
+  eventLocation      String
+  notes              String?
+  photoUrl           String?
+  status             String             @default("draft") // draft | disetujui | selesai | dibatalkan
+  registeredById     String
+  approvedById       String?
+  approvedAt         DateTime?
+  issuedAt           DateTime?
+  printedAt          DateTime?
+  printCount         Int                @default(0)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  event              Event?             @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  registeredBy       User               @relation("KisOneDayRegisteredBy", fields: [registeredById], references: [id])
+  approvedBy         User?              @relation("KisOneDayApprovedBy", fields: [approvedById], references: [id])
+  statusHistories    KisStatusHistory[]
+  printHistories     KisPrintHistory[]
+
+  @@index([nik])
+  @@index([status])
+  @@index([eventId])
+  @@index([registeredById])
+  @@index([createdAt])
+}
+
+model KisStatusHistory {
+  id            String    @id @default(cuid())
+  kisOneDayId   String
+  fromStatus    String?
+  toStatus      String
+  changedById   String
+  changedByName String
+  notes         String?
+  createdAt     DateTime  @default(now())
+  kisOneDay     KisOneDay @relation(fields: [kisOneDayId], references: [id], onDelete: Cascade)
+  changedBy     User      @relation(fields: [changedById], references: [id])
+
+  @@index([kisOneDayId])
+  @@index([createdAt])
+}
+
+model KisPrintHistory {
+  id            String    @id @default(cuid())
+  kisOneDayId   String
+  printedById   String
+  printedByName String
+  printType     String    @default("cetak") // cetak | cetak-ulang | pdf
+  createdAt     DateTime  @default(now())
+  kisOneDay     KisOneDay @relation(fields: [kisOneDayId], references: [id], onDelete: Cascade)
+  printedBy     User      @relation(fields: [printedById], references: [id])
+
+  @@index([kisOneDayId])
+  @@index([createdAt])
 }
