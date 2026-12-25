@@ -141,11 +141,13 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = group === "Motor" ? "#f5e400" : "#0c1747";
   ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(group.toUpperCase(), W - 100, 55);
+  ctx.textBaseline = "middle";
+  ctx.fillText(group.toUpperCase(), W - 100, 48);
 
   ctx.fillStyle = "rgba(255,255,255,0.75)";
   ctx.font = "700 22px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(String(KIS_ACTIVE_YEAR), W - 100, 104);
+  ctx.fillText(String(KIS_ACTIVE_YEAR), W - 100, 96);
+  ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 
   // No KIS strip
@@ -162,13 +164,15 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   // Category pill on strip
   const catText = (cat?.label ?? data.category ?? "KIS").toUpperCase();
   ctx.font = "800 18px 'Segoe UI', Arial, sans-serif";
-  const catW = Math.min(340, ctx.measureText(catText).width + 32);
+  const catW = Math.min(340, ctx.measureText(catText).width + 36);
   ctx.fillStyle = "#181058";
   roundRectPath(ctx, W - 34 - catW, 152, catW, 34, 6);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center";
-  ctx.fillText(catText, W - 34 - catW / 2, 175);
+  ctx.textBaseline = "middle";
+  ctx.fillText(catText, W - 34 - catW / 2, 169);
+  ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 
   // Left biodata
@@ -204,11 +208,11 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     }
   }
 
-  // Right photo box (3x4 ratio: 224 x 288 px)
-  const px = W - 260;
-  const py = 216;
+  // Right photo box (3x4 ratio: 224 x 286 px)
   const pw = 224;
   const ph = 286;
+  const px = W - 34 - pw;
+  const py = 216;
   ctx.save();
   roundRectPath(ctx, px, py, pw, ph, 12);
   ctx.fillStyle = "#d9e1ef";
