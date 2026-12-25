@@ -27,7 +27,8 @@ import {
   type OneDayActionState,
 } from "@/app/admin/actions-kis-oneday";
 import { cn } from "@/lib/utils";
-import { KIS_CATEGORIES } from "@/lib/kis";
+import { BLOOD_TYPES, GENDERS, KIS_CATEGORIES } from "@/lib/kis";
+import { CITIES } from "@/lib/site";
 
 export type OneDayEventItem = {
   id: string;
@@ -175,8 +176,16 @@ export function KisOneDayWorkspace({
   const [eventLocation, setEventLocation] = useState<string>(events[0]?.location ?? "");
   const [eventDate, setEventDate] = useState<string>(events[0] ? toInputDate(events[0].startAt) : toInputDate(new Date().toISOString()));
   const [nikValue, setNikValue] = useState<string>("");
+  const [ktaValue, setKtaValue] = useState<string>("");
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [nikMatches, setNikMatches] = useState<{ id: string; registrationNumber: string | null; fullName: string; eventName: string; status: string }[]>([]);
   const [confirmDup, setConfirmDup] = useState(false);
+
+  const onPhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (photoPreview) URL.revokeObjectURL(photoPreview);
+    setPhotoPreview(file ? URL.createObjectURL(file) : null);
+  };
 
   // Filter tabel data peserta & laporan
   const [q, setQ] = useState("");
@@ -462,15 +471,42 @@ export function KisOneDayWorkspace({
             </div>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="sm:col-span-2 lg:col-span-1">
-              <label htmlFor="fullName" className="admin-label">Nama Lengkap *</label>
-              <input id="fullName" name="fullName" type="text" required className="admin-input mt-1" placeholder="Sesuai KTP" />
+          {/* Pas Foto 3×4 seperti KIS Tahunan */}
+          <div className="border border-white/10 bg-black/20 p-4">
+            <p className="admin-label mb-3">Pas Foto Pemohon (3×4 seperti KTP)</p>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div className="h-[88px] w-[68px] shrink-0 overflow-hidden border border-white/20 bg-white/5">
+                {photoPreview ? (
+                  <img src={photoPreview} alt="Pratinjau pas foto" className="h-full w-full object-cover object-top" />
+                ) : (
+                  <div className="grid h-full w-full place-items-center text-[10px] uppercase tracking-wider text-white/30">
+                    3×4
+                  </div>
+                )}
+              </div>
+              <div className="flex-1 space-y-1.5">
+                <input
+                  id="photo__file"
+                  name="photo__file"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={onPhotoChange}
+                  className="w-full border border-dashed border-white/15 bg-black/25 px-3 py-2 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-sky-500 file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
+                />
+                <p className="text-[11px] text-white/40">Foto berlatar polos (JPG/PNG/WebP, maks. 8 MB).</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label htmlFor="fullName" className="admin-label">Nama lengkap (sesuai KTP) *</label>
+              <input id="fullName" name="fullName" type="text" required className="admin-input mt-1" placeholder="Nama lengkap pembalap" />
               {formState.errors?.fullName && <p className="mt-1 text-[11px] text-red-2">{formState.errors.fullName}</p>}
             </div>
 
-            <div>
-              <label htmlFor="nik" className="admin-label">NIK (16 Digit) *</label>
+            <div className="sm:col-span-2">
+              <label htmlFor="nik" className="admin-label">NIK / Nomor KTP (16 Digit) *</label>
               <input
                 id="nik"
                 name="nik"
@@ -480,65 +516,97 @@ export function KisOneDayWorkspace({
                 required
                 value={nikValue}
                 onChange={(e) => setNikValue(e.target.value.replace(/\D/g, ""))}
-                className="admin-input mt-1 font-mono"
-                placeholder="3673xxxxxxxxxxxx"
+                className="admin-input mt-1 font-mono tracking-[0.06em]"
+                placeholder="367301xxxxxxxxxx"
               />
               {formState.errors?.nik && <p className="mt-1 text-[11px] text-red-2">{formState.errors.nik}</p>}
             </div>
 
-            <div>
-              <label htmlFor="phone" className="admin-label">Nomor Telepon / WA *</label>
-              <input id="phone" name="phone" type="tel" required className="admin-input mt-1" placeholder="0812xxxxxxxx" />
-              {formState.errors?.phone && <p className="mt-1 text-[11px] text-red-2">{formState.errors.phone}</p>}
+            <div className="sm:col-span-2">
+              <label htmlFor="ktaNumber" className="admin-label">No. KTA IMI *</label>
+              <input
+                id="ktaNumber"
+                name="ktaNumber"
+                type="text"
+                required
+                value={ktaValue}
+                onChange={(e) => setKtaValue(e.target.value)}
+                className="admin-input mt-1 font-mono tracking-[0.06em]"
+                placeholder="Nomor Kartu Tanda Anggota IMI"
+              />
+              {formState.errors?.ktaNumber && <p className="mt-1 text-[11px] text-red-2">{formState.errors.ktaNumber}</p>}
             </div>
 
             <div>
-              <label htmlFor="birthPlace" className="admin-label">Tempat Lahir *</label>
-              <input id="birthPlace" name="birthPlace" type="text" required className="admin-input mt-1" placeholder="Serang" />
+              <label htmlFor="birthPlace" className="admin-label">Tempat lahir *</label>
+              <input id="birthPlace" name="birthPlace" type="text" required defaultValue="Serang" className="admin-input mt-1" />
               {formState.errors?.birthPlace && <p className="mt-1 text-[11px] text-red-2">{formState.errors.birthPlace}</p>}
             </div>
 
             <div>
-              <label htmlFor="birthDate" className="admin-label">Tanggal Lahir *</label>
+              <label htmlFor="birthDate" className="admin-label">Tanggal lahir *</label>
               <input id="birthDate" name="birthDate" type="date" required className="admin-input mt-1" />
               {formState.errors?.birthDate && <p className="mt-1 text-[11px] text-red-2">{formState.errors.birthDate}</p>}
             </div>
 
             <div>
-              <label htmlFor="gender" className="admin-label">Jenis Kelamin *</label>
+              <label htmlFor="gender" className="admin-label">Jenis kelamin *</label>
               <select id="gender" name="gender" required className="admin-input mt-1">
-                <option value="Laki-laki">Laki-laki</option>
-                <option value="Perempuan">Perempuan</option>
+                {GENDERS.map((g) => <option key={g} value={g}>{g}</option>)}
               </select>
             </div>
 
             <div>
-              <label htmlFor="institution" className="admin-label">Instansi / Perusahaan / Klub *</label>
-              <input id="institution" name="institution" type="text" required className="admin-input mt-1" placeholder="Nama klub / instansi" />
-              {formState.errors?.institution && <p className="mt-1 text-[11px] text-red-2">{formState.errors.institution}</p>}
+              <label htmlFor="bloodType" className="admin-label">Golongan darah</label>
+              <select id="bloodType" name="bloodType" defaultValue="O" className="admin-input mt-1">
+                {BLOOD_TYPES.map((b) => <option key={b} value={b}>{b === "-" ? "- (Tidak tahu)" : b}</option>)}
+              </select>
+            </div>
+
+            <div className="sm:col-span-2">
+              <label htmlFor="address" className="admin-label">Alamat sesuai KTP *</label>
+              <input id="address" name="address" type="text" required className="admin-input mt-1" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan" />
+              {formState.errors?.address && <p className="mt-1 text-[11px] text-red-2">{formState.errors.address}</p>}
             </div>
 
             <div>
-              <label htmlFor="category" className="admin-label">Kategori KIS *</label>
+              <label htmlFor="city" className="admin-label">Kabupaten / Kota</label>
+              <select id="city" name="city" className="admin-input mt-1">
+                {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="institution" className="admin-label">Klub / Tim / Instansi</label>
+              <input id="institution" name="institution" type="text" className="admin-input mt-1" placeholder="Nama klub / instansi (opsional)" />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label htmlFor="category" className="admin-label">Jenis KIS *</label>
               <select id="category" name="category" required className="admin-input mt-1">
-                {KIS_CATEGORIES.map((c) => (
-                  <option key={c.code} value={c.code}>{c.label}</option>
-                ))}
+                <optgroup label="Mobil">
+                  {KIS_CATEGORIES.filter((c) => c.group === "Mobil").map((c) => (
+                    <option key={c.code} value={c.code}>{c.label}</option>
+                  ))}
+                </optgroup>
+                <optgroup label="Motor">
+                  {KIS_CATEGORIES.filter((c) => c.group === "Motor").map((c) => (
+                    <option key={c.code} value={c.code}>{c.label}</option>
+                  ))}
+                </optgroup>
                 <option value="UMUM">UMUM (Lainnya)</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="purpose" className="admin-label">Keperluan Pendaftaran *</label>
-              <input
-                id="purpose"
-                name="purpose"
-                type="text"
-                required
-                className="admin-input mt-1"
-                placeholder="Contoh: Mengikuti Kejurda Balap Motor Kelas MP1 (One Day)"
-              />
-              {formState.errors?.purpose && <p className="mt-1 text-[11px] text-red-2">{formState.errors.purpose}</p>}
+              <label htmlFor="email" className="admin-label">Email pemohon</label>
+              <input id="email" name="email" type="email" className="admin-input mt-1" placeholder="opsional" />
+            </div>
+
+            <div>
+              <label htmlFor="phone" className="admin-label">Nomor WhatsApp *</label>
+              <input id="phone" name="phone" type="tel" required className="admin-input mt-1" placeholder="08xxxxxxxxxx" />
+              {formState.errors?.phone && <p className="mt-1 text-[11px] text-red-2">{formState.errors.phone}</p>}
             </div>
 
             <div>
@@ -599,18 +667,18 @@ export function KisOneDayWorkspace({
             </div>
 
             <div>
-              <label htmlFor="photo__file" className="admin-label">Foto / Identitas (Opsional)</label>
+              <label htmlFor="purpose" className="admin-label">Keperluan Pendaftaran</label>
               <input
-                id="photo__file"
-                name="photo__file"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                className="admin-input mt-1 text-[11.5px]"
+                id="purpose"
+                name="purpose"
+                type="text"
+                className="admin-input mt-1"
+                placeholder="Contoh: Kelas MP1 (opsional, otomatis dari Jenis KIS)"
               />
             </div>
 
             <div>
-              <label htmlFor="notes" className="admin-label">Keterangan Tambahan</label>
+              <label htmlFor="notes" className="admin-label">Catatan Internal</label>
               <input id="notes" name="notes" type="text" className="admin-input mt-1" placeholder="Catatan petugas (opsional)" />
             </div>
           </div>

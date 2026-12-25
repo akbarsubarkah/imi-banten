@@ -63,13 +63,18 @@ export async function createOrIssueKisOneDayAction(
 
   const fullName = String(formData.get("fullName") ?? "").trim();
   const nik = String(formData.get("nik") ?? "").replace(/\D/g, "");
+  const ktaNumber = String(formData.get("ktaNumber") ?? "").trim();
   const phone = String(formData.get("phone") ?? "").trim();
+  const email = String(formData.get("email") ?? "").trim() || null;
   const birthPlace = String(formData.get("birthPlace") ?? "").trim();
   const birthDate = String(formData.get("birthDate") ?? "").trim();
   const gender = String(formData.get("gender") ?? "").trim();
-  const institution = String(formData.get("institution") ?? "").trim();
+  const bloodType = String(formData.get("bloodType") ?? "").trim() || null;
+  const address = String(formData.get("address") ?? "").trim() || null;
+  const city = String(formData.get("city") ?? "").trim() || null;
+  const institution = String(formData.get("institution") ?? "").trim() || "Independen / Umum";
   const category = String(formData.get("category") ?? "").trim();
-  const purpose = String(formData.get("purpose") ?? "").trim();
+  const purpose = String(formData.get("purpose") ?? "").trim() || category || "Kejuaraan IMI Banten";
   const eventIdRaw = String(formData.get("eventId") ?? "").trim();
   const eventDateRaw = String(formData.get("eventDate") ?? "").trim();
   const eventNameRaw = String(formData.get("eventName") ?? "").trim();
@@ -79,12 +84,13 @@ export async function createOrIssueKisOneDayAction(
   const errors: Record<string, string> = {};
   if (fullName.length < 2) errors.fullName = "Nama lengkap wajib diisi.";
   if (!/^\d{16}$/.test(nik)) errors.nik = "NIK harus tepat 16 digit angka.";
-  if (phone.replace(/\D/g, "").length < 8) errors.phone = "Nomor telepon minimal 8 digit.";
+  if (!ktaNumber) errors.ktaNumber = "No. KTA IMI wajib diisi.";
+  if (phone.replace(/\D/g, "").length < 8) errors.phone = "Nomor WhatsApp minimal 8 digit.";
   if (!birthPlace) errors.birthPlace = "Tempat lahir wajib diisi.";
   if (!birthDate) errors.birthDate = "Tanggal lahir wajib diisi.";
   if (!gender) errors.gender = "Jenis kelamin wajib dipilih.";
-  if (!institution) errors.institution = "Instansi/perusahaan wajib diisi.";
-  if (!purpose) errors.purpose = "Keperluan pendaftaran wajib diisi.";
+  if (!address) errors.address = "Alamat sesuai KTP wajib diisi.";
+  if (!category) errors.category = "Jenis KIS wajib dipilih.";
 
   let eventId: string | null = null;
   let eventName = eventNameRaw;
@@ -158,11 +164,17 @@ export async function createOrIssueKisOneDayAction(
             verifyToken,
             fullName,
             nik,
+            ktaNumber: ktaNumber || null,
             phone,
+            email,
             birthPlace,
             birthDate,
             gender,
+            bloodType,
+            address,
+            city,
             institution,
+            category: category || null,
             purpose,
             eventId,
             eventDate,

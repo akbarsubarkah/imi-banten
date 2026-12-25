@@ -362,11 +362,17 @@ model KisOneDay {
   verifyToken        String             @unique
   fullName           String
   nik                String
+  ktaNumber          String?
   phone              String
+  email              String?
   birthPlace         String
   birthDate          String
   gender             String
+  bloodType          String?
+  address            String?
+  city               String?
   institution        String
+  category           String?
   purpose            String
   eventId            String?
   eventDate          DateTime
