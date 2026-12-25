@@ -54,6 +54,7 @@ export default async function PrintKisPage({ params }: { params: Promise<{ kode:
     kisNumber: reg.kisNumber,
     name: reg.name,
     nik: reg.nik,
+    ktaNumber: reg.ktaNumber,
     birthPlace: reg.birthPlace,
     birthDate: reg.birthDate,
     gender: reg.gender,

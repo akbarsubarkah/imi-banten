@@ -49,6 +49,7 @@ export default async function AdminEditKisPage({ params }: { params: Promise<{ i
           kisNumber: reg.kisNumber,
           name: reg.name,
           nik: reg.nik,
+          ktaNumber: reg.ktaNumber,
           birthPlace: reg.birthPlace,
           birthDate: reg.birthDate,
           gender: reg.gender,

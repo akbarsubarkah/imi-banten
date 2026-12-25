@@ -15,6 +15,7 @@ export type KisInitialValues = {
   kisNumber?: string | null;
   name: string;
   nik?: string | null;
+  ktaNumber?: string | null;
   birthPlace?: string | null;
   birthDate?: string | null;
   gender?: string | null;
@@ -43,6 +44,7 @@ export function AdminKisForm({
 
   const [name, setName] = useState(existing?.name ?? "");
   const [nik, setNik] = useState(existing?.nik ?? "");
+  const [ktaNumber, setKtaNumber] = useState(existing?.ktaNumber ?? "");
   const [birthPlace, setBirthPlace] = useState(existing?.birthPlace ?? "Serang");
   const [birthDate, setBirthDate] = useState(existing?.birthDate ?? "1998-05-14");
   const [gender, setGender] = useState<string>(existing?.gender ?? "Laki-laki");
@@ -82,6 +84,7 @@ export function AdminKisForm({
     kisNumber: existing?.kisNumber ?? (issueNow ? `KIS-BTN-${getKisActiveYear()}-${kisTypeCode(category)}-XXXX` : null),
     name: name || "NAMA PEMEGANG KIS",
     nik: nik || "3673010000000001",
+    ktaNumber: ktaNumber || "",
     birthPlace: birthPlace || "Serang",
     birthDate: birthDate || "1998-05-14",
     gender,
@@ -152,6 +155,19 @@ export function AdminKisForm({
               placeholder="367301xxxxxxxxxx"
             />
             {state.errors?.nik && <p className="mt-1 text-[11px] text-red-2">{state.errors.nik}</p>}
+          </div>
+
+          <div className="sm:col-span-2">
+            <label htmlFor="ktaNumber" className="admin-label">No. KTA IMI</label>
+            <input
+              id="ktaNumber"
+              name="ktaNumber"
+              value={ktaNumber}
+              onChange={(e) => setKtaNumber(e.target.value)}
+              className="admin-input font-mono tracking-[0.06em]"
+              placeholder="Nomor Kartu Tanda Anggota (opsional)"
+            />
+            {state.errors?.ktaNumber && <p className="mt-1 text-[11px] text-red-2">{state.errors.ktaNumber}</p>}
           </div>
 
           <div>

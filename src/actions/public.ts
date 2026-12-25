@@ -202,6 +202,7 @@ const kisSchema = person.extend({
     .string()
     .trim()
     .regex(/^\d{16}$/, "NIK harus tepat 16 digit angka"),
+  ktaNumber: z.string().trim().max(40, "No. KTA maksimal 40 karakter").optional().default(""),
   birthPlace: z.string().trim().min(2, "Tempat lahir wajib diisi").max(60),
   birthDate: z
     .string()
@@ -273,6 +274,7 @@ export async function submitKis(_prev: FormState, formData: FormData): Promise<F
       licenseNo: parsed.data.licenseNo || null,
       notes: parsed.data.notes || null,
       nik: parsed.data.nik,
+      ktaNumber: parsed.data.ktaNumber || null,
       birthPlace: parsed.data.birthPlace,
       birthDate: parsed.data.birthDate,
       gender: parsed.data.gender,

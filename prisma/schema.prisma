@@ -123,6 +123,7 @@ model Registration {
   status    String   @default("baru") // baru | diproses | disetujui | ditolak
   // --- khusus pengajuan KIS (Kartu Izin Start) ---
   nik           String?   // Nomor Induk Kependudukan (16 digit)
+  ktaNumber     String?   // Nomor Kartu Tanda Anggota (KTA) IMI
   birthPlace    String?   // Tempat lahir
   birthDate     String?   // Tanggal lahir (YYYY-MM-DD)
   gender        String?   // Laki-laki | Perempuan

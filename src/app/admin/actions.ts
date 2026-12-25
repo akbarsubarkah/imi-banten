@@ -289,6 +289,7 @@ export async function createKisByAdmin(_prev: ActionState, formData: FormData): 
 
   const name = String(formData.get("name") ?? "").trim();
   const nik = String(formData.get("nik") ?? "").replace(/\D/g, "");
+  const ktaNumber = String(formData.get("ktaNumber") ?? "").trim();
   const birthPlace = String(formData.get("birthPlace") ?? "").trim();
   const birthDate = String(formData.get("birthDate") ?? "").trim();
   const gender = String(formData.get("gender") ?? "Laki-laki").trim();
@@ -346,6 +347,7 @@ export async function createKisByAdmin(_prev: ActionState, formData: FormData): 
       licenseNo: licenseNo || null,
       notes: notes || null,
       nik: nik || null,
+      ktaNumber: ktaNumber || null,
       birthPlace,
       birthDate,
       gender,
@@ -395,6 +397,7 @@ export async function updateKisByAdmin(_prev: ActionState, formData: FormData): 
 
   const name = String(formData.get("name") ?? "").trim();
   const nik = String(formData.get("nik") ?? "").replace(/\D/g, "");
+  const ktaNumber = String(formData.get("ktaNumber") ?? "").trim();
   const birthPlace = String(formData.get("birthPlace") ?? "").trim();
   const birthDate = String(formData.get("birthDate") ?? "").trim();
   const gender = String(formData.get("gender") ?? "Laki-laki").trim();
@@ -459,6 +462,7 @@ export async function updateKisByAdmin(_prev: ActionState, formData: FormData): 
       licenseNo: licenseNo || null,
       notes: notes || null,
       nik: nik || null,
+      ktaNumber: ktaNumber || null,
       birthPlace,
       birthDate,
       gender,

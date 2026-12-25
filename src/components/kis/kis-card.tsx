@@ -6,6 +6,7 @@ export type KisCardData = {
   kisNumber?: string | null;
   name: string;
   nik?: string | null;
+  ktaNumber?: string | null;
   birthPlace?: string | null;
   birthDate?: string | null;
   gender?: string | null;
@@ -92,6 +93,12 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
                 <dt>NIK</dt>
                 <dd className="kis-ktp-mono">{formatNik(data.nik)}</dd>
               </div>
+              {data.ktaNumber?.trim() && (
+                <div>
+                  <dt>No. KTA</dt>
+                  <dd className="kis-ktp-mono">{data.ktaNumber.trim()}</dd>
+                </div>
+              )}
               <div>
                 <dt>Tempat/Tgl Lahir</dt>
                 <dd>{formatTtl(data.birthPlace, data.birthDate)}</dd>

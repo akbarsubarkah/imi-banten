@@ -29,6 +29,7 @@ export function KisForm({ bank }: { bank: Bank }) {
 
   const [name, setName] = useState("");
   const [nik, setNik] = useState("");
+  const [ktaNumber, setKtaNumber] = useState("");
   const [birthPlace, setBirthPlace] = useState("");
   const [birthDate, setBirthDate] = useState("");
   const [gender, setGender] = useState<string>("Laki-laki");
@@ -67,6 +68,7 @@ export function KisForm({ bank }: { bank: Bank }) {
     kisNumber: null,
     name: name || "NAMA LENGKAP PEMBALAP",
     nik: nik || "3673010000000001",
+    ktaNumber: ktaNumber || "",
     birthPlace: birthPlace || "Serang",
     birthDate: birthDate || "1998-05-14",
     gender,
@@ -198,6 +200,19 @@ export function KisForm({ bank }: { bank: Bank }) {
             placeholder="367301xxxxxxxxxx"
           />
           {state.errors?.nik && <p className="mt-1.5 text-[11px] text-red-2">{state.errors.nik}</p>}
+        </div>
+
+        <div className="sm:col-span-2">
+          <label htmlFor="ktaNumber" className="field-label">No. KTA IMI</label>
+          <input
+            id="ktaNumber"
+            name="ktaNumber"
+            value={ktaNumber}
+            onChange={(e) => setKtaNumber(e.target.value)}
+            className="field font-mono tracking-[0.06em]"
+            placeholder="Nomor Kartu Tanda Anggota (jika sudah memiliki KTA)"
+          />
+          {state.errors?.ktaNumber && <p className="mt-1.5 text-[11px] text-red-2">{state.errors.ktaNumber}</p>}
         </div>
 
         <div>
