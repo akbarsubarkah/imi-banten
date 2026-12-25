@@ -84,6 +84,14 @@ async function main() {
     create: { key: "tiktok", value: "https://www.tiktok.com/" },
   });
 
+  await prisma.setting.updateMany({
+    where: {
+      key: "founded_note",
+      value: "Data sejarah dan kepengurusan menunggu verifikasi pengurus.",
+    },
+    data: { value: "Pengurus Provinsi Ikatan Motor Indonesia (IMI) Banten — Masa Bakti 2022–2027 (SK 065/IMI/KEP/IV/2024)." },
+  });
+
   // Perbarui nomor WhatsApp resmi KIS, Sekretariat, serta Sponsor & UMKM
   const whatsappSettings: Record<string, string> = {
     phone: "+62 878-1118-8012",

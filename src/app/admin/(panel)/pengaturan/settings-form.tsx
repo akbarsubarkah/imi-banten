@@ -16,6 +16,7 @@ const GROUPS: { title: string; fields: { key: string; label: string; type?: "tex
       { key: "hero_eyebrow", label: "Label hero" },
       { key: "hero_desc", label: "Deskripsi hero", type: "textarea" },
       { key: "about_short", label: "Ringkasan profil", type: "textarea" },
+      { key: "history_text", label: "Narasi sejarah organisasi (halaman Profil)", type: "textarea" },
       { key: "founded_note", label: "Catatan sejarah", type: "textarea" },
     ],
   },

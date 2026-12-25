@@ -25,7 +25,9 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
     "IMI Banten merupakan Pengurus Provinsi Ikatan Motor Indonesia Banten yang menaungi Cabang Olahraga Bermotor, Olahraga Mobil dan Sport Tourism di 8 (Delapan) Kabupaten/Kota yang terdiri dari Kabupaten Lebak, Kabupaten Pandeglang, Kabupaten Serang, Kota Serang, Kota Cilegon, Kabupaten Tangerang, Kota Tangerang dan Kota Tangerang Selatan.",
   placeholder_notice:
     "Sebagian informasi resmi pada situs ini masih berupa data contoh dan dapat diubah oleh pengurus melalui dashboard.",
-  founded_note: "Data sejarah dan kepengurusan menunggu verifikasi pengurus.",
+  founded_note: "Pengurus Provinsi Ikatan Motor Indonesia (IMI) Banten — Masa Bakti 2022–2027 (SK 065/IMI/KEP/IV/2024).",
+  history_text:
+    "Ikatan Motor Indonesia (IMI) merupakan induk organisasi olahraga otomotif nasional yang berdiri sejak 27 Maret 1906 (berawal dari Javasche Motor Club) dan berafiliasi dengan FIA serta FIM. Seiring terbentuknya Provinsi Banten pada tahun 2000, kepengurusan IMI di wilayah Banten hadir sebagai Pengurus Provinsi (Pengprov IMI Banten) untuk mewadahi klub, atlet, promotor, serta komunitas otomotif di daerah.\n\nDalam perjalanannya, IMI Banten menaungi pembinaan olahraga sepeda motor, olahraga mobil, dan bidang mobilitas/sport tourism di delapan kabupaten dan kota, meliputi Kabupaten Lebak, Kabupaten Pandeglang, Kabupaten Serang, Kota Serang, Kota Cilegon, Kabupaten Tangerang, Kota Tangerang, dan Kota Tangerang Selatan.\n\nPada Masa Bakti 2022–2027 di bawah kepemimpinan Tubagus Roy Fachroji Basuni berdasarkan Surat Keputusan IMI Pusat Nomor 065/IMI/KEP/IV/2024, IMI Banten terus memperkuat tata kelola organisasi, standardisasi keselamatan lintasan, penyelenggaraan kejuaraan daerah dan nasional, serta digitalisasi layanan Kartu Izin Start (KIS) dan persuratan.",
   kis_bank_name: "Bank BJB (PT Bank Pembangunan Jawa Barat dan Banten)",
   kis_bank_account: "0070010036045",
   kis_bank_holder: "IMI IKATAN MOTOR INDONESIA PROVINSI BANTEN",

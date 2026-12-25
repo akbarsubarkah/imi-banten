@@ -38,18 +38,34 @@ export default async function ProfilPage() {
           <div>
             <SectionHeading index="01" label="Sejarah" title={<>Tumbuh bersama<br />otomotif Banten</>} />
             <div className="mt-8 space-y-4 text-[14.5px] leading-relaxed text-white/65">
-              <p>
-                Ikatan Motor Indonesia (IMI) adalah induk organisasi olahraga otomotif nasional. Di tingkat provinsi,
-                IMI Banten menjalankan fungsi pembinaan, regulasi, dan pelayanan bagi klub, atlet, penyelenggara,
-                serta pecinta otomotif di delapan kabupaten dan kota.
-              </p>
-              <p>
-                Peran tersebut mencakup penyusunan kalender klub event dan kejuaraan daerah, verifikasi lisensi, standardisasi
-                keselamatan lintasan, hingga pendampingan klub dalam mengajukan kegiatan.
-              </p>
+              {(s.history_text || "")
+                .split(/\n\s*\n/)
+                .map((p) => p.trim())
+                .filter(Boolean)
+                .map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
               <div className="border-l-2 border-red pl-5 text-[13px] leading-relaxed text-white/45">
-                {s.founded_note} Narasi sejarah resmi akan dipublikasikan setelah diverifikasi oleh pengurus.
+                {s.founded_note}
               </div>
+            </div>
+
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              {[
+                { year: "1906", title: "Lahirnya IMI Pusat", desc: "Cikal bakal IMI berdiri di Semarang (JMC) dan menjadi anggota FIA & FIM." },
+                { year: "2000", title: "IMI Provinsi Banten", desc: "Hadirnya pengprov seiring berdirinya Provinsi Banten untuk 8 kabupaten/kota." },
+                { year: "2022–2027", title: "Era Digital & Prestasi", desc: "Penguatan pembinaan atlet, kejurda, dan layanan KIS digital." },
+              ].map((m) => (
+                <div key={m.year} className="border border-white/10 bg-white/[0.02] p-4">
+                  <p className="font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.18em] text-red">
+                    {m.year}
+                  </p>
+                  <p className="mt-1 font-[family-name:var(--font-display)] text-[14px] font-700 text-white">
+                    {m.title}
+                  </p>
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-white/45">{m.desc}</p>
+                </div>
+              ))}
             </div>
           </div>
 
