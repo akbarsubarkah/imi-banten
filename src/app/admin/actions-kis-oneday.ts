@@ -9,6 +9,7 @@ import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
 import { saveUpload as saveUploadFile } from "@/lib/upload";
+import { getKisActiveYear, kisTypeCode } from "@/lib/kis";
 
 export type OneDayActionState = {
   ok: boolean;
@@ -17,21 +18,10 @@ export type OneDayActionState = {
   duplicateWarning?: string;
 };
 
-function jakartaYmd(date: Date = new Date()): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Jakarta",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
-  const y = parts.find((p) => p.type === "year")?.value ?? "2026";
-  const m = parts.find((p) => p.type === "month")?.value ?? "01";
-  const d = parts.find((p) => p.type === "day")?.value ?? "01";
-  return `${y}${m}${d}`;
-}
-
-async function generateOneDayRegNumber(tx: Prisma.TransactionClient): Promise<string> {
-  const prefix = `KIS-${jakartaYmd()}-`;
+async function generateOneDayRegNumber(tx: Prisma.TransactionClient, category?: string | null): Promise<string> {
+  const year = getKisActiveYear();
+  const catCode = kisTypeCode(category);
+  const prefix = `KIS-BTN-${year}-OD-${catCode}-`;
   const latest = await tx.kisOneDay.findFirst({
     where: { registrationNumber: { startsWith: prefix } },
     orderBy: { registrationNumber: "desc" },
@@ -78,6 +68,7 @@ export async function createOrIssueKisOneDayAction(
   const birthDate = String(formData.get("birthDate") ?? "").trim();
   const gender = String(formData.get("gender") ?? "").trim();
   const institution = String(formData.get("institution") ?? "").trim();
+  const category = String(formData.get("category") ?? "").trim();
   const purpose = String(formData.get("purpose") ?? "").trim();
   const eventIdRaw = String(formData.get("eventId") ?? "").trim();
   const eventDateRaw = String(formData.get("eventDate") ?? "").trim();
@@ -157,7 +148,7 @@ export async function createOrIssueKisOneDayAction(
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const created = await prisma.$transaction(async (tx) => {
-        const regNo = approveNow ? await generateOneDayRegNumber(tx) : null;
+        const regNo = approveNow ? await generateOneDayRegNumber(tx, category || purpose) : null;
         const verifyToken = randomBytes(16).toString("hex");
         const status = approveNow ? "disetujui" : "draft";
 
@@ -238,7 +229,7 @@ export async function approveKisOneDayAction(formData: FormData) {
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
         await prisma.$transaction(async (tx) => {
-          const regNo = existing.registrationNumber ?? (await generateOneDayRegNumber(tx));
+          const regNo = existing.registrationNumber ?? (await generateOneDayRegNumber(tx, existing.purpose));
           await tx.kisOneDay.update({
             where: { id },
             data: {

@@ -37,7 +37,7 @@ function parseInput(raw: string): { token?: string; regNo?: string } {
   if (tokenMatch?.[1]) {
     return { token: tokenMatch[1] };
   }
-  if (/^KIS-\d{8}-\d+$/i.test(trimmed)) {
+  if (/^KIS-BTN-/i.test(trimmed) || /^KIS-\d{8}-\d+$/i.test(trimmed)) {
     return { regNo: trimmed.toUpperCase() };
   }
   // Anggap sebagai token mentah jika bukan format nomor registrasi

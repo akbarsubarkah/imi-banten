@@ -66,10 +66,10 @@ export function KisOneDayCard({
         </span>
       </header>
 
-      {/* Strip Nomor Registrasi */}
+      {/* Strip Nomor KIS */}
       <div className="relative z-10 flex items-center gap-[1.8mm] border-b border-slate-300/70 bg-[#e2e8f4] px-[3mm] py-[1.05mm]">
-        <span className="text-[1.5mm] font-bold uppercase tracking-wider text-slate-600">NO. REG</span>
-        <span className="font-mono text-[2.25mm] font-extrabold tracking-wide text-[#0a1440]">
+        <span className="text-[1.5mm] font-bold uppercase tracking-wider text-slate-600">NO. KIS</span>
+        <span className="font-mono text-[2.15mm] font-extrabold tracking-wide text-[#0a1440]">
           {card.registrationNumber}
         </span>
         <span className="ml-auto rounded-[0.5mm] bg-[#0a1440] px-[1.5mm] py-[0.45mm] text-[1.4mm] font-bold uppercase leading-none tracking-wider text-white">

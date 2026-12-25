@@ -27,6 +27,7 @@ import {
   type OneDayActionState,
 } from "@/app/admin/actions-kis-oneday";
 import { cn } from "@/lib/utils";
+import { KIS_CATEGORIES } from "@/lib/kis";
 
 export type OneDayEventItem = {
   id: string;
@@ -421,9 +422,9 @@ export function KisOneDayWorkspace({
             </div>
             <div className="border border-white/10 bg-black/30 px-3 py-2 text-right">
               <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.14em] text-white/40">
-                Nomor Registrasi
+                Nomor KIS
               </p>
-              <p className="font-mono text-[12px] font-700 text-sky-300">KIS-YYYYMMDD-XXXX (Otomatis)</p>
+              <p className="font-mono text-[12px] font-700 text-sky-300">KIS-BTN-TAHUN-OD-KATEGORI-XXXX</p>
             </div>
           </div>
 
@@ -517,7 +518,17 @@ export function KisOneDayWorkspace({
               {formState.errors?.institution && <p className="mt-1 text-[11px] text-red-2">{formState.errors.institution}</p>}
             </div>
 
-            <div className="sm:col-span-2">
+            <div>
+              <label htmlFor="category" className="admin-label">Kategori KIS *</label>
+              <select id="category" name="category" required className="admin-input mt-1">
+                {KIS_CATEGORIES.map((c) => (
+                  <option key={c.code} value={c.code}>{c.label}</option>
+                ))}
+                <option value="UMUM">UMUM (Lainnya)</option>
+              </select>
+            </div>
+
+            <div>
               <label htmlFor="purpose" className="admin-label">Keperluan Pendaftaran *</label>
               <input
                 id="purpose"

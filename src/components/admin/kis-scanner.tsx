@@ -108,7 +108,7 @@ const RESULT_BADGE: Record<string, { label: string; cls: string }> = {
 
 function isOneDayQr(raw: string): boolean {
   const t = raw.trim();
-  return /\/verifikasi\/oneday\//i.test(t) || /^KIS-\d{8}-\d+$/i.test(t);
+  return /\/verifikasi\/oneday\//i.test(t) || /^KIS-BTN-\d{4}-OD-/i.test(t) || /^KIS-\d{8}-\d+$/i.test(t);
 }
 
 export function KisScanner({
