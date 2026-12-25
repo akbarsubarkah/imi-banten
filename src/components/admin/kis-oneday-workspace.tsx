@@ -176,15 +176,8 @@ export function KisOneDayWorkspace({
   const [eventLocation, setEventLocation] = useState<string>(events[0]?.location ?? "");
   const [eventDate, setEventDate] = useState<string>(events[0] ? toInputDate(events[0].startAt) : toInputDate(new Date().toISOString()));
   const [nikValue, setNikValue] = useState<string>("");
-  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [nikMatches, setNikMatches] = useState<{ id: string; registrationNumber: string | null; fullName: string; eventName: string; status: string }[]>([]);
   const [confirmDup, setConfirmDup] = useState(false);
-
-  const onPhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (photoPreview) URL.revokeObjectURL(photoPreview);
-    setPhotoPreview(file ? URL.createObjectURL(file) : null);
-  };
 
   // Filter tabel data peserta & laporan
   const [q, setQ] = useState("");
@@ -470,32 +463,6 @@ export function KisOneDayWorkspace({
             </div>
           )}
 
-          {/* Pas Foto 3×4 seperti KIS Tahunan */}
-          <div className="border border-white/10 bg-black/20 p-4">
-            <p className="admin-label mb-3">Pas Foto Pemohon (3×4 seperti KTP)</p>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <div className="h-[88px] w-[68px] shrink-0 overflow-hidden border border-white/20 bg-white/5">
-                {photoPreview ? (
-                  <img src={photoPreview} alt="Pratinjau pas foto" className="h-full w-full object-cover object-top" />
-                ) : (
-                  <div className="grid h-full w-full place-items-center text-[10px] uppercase tracking-wider text-white/30">
-                    3×4
-                  </div>
-                )}
-              </div>
-              <div className="flex-1 space-y-1.5">
-                <input
-                  id="photo__file"
-                  name="photo__file"
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={onPhotoChange}
-                  className="w-full border border-dashed border-white/15 bg-black/25 px-3 py-2 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-ink"
-                />
-                <p className="text-[11px] text-white/40">Foto berlatar polos (JPG/PNG/WebP, maks. 8 MB).</p>
-              </div>
-            </div>
-          </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
