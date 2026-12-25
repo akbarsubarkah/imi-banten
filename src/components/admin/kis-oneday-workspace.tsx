@@ -687,6 +687,22 @@ export function KisOneDayWorkspace({
                 <option key={ev.id} value={ev.id}>{ev.title}</option>
               ))}
             </select>
+            {tab === "data" && (
+              <div className="ml-auto flex flex-wrap gap-2">
+                <a
+                  href={`/admin/export/kis-oneday?format=pdf${exportQuery ? `&${exportQuery}` : ""}`}
+                  className="btn btn-outline !px-3.5 !py-2 text-[10.5px]"
+                >
+                  <Download className="h-3.5 w-3.5" /> PDF
+                </a>
+                <a
+                  href={`/admin/export/kis-oneday?format=excel${exportQuery ? `&${exportQuery}` : ""}`}
+                  className="btn btn-outline !px-3.5 !py-2 text-[10.5px]"
+                >
+                  <Download className="h-3.5 w-3.5" /> Excel
+                </a>
+              </div>
+            )}
           </div>
 
           <div className="admin-card overflow-hidden">

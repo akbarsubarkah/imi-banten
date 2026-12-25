@@ -135,7 +135,7 @@ export async function GET(
     type === "persuratan"
       ? can(user.role, "letters.write")
       : type === "kis-oneday"
-      ? can(user.role, "kis_oneday.manage")
+      ? can(user.role, "kis_oneday.manage") || can(user.role, "kis_oneday.serve")
       : type === "gate-checkin"
       ? can(user.role, "kis_oneday.checkin_monitor")
       : type === "petugas"
@@ -426,6 +426,9 @@ export async function GET(
     const month = sp.get("month")?.trim() ?? "";
 
     const ands: Record<string, unknown>[] = [];
+    if (!can(user.role, "kis_oneday.manage")) {
+      ands.push({ registeredById: user.id });
+    }
     if (status) ands.push({ status });
     if (eventId) ands.push({ eventId });
     if (officerId) ands.push({ registeredById: officerId });
