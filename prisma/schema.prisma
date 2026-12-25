@@ -18,7 +18,7 @@ model User {
   username               String?            @unique
   email                  String             @unique
   passwordHash           String
-  role                   String             @default("editor") // super_admin | admin | editor | pengurus | operator | persuratan | petugas | petugas_oneday
+  role                   String             @default("editor") // super_admin | admin | editor | pengurus | operator | persuratan | petugas | petugas_oneday | petugas_scan_kis
   active                 Boolean            @default(true)
   lastLoginAt            DateTime?
   createdAt              DateTime           @default(now())
@@ -28,6 +28,7 @@ model User {
   kisOneDayApproved      KisOneDay[]        @relation("KisOneDayApprovedBy")
   kisOneDayStatusChanges KisStatusHistory[]
   kisOneDayPrints        KisPrintHistory[]
+  kisCheckins            KisCheckin[]
 }
 
 model AuditLog {
@@ -102,6 +103,7 @@ model Event {
   registrations    Registration[]
   partners         PartnerApplication[]
   kisOneDays       KisOneDay[]
+  kisCheckins      KisCheckin[]
 
   @@index([startAt])
 }
@@ -385,6 +387,7 @@ model KisOneDay {
   approvedBy         User?              @relation("KisOneDayApprovedBy", fields: [approvedById], references: [id])
   statusHistories    KisStatusHistory[]
   printHistories     KisPrintHistory[]
+  checkins           KisCheckin[]
 
   @@index([nik])
   @@index([status])
@@ -421,4 +424,30 @@ model KisPrintHistory {
 
   @@index([kisOneDayId])
   @@index([createdAt])
+}
+
+model KisCheckin {
+  id                 String     @id @default(cuid())
+  kisOneDayId        String?
+  eventId            String?
+  eventName          String
+  scannerUserId      String
+  scannerName        String
+  registrationNumber String
+  participantName    String
+  checkinTime        DateTime   @default(now())
+  checkinStatus      String     // valid | ditolak | sudah-checkin
+  reason             String?
+  uniqueCheckinKey   String?    @unique
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+  kisOneDay          KisOneDay? @relation(fields: [kisOneDayId], references: [id], onDelete: Cascade)
+  event              Event?     @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  scannerUser        User       @relation(fields: [scannerUserId], references: [id])
+
+  @@index([kisOneDayId])
+  @@index([eventId])
+  @@index([scannerUserId])
+  @@index([checkinStatus])
+  @@index([checkinTime])
 }

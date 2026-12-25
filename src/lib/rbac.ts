@@ -1,4 +1,4 @@
-export const ROLES = ["super_admin", "admin", "editor", "pengurus", "operator", "persuratan", "petugas", "petugas_oneday"] as const;
+export const ROLES = ["super_admin", "admin", "editor", "pengurus", "operator", "persuratan", "petugas", "petugas_oneday", "petugas_scan_kis"] as const;
 export type Role = (typeof ROLES)[number];
 
 export const ROLE_LABEL: Record<string, string> = {
@@ -10,6 +10,7 @@ export const ROLE_LABEL: Record<string, string> = {
   persuratan: "Persuratan",
   petugas: "Petugas Pemeriksaan",
   petugas_oneday: "Petugas KIS One Day",
+  petugas_scan_kis: "Petugas Scan KIS",
 };
 
 export const ROLE_DESCRIPTION: Record<string, string> = {
@@ -21,6 +22,7 @@ export const ROLE_DESCRIPTION: Record<string, string> = {
   persuratan: "Mengelola surat masuk, surat keluar, dan arsip persuratan.",
   petugas: "Mengakses fitur Scan QR Code KIS dan melihat riwayat pemeriksaan miliknya.",
   petugas_oneday: "Melayani registrasi walk-in, persetujuan, penerbitan, dan cetak kartu KIS One Day.",
+  petugas_scan_kis: "Melakukan pemindaian QR Code dan check-in peserta KIS One Day di gerbang event.",
 };
 
 export type Permission =
@@ -38,6 +40,8 @@ export type Permission =
   | "kis.scan"
   | "kis_oneday.serve"
   | "kis_oneday.manage"
+  | "kis_oneday.checkin"
+  | "kis_oneday.checkin_monitor"
   | "officers.manage"
   | "users.write"
   | "settings.write"
@@ -48,12 +52,14 @@ const MATRIX: Record<Role, Permission[]> = {
     "news.write", "events.write", "clubs.write", "athletes.write", "results.write",
     "gallery.write", "staff.write", "documents.write", "registrations.write",
     "messages.write", "letters.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
+    "kis_oneday.checkin", "kis_oneday.checkin_monitor",
     "officers.manage", "users.write", "settings.write", "audit.read",
   ],
   admin: [
     "news.write", "events.write", "clubs.write", "athletes.write", "results.write",
     "gallery.write", "staff.write", "documents.write", "registrations.write",
-    "messages.write", "kis_oneday.serve", "kis_oneday.manage", "audit.read",
+    "messages.write", "kis_oneday.serve", "kis_oneday.manage",
+    "kis_oneday.checkin", "kis_oneday.checkin_monitor", "audit.read",
   ],
   editor: ["news.write", "gallery.write"],
   pengurus: [],
@@ -61,6 +67,7 @@ const MATRIX: Record<Role, Permission[]> = {
   persuratan: ["letters.write"],
   petugas: ["kis.scan"],
   petugas_oneday: ["kis_oneday.serve"],
+  petugas_scan_kis: ["kis_oneday.checkin"],
 };
 
 export function can(role: string, permission: Permission) {
@@ -89,6 +96,7 @@ const VIEW: Record<Role, string[] | "*"> = {
   persuratan: ["persuratan"],
   petugas: ["scan-kis"],
   petugas_oneday: ["kis-oneday"],
+  petugas_scan_kis: ["gate-checkin"],
 };
 
 export function canView(role: string, resourceKey: string) {

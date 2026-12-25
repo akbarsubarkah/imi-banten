@@ -13,6 +13,7 @@ export default async function AdminHome() {
   const user = await requireUser();
   if (user.role === "petugas") redirect("/admin/scan-kis");
   if (user.role === "petugas_oneday") redirect("/admin/kis-oneday");
+  if (user.role === "petugas_scan_kis") redirect("/admin/gate-checkin");
   const now = new Date();
 
   const [articles, events, partners, athletes, pendingKis, newMsgs, recentKis, recentAudit, statusGroups] = await Promise.all([

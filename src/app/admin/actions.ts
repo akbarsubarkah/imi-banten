@@ -49,6 +49,7 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
   await logAudit({ userId: user.id, userName: user.name, action: "login", entity: "auth", detail: `Login berhasil (${user.role})` });
   if (user.role === "petugas") redirect("/admin/scan-kis");
   if (user.role === "petugas_oneday") redirect("/admin/kis-oneday");
+  if (user.role === "petugas_scan_kis") redirect("/admin/gate-checkin");
   redirect("/admin");
 }
 

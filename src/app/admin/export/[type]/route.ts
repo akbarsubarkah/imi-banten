@@ -8,9 +8,9 @@ import { buildPdfTable, type PdfColumn } from "@/lib/pdf-table";
 
 export const dynamic = "force-dynamic";
 
-type ExportType = "kis" | "mitra" | "pesan" | "persuratan" | "kis-oneday";
+type ExportType = "kis" | "mitra" | "pesan" | "persuratan" | "kis-oneday" | "gate-checkin";
 
-const ALLOWED: ExportType[] = ["kis", "mitra", "pesan", "persuratan", "kis-oneday"];
+const ALLOWED: ExportType[] = ["kis", "mitra", "pesan", "persuratan", "kis-oneday", "gate-checkin"];
 
 function fmtDate(d?: Date | string | null) {
   if (!d) return "";
@@ -136,6 +136,8 @@ export async function GET(
       ? can(user.role, "letters.write")
       : type === "kis-oneday"
       ? can(user.role, "kis_oneday.manage")
+      : type === "gate-checkin"
+      ? can(user.role, "kis_oneday.checkin_monitor")
       : canView(user.role, type);
   if (!allowed) {
     return NextResponse.json({ error: "Tidak memiliki izin mengekspor data ini" }, { status: 403 });
@@ -497,6 +499,61 @@ export async function GET(
       { label: "Total Peserta", value: `${data.length} peserta` },
       { label: "Disetujui / Terbit", value: `${data.filter((r) => r.status === "disetujui" || r.status === "selesai").length} kartu` },
       { label: "Selesai Dicetak", value: `${data.filter((r) => r.status === "selesai").length} kartu` },
+    ];
+  } else if (type === "gate-checkin") {
+    const eventId = sp.get("eventId")?.trim() ?? "";
+    const where: Record<string, unknown> = {};
+    if (status) where.checkinStatus = status;
+    if (eventId) where.eventId = eventId;
+    if (q) {
+      where.OR = [
+        { registrationNumber: { contains: q } },
+        { participantName: { contains: q } },
+        { eventName: { contains: q } },
+        { scannerName: { contains: q } },
+      ];
+    }
+    const data = await prisma.kisCheckin.findMany({
+      where,
+      orderBy: { checkinTime: "desc" },
+    });
+    title = "Laporan Gate Check-In KIS One Day";
+    headers = ["Waktu Check-In", "No. KIS", "Nama Peserta", "Event", "Petugas Scan", "Status", "Keterangan"];
+    textCols = new Set([1]);
+    rows = data.map((c) => [
+      fmtDate(c.checkinTime),
+      c.registrationNumber,
+      c.participantName,
+      c.eventName,
+      c.scannerName,
+      c.checkinStatus.toUpperCase(),
+      c.reason ?? "",
+    ]);
+    pdfCols = [
+      { label: "No", weight: 0.4 },
+      { label: "Waktu", weight: 1.2 },
+      { label: "No. KIS", weight: 1.45 },
+      { label: "Peserta", weight: 1.6 },
+      { label: "Event", weight: 1.7 },
+      { label: "Petugas", weight: 1.2 },
+      { label: "Status", weight: 1.0 },
+      { label: "Keterangan", weight: 1.8 },
+    ];
+    pdfRows = data.map((c, i) => [
+      String(i + 1),
+      fmtDate(c.checkinTime),
+      c.registrationNumber,
+      c.participantName,
+      c.eventName,
+      c.scannerName,
+      c.checkinStatus.toUpperCase(),
+      c.reason ?? "-",
+    ]);
+    summary = [
+      { label: "Total Scan", value: `${data.length} aktivitas` },
+      { label: "Valid (Masuk)", value: `${data.filter((c) => c.checkinStatus === "valid").length} peserta` },
+      { label: "Sudah Check-In", value: `${data.filter((c) => c.checkinStatus === "sudah-checkin").length} kali` },
+      { label: "Ditolak", value: `${data.filter((c) => c.checkinStatus === "ditolak").length} kali` },
     ];
   } else {
     const where: Record<string, unknown> = {};
