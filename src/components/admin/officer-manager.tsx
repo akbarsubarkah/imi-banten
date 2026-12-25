@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { UserPlus, Pencil, KeyRound, Power, Search, X } from "lucide-react";
+import { UserPlus, Pencil, KeyRound, Power, Search, X, Download, Printer } from "lucide-react";
 import {
   createOfficerAction,
   updateOfficerAction,
@@ -84,6 +84,12 @@ export function OfficerManager({
     }
     return true;
   });
+
+  const exportQuery = new URLSearchParams({
+    ...(filterOfficer ? { officerId: filterOfficer } : {}),
+    ...(filterResult ? { result: filterResult } : {}),
+    ...(query.trim() ? { q: query.trim() } : {}),
+  }).toString();
 
   return (
     <div className="space-y-8">
@@ -357,6 +363,19 @@ export function OfficerManager({
               <option value="sudah-diperiksa">Sudah Diperiksa</option>
               <option value="ditolak">Ditolak</option>
             </select>
+            <a
+              href={`/admin/export/petugas?format=pdf${exportQuery ? `&${exportQuery}` : ""}`}
+              className="btn btn-outline !px-3 !py-1.5 text-[10.5px]"
+            >
+              <Download className="h-3.5 w-3.5" /> PDF
+            </a>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="btn btn-outline !px-3 !py-1.5 text-[10.5px]"
+            >
+              <Printer className="h-3.5 w-3.5" /> Cetak
+            </button>
           </div>
         </div>
 
@@ -376,7 +395,13 @@ export function OfficerManager({
             <tbody className="divide-y divide-white/6">
               {filteredLogs.map((row) => {
                 const badge = RESULT_BADGE[row.result] ?? { label: row.result, cls: "border-white/20 text-white/60" };
-                return (
+                const exportQuery = new URLSearchParams({
+    ...(filterOfficer ? { officerId: filterOfficer } : {}),
+    ...(filterResult ? { result: filterResult } : {}),
+    ...(query.trim() ? { q: query.trim() } : {}),
+  }).toString();
+
+  return (
                   <tr key={row.id} className="hover:bg-white/[0.015]">
                     <td className="px-4 py-3 text-[11.5px] text-white/50">{fmtDateTime(row.scannedAt)}</td>
                     <td className="px-4 py-3 text-[12px] text-white/80">
