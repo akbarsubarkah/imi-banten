@@ -406,14 +406,16 @@ select.field option { background: #101214; color: #fff; }
 .kis-ktp-badge-wrap {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 0.45mm;
   flex-shrink: 0;
 }
 
 .kis-ktp-group {
-  display: inline-block;
-  padding: 0.45mm 1.5mm;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55mm 1.6mm;
   border-radius: 0.6mm;
   font-family: var(--font-cond);
   font-size: 1.75mm;
@@ -469,14 +471,18 @@ select.field option { background: #101214; color: #fff; }
 
 .kis-ktp-catpill {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #181058;
   color: #fff;
-  padding: 0.45mm 1.5mm;
+  padding: 0.55mm 1.6mm;
   border-radius: 0.5mm;
   font-family: var(--font-cond);
   font-size: 1.55mm;
   font-weight: 700;
   letter-spacing: 0.06em;
+  line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
   max-width: 30mm;
