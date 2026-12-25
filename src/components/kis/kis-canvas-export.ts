@@ -135,10 +135,10 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillText("KARTU IZIN START (KIS)", 142, 100);
 
   // Group pill
-  ctx.fillStyle = group === "Motor" ? "#181058" : "#f5c800";
+  ctx.fillStyle = group === "Motor" ? "#f5e400" : "#f5c800";
   roundRectPath(ctx, W - 166, 26, 132, 42, 8);
   ctx.fill();
-  ctx.fillStyle = group === "Motor" ? "#f5e400" : "#0c1747";
+  ctx.fillStyle = "#0c1747";
   ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
