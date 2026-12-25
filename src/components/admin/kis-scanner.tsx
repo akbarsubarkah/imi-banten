@@ -574,10 +574,10 @@ export function KisScanner({
 
           {isSuperAdmin && (
             <div className="flex flex-wrap gap-2">
-              <a href="/admin/export/gate-checkin?format=pdf" className="btn btn-outline !px-3 !py-1.5 text-[10.5px]">
+              <a href="/admin/export/gate-checkin?format=pdf" download className="btn btn-outline !px-3 !py-1.5 text-[10.5px]">
                 <Download className="h-3.5 w-3.5" /> PDF Check-In One Day
               </a>
-              <a href="/admin/export/gate-checkin?format=excel" className="btn btn-outline !px-3 !py-1.5 text-[10.5px]">
+              <a href="/admin/export/gate-checkin?format=excel" download className="btn btn-outline !px-3 !py-1.5 text-[10.5px]">
                 <Download className="h-3.5 w-3.5" /> Excel Check-In One Day
               </a>
             </div>

@@ -395,13 +395,7 @@ export function OfficerManager({
             <tbody className="divide-y divide-white/6">
               {filteredLogs.map((row) => {
                 const badge = RESULT_BADGE[row.result] ?? { label: row.result, cls: "border-white/20 text-white/60" };
-                const exportQuery = new URLSearchParams({
-    ...(filterOfficer ? { officerId: filterOfficer } : {}),
-    ...(filterResult ? { result: filterResult } : {}),
-    ...(query.trim() ? { q: query.trim() } : {}),
-  }).toString();
-
-  return (
+                return (
                   <tr key={row.id} className="hover:bg-white/[0.015]">
                     <td className="px-4 py-3 text-[11.5px] text-white/50">{fmtDateTime(row.scannedAt)}</td>
                     <td className="px-4 py-3 text-[12px] text-white/80">
