@@ -112,12 +112,13 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   drawSecurityBg(ctx, logoImg);
 
   // Header
-  ctx.fillStyle = "#0c1747";
-  ctx.fillRect(0, 0, W, 126);
+  const headerGrad = ctx.createLinearGradient(0, 0, W, 0);
+  headerGrad.addColorStop(0, "#0a1440");
+  headerGrad.addColorStop(1, "#132263");
+  ctx.fillStyle = headerGrad;
+  ctx.fillRect(0, 0, W, 128);
   ctx.fillStyle = "#f5e400";
-  ctx.fillRect(0, 126, W, 7);
-  ctx.fillStyle = "#181058";
-  ctx.fillRect(0, 133, W, 8);
+  ctx.fillRect(0, 128, W, 8);
 
   if (logoImg) {
     const lh = 94;
@@ -134,7 +135,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillText("KARTU IZIN START (KIS)", 142, 100);
 
   // Group pill
-  ctx.fillStyle = group === "Motor" ? "#181058" : "#f5e400";
+  ctx.fillStyle = group === "Motor" ? "#181058" : "#f5c800";
   roundRectPath(ctx, W - 166, 26, 132, 42, 8);
   ctx.fill();
   ctx.fillStyle = group === "Motor" ? "#f5e400" : "#0c1747";
@@ -307,7 +308,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
   ctx.fillText("KETENTUAN & VERIFIKASI KARTU IZIN START", 34, 48);
   ctx.textAlign = "right";
-  ctx.fillStyle = "#f5c800";
+  ctx.fillStyle = "#f5e400";
   ctx.fillText("IMI BANTEN", W - 34, 48);
   ctx.textAlign = "left";
 
@@ -358,7 +359,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
     ctx.drawImage(sigImg, centerX - sw / 2, 434, sw, sh);
   }
 
-  ctx.fillStyle = "#0a0f24";
+  ctx.fillStyle = "#08102e";
   ctx.font = "800 21px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(signerName, centerX, 538);
   ctx.textAlign = "left";
@@ -378,9 +379,11 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   }
 
   // Footer
-  ctx.fillStyle = "#dde5f2";
+  ctx.fillStyle = "#dce4f2";
   ctx.fillRect(0, H - 46, W, 46);
-  ctx.fillStyle = "#334155";
+  ctx.fillStyle = "#c5d0e3";
+  ctx.fillRect(0, H - 46, W, 2);
+  ctx.fillStyle = "#1e293b";
   ctx.font = "700 17px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText(data.officeContact || "Sekretariat IMI Provinsi Banten", W / 2, H - 16);
