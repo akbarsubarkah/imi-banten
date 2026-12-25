@@ -244,13 +244,14 @@ export async function submitKis(_prev: FormState, formData: FormData): Promise<F
   }
 
   const photoFile = formData.get("photo");
-  if (photoFile instanceof File && photoFile.size > 0) {
-    if (photoFile.size > MAX_UPLOAD_BYTES) {
-      return { ok: false, message: "Ukuran pas foto maksimal 8 MB.", errors: { photo: "Maksimal 8 MB" } };
-    }
-    if (!(photoFile.type || "").startsWith("image/")) {
-      return { ok: false, message: "Pas foto harus berupa berkas gambar (JPG/PNG/WebP).", errors: { photo: "Harus gambar" } };
-    }
+  if (!(photoFile instanceof File) || photoFile.size === 0) {
+    return { ok: false, message: "Pas foto 3×4 wajib diunggah.", errors: { photo: "Pas foto wajib diunggah" } };
+  }
+  if (photoFile.size > MAX_UPLOAD_BYTES) {
+    return { ok: false, message: "Ukuran pas foto maksimal 8 MB.", errors: { photo: "Maksimal 8 MB" } };
+  }
+  if (!(photoFile.type || "").startsWith("image/")) {
+    return { ok: false, message: "Pas foto harus berupa berkas gambar (JPG/PNG/WebP).", errors: { photo: "Harus gambar" } };
   }
 
   // Kode unik 3 digit untuk rekonsiliasi transfer (100–999).

@@ -143,7 +143,7 @@ export function KisForm({ bank }: { bank: Bank }) {
         {/* Pas Foto 3x4 */}
         <div className="sm:col-span-2 border border-white/10 bg-black/20 p-4">
           <p className="field-label flex items-center gap-2 !mb-3">
-            <Camera className="h-3.5 w-3.5 text-red" /> Pas Foto Pemohon (3×4 seperti KTP)
+            <Camera className="h-3.5 w-3.5 text-red" /> Pas Foto Pemohon (3×4 seperti KTP) <span className="text-red">*</span>
           </p>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="h-[88px] w-[68px] shrink-0 overflow-hidden border border-white/20 bg-white/5">
@@ -160,6 +160,7 @@ export function KisForm({ bank }: { bank: Bank }) {
                 id="photo"
                 name="photo"
                 type="file"
+                required
                 accept="image/jpeg,image/png,image/webp"
                 onChange={onPhotoChange}
                 className="w-full border border-dashed border-white/15 bg-black/25 px-3 py-2.5 text-[12px] text-white/65 file:mr-3 file:border-0 file:bg-red file:px-3 file:py-1.5 file:font-[family-name:var(--font-cond)] file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-ink"
