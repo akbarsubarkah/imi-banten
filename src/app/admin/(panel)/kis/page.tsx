@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { formatDate } from "@/lib/utils";
-import { kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
+import { getKisActiveYear, kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
 import { issueKisNumber, rejectKisPayment, verifyKisPayment } from "@/app/admin/actions";
 import { DeleteKisButton } from "@/components/admin/delete-kis-button";
 
@@ -261,7 +261,7 @@ export default async function AdminKisPage({
       </div>
 
       <p className="text-[11px] text-white/30">
-        Terakhir dimuat: {formatDate(new Date())}. Nomor KIS menggunakan format KIS-BTN-2027-JENIS-URUT.
+        Terakhir dimuat: {formatDate(new Date())}. Nomor KIS menggunakan format KIS-BTN-{getKisActiveYear()}-JENIS-URUT.
       </p>
     </div>
   );

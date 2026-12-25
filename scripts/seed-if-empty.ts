@@ -47,21 +47,34 @@ async function main() {
     data: { value: "Ikatan Motor Indonesia · Provinsi Banten" },
   });
 
-  // Perbarui nomor KIS lama (KIS-BTN-2026-XXXX) ke format baru (KIS-BTN-2027-JENIS-XXXX)
-  const oldKisRows = await prisma.registration.findMany({
-    where: { kisNumber: { startsWith: "KIS-BTN-2026-" } },
-    select: { id: true, kisNumber: true, category: true },
+  // Sinkronkan nomor KIS lama (tanpa jenis atau tahun 2027 padahal terbit 2026) ke format real-time KIS-BTN-TAHUN-JENIS-URUT
+  const kisRows = await prisma.registration.findMany({
+    where: {
+      OR: [{ kisNumber: { startsWith: "KIS-BTN-2026-" } }, { kisNumber: { startsWith: "KIS-BTN-2027-" } }],
+    },
+    select: { id: true, kisNumber: true, category: true, paidAt: true, updatedAt: true },
   });
-  for (const row of oldKisRows) {
-    const match = /^KIS-BTN-2026-(\d+)$/.exec(row.kisNumber ?? "");
-    if (!match) continue;
+  for (const row of kisRows) {
+    const issuedYear = (row.paidAt ?? row.updatedAt).getFullYear();
     const typeCode =
       (row.category ?? "").trim().toUpperCase().split(/\s+/)[0]?.replace(/[^A-Z0-9]/g, "") || "UMUM";
-    const nextNo = `KIS-BTN-2027-${typeCode}-${match[1]}`;
-    await prisma.registration.update({
-      where: { id: row.id },
-      data: { kisNumber: nextNo },
-    });
+
+    const legacyMatch = /^KIS-BTN-\d{4}-(\d+)$/.exec(row.kisNumber ?? "");
+    if (legacyMatch) {
+      await prisma.registration.update({
+        where: { id: row.id },
+        data: { kisNumber: `KIS-BTN-${issuedYear}-${typeCode}-${legacyMatch[1]}` },
+      });
+      continue;
+    }
+
+    const typedMatch = /^KIS-BTN-(\d{4})-([A-Z0-9]+)-(\d+)$/.exec(row.kisNumber ?? "");
+    if (typedMatch && Number(typedMatch[1]) !== issuedYear) {
+      await prisma.registration.update({
+        where: { id: row.id },
+        data: { kisNumber: `KIS-BTN-${issuedYear}-${typedMatch[2]}-${typedMatch[3]}` },
+      });
+    }
   }
 
   // Pastikan pengaturan tiktok tersedia pada database yang sudah ter-seed
