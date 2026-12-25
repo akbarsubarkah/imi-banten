@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Download, FileText, Target, Flag, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, FileText, Target, Flag, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getSettings } from "@/lib/site";
 import { PageHero } from "@/components/ui/page-hero";
@@ -13,10 +13,9 @@ export const metadata = {
 };
 
 export default async function ProfilPage() {
-  const [s, staff, documents] = await Promise.all([
+  const [s, staff] = await Promise.all([
     getSettings(),
     prisma.staff.findMany({ where: { published: true }, orderBy: [{ order: "asc" }, { name: "asc" }] }),
-    prisma.document.findMany({ where: { published: true }, take: 4, orderBy: { createdAt: "asc" } }),
   ]);
 
   return (
@@ -308,7 +307,6 @@ export default async function ProfilPage() {
               Program kerja disusun sebagai dasar pelaksanaan kegiatan dan pelaporan kepada pengurus pusat.
               Ringkasan berikut dapat diperbarui pengurus melalui dashboard.
             </p>
-            <a href="#dokumen" className="btn btn-ghost-dark mt-8">Unduh dokumen <Download className="h-3.5 w-3.5" /></a>
           </div>
           <ol className="divide-y divide-ink/10 border-y border-ink/10">
             {[
@@ -327,29 +325,6 @@ export default async function ProfilPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Dokumen */}
-      <section id="dokumen" className="bg-ink py-16 lg:py-20">
-        <div className="wrap">
-          <SectionHeading index="05" label="Dokumen organisasi" title="Unduhan resmi" />
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            {documents.map((d) => (
-              <a key={d.id} href={d.fileUrl} download className="group flex items-center gap-4 border border-white/10 bg-white/[0.02] p-5 transition hover:border-white/25">
-                <span className="grid h-11 w-11 shrink-0 place-items-center border border-white/12 text-red"><FileText className="h-4 w-4" /></span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13.5px] text-white/85">{d.title}</p>
-                  <p className="mt-0.5 text-[11px] text-white/35">{d.category} · {d.size}</p>
-                </div>
-                <Download className="h-4 w-4 shrink-0 text-white/25 transition group-hover:text-red" />
-              </a>
-            ))}
-            {documents.length === 0 && <p className="text-sm text-white/40">Belum ada dokumen yang dipublikasikan.</p>}
-          </div>
-          <p className="mt-6 text-[11px] leading-relaxed text-white/30">
-            Dokumen contoh — berkas resmi (AD/ART, SK kepengurusan, program kerja) diunggah pengurus melalui dashboard.
-          </p>
         </div>
       </section>
     </>
