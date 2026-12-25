@@ -11,7 +11,7 @@ import { createSession, destroySession, getCurrentUser, hashPassword, requireUse
 import { logAudit } from "@/lib/audit";
 import { rateLimit } from "@/lib/rate-limit";
 import { getResource } from "@/lib/resources";
-import { KIS_ACTIVE_YEAR, kisTypeCode } from "@/lib/kis";
+import { getKisActiveYear, kisTypeCode } from "@/lib/kis";
 import { makeCode, slugifyId } from "@/lib/utils";
 
 export type ActionState = { ok: boolean; message: string; errors?: Record<string, string> };
@@ -264,7 +264,7 @@ export async function quickStatusAction(formData: FormData) {
 
 /* ----------------------------- pengajuan KIS ----------------------------- */
 async function nextKisNumber(category?: string | null) {
-  const year = Math.max(new Date().getFullYear(), KIS_ACTIVE_YEAR);
+  const year = getKisActiveYear();
   const typeCode = kisTypeCode(category);
   const prefix = `KIS-BTN-${year}-${typeCode}-`;
   const existing = await prisma.registration.findMany({

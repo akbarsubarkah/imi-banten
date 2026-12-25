@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { AlertTriangle, Camera, CreditCard, Printer, RotateCw, Trash2 } from "lucide-react";
 import { createKisByAdmin, deleteKisApplication, updateKisByAdmin, type ActionState } from "@/app/admin/actions";
-import { BLOOD_TYPES, GENDERS, KIS_ACTIVE_YEAR, KIS_CATEGORIES, kisTypeCode, rupiah } from "@/lib/kis";
+import { BLOOD_TYPES, GENDERS, KIS_CATEGORIES, getKisActiveYear, kisTypeCode, rupiah } from "@/lib/kis";
 import { CITIES } from "@/lib/site";
 import { KisCardFront, KisCardBack } from "@/components/kis/kis-card";
 
@@ -79,7 +79,7 @@ export function AdminKisForm({
 
   const previewData = {
     code: existing?.code ?? `KIS-${new Date().getFullYear()}-BARU`,
-    kisNumber: existing?.kisNumber ?? (issueNow ? `KIS-BTN-${KIS_ACTIVE_YEAR}-${kisTypeCode(category)}-XXXX` : null),
+    kisNumber: existing?.kisNumber ?? (issueNow ? `KIS-BTN-${getKisActiveYear()}-${kisTypeCode(category)}-XXXX` : null),
     name: name || "NAMA PEMEGANG KIS",
     nik: nik || "3673010000000001",
     birthPlace: birthPlace || "Serang",

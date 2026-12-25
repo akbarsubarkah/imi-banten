@@ -1,6 +1,14 @@
-// Tabel biaya KIS Banten 2027
-export const KIS_ACTIVE_YEAR = 2027;
-export const KIS_VALID_UNTIL_YEAR = 2028;
+// Tabel biaya & tahun KIS Banten (mengikuti tahun berjalan secara real-time)
+export function getKisActiveYear(date: Date = new Date()): number {
+  return date.getFullYear();
+}
+
+export function getKisValidUntilYear(date: Date = new Date()): number {
+  return getKisActiveYear(date) + 1;
+}
+
+export const KIS_ACTIVE_YEAR = getKisActiveYear();
+export const KIS_VALID_UNTIL_YEAR = getKisValidUntilYear();
 
 export type KisGroup = "Mobil" | "Motor";
 
