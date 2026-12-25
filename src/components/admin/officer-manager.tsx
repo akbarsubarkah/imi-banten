@@ -389,6 +389,12 @@ export function OfficerManager({
             >
               <Download className="h-3.5 w-3.5" /> PDF
             </a>
+            <a
+              href={`/admin/export/petugas?format=excel${exportQuery ? `&${exportQuery}` : ""}`}
+              className="btn btn-outline !px-3 !py-1.5 text-[10.5px]"
+            >
+              <Download className="h-3.5 w-3.5" /> Excel
+            </a>
             <button
               type="button"
               onClick={() => window.print()}
