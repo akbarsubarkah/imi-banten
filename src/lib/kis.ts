@@ -4,7 +4,7 @@ export function getKisActiveYear(date: Date = new Date()): number {
 }
 
 export function getKisValidUntilYear(date: Date = new Date()): number {
-  return getKisActiveYear(date) + 1;
+  return getKisActiveYear(date);
 }
 
 export const KIS_ACTIVE_YEAR = getKisActiveYear();
