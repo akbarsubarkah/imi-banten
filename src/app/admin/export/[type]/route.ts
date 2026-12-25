@@ -558,13 +558,18 @@ export async function GET(
       { label: "Ditolak", value: `${data.filter((c) => c.checkinStatus === "ditolak").length} kali` },
     ];
   } else if (type === "petugas") {
+    const cardType = sp.get("type")?.trim() ?? "";
     const officerId = sp.get("officerId")?.trim() ?? "";
     const result = sp.get("result")?.trim() ?? "";
-    const where: Record<string, unknown> = {};
-    if (officerId) where.officerId = officerId;
-    if (result) where.result = result;
+
+    const kisWhere: Record<string, unknown> = {};
+    if (officerId) kisWhere.officerId = officerId;
+    if (result) {
+      if (result === "sudah") kisWhere.result = "sudah-diperiksa";
+      else kisWhere.result = result;
+    }
     if (q) {
-      where.OR = [
+      kisWhere.OR = [
         { kisNumber: { contains: q } },
         { participantName: { contains: q } },
         { eventName: { contains: q } },
@@ -572,48 +577,107 @@ export async function GET(
         { officerUsername: { contains: q } },
       ];
     }
-    const data = await prisma.kisScanLog.findMany({
-      where,
-      orderBy: { scannedAt: "desc" },
-    });
-    title = "Laporan Riwayat Pemeriksaan Petugas KIS";
-    headers = ["Tanggal & Jam", "Petugas", "Username", "No. Kartu", "Peserta", "Event", "Hasil", "Keterangan"];
-    textCols = new Set([3]);
-    rows = data.map((l) => [
+
+    const oneDayWhere: Record<string, unknown> = {};
+    if (officerId) oneDayWhere.scannerUserId = officerId;
+    if (result) {
+      if (result === "sudah") oneDayWhere.checkinStatus = "sudah-checkin";
+      else oneDayWhere.checkinStatus = result;
+    }
+    if (q) {
+      oneDayWhere.OR = [
+        { registrationNumber: { contains: q } },
+        { participantName: { contains: q } },
+        { eventName: { contains: q } },
+        { scannerName: { contains: q } },
+      ];
+    }
+
+    const [kisData, oneDayData] = await Promise.all([
+      cardType === "oneday"
+        ? Promise.resolve([])
+        : prisma.kisScanLog.findMany({ where: kisWhere, orderBy: { scannedAt: "desc" } }),
+      cardType === "kis"
+        ? Promise.resolve([])
+        : prisma.kisCheckin.findMany({ where: oneDayWhere, orderBy: { checkinTime: "desc" } }),
+    ]);
+
+    const combined = [
+      ...kisData.map((l) => ({
+        jenis: "KIS Tahunan",
+        scannedAt: l.scannedAt,
+        officerLabel: `${l.officerName} (@${l.officerUsername})`,
+        officerName: l.officerName,
+        officerUsername: l.officerUsername,
+        kisNumber: l.kisNumber,
+        participantName: l.participantName,
+        eventName: l.eventName,
+        result: l.result,
+        notes: l.notes ?? "",
+      })),
+      ...oneDayData.map((c) => ({
+        jenis: "KIS One Day",
+        scannedAt: c.checkinTime,
+        officerLabel: c.scannerName,
+        officerName: c.scannerName,
+        officerUsername: "",
+        kisNumber: c.registrationNumber,
+        participantName: c.participantName,
+        eventName: c.eventName,
+        result: c.checkinStatus,
+        notes: c.reason ?? "",
+      })),
+    ].sort((a, b) => b.scannedAt.getTime() - a.scannedAt.getTime());
+
+    title =
+      cardType === "oneday"
+        ? "Laporan Riwayat Pemeriksaan Petugas (KIS One Day)"
+        : cardType === "kis"
+          ? "Laporan Riwayat Pemeriksaan Petugas (KIS Tahunan)"
+          : "Laporan Riwayat Pemeriksaan Petugas KIS";
+    headers = ["Tanggal & Jam", "Jenis", "Petugas", "Username", "No. Kartu", "Peserta", "Event", "Hasil", "Keterangan"];
+    textCols = new Set([4]);
+    rows = combined.map((l) => [
       fmtDate(l.scannedAt),
+      l.jenis,
       l.officerName,
       l.officerUsername,
       l.kisNumber,
       l.participantName,
       l.eventName,
       l.result.toUpperCase(),
-      l.notes ?? "",
+      l.notes,
     ]);
     pdfCols = [
       { label: "No", weight: 0.4 },
-      { label: "Tanggal & Jam", weight: 1.2 },
-      { label: "Petugas", weight: 1.3 },
-      { label: "No. Kartu", weight: 1.4 },
-      { label: "Peserta", weight: 1.5 },
-      { label: "Event", weight: 1.6 },
-      { label: "Hasil", weight: 0.9 },
-      { label: "Keterangan", weight: 1.7 },
+      { label: "Tanggal & Jam", weight: 1.15 },
+      { label: "Jenis", weight: 0.85 },
+      { label: "Petugas", weight: 1.2 },
+      { label: "No. Kartu", weight: 1.35 },
+      { label: "Peserta", weight: 1.35 },
+      { label: "Event", weight: 1.4 },
+      { label: "Hasil", weight: 0.85 },
+      { label: "Keterangan", weight: 1.45 },
     ];
-    pdfRows = data.map((l, i) => [
+    pdfRows = combined.map((l, i) => [
       String(i + 1),
       fmtDate(l.scannedAt),
-      `${l.officerName} (@${l.officerUsername})`,
+      l.jenis,
+      l.officerLabel,
       l.kisNumber,
       l.participantName,
       l.eventName,
       l.result.toUpperCase(),
-      l.notes ?? "-",
+      l.notes || "-",
     ]);
     summary = [
-      { label: "Total Pemeriksaan", value: `${data.length} aktivitas` },
-      { label: "Valid", value: `${data.filter((l) => l.result === "valid").length} kartu` },
-      { label: "Sudah Diperiksa", value: `${data.filter((l) => l.result === "sudah-diperiksa").length} kali` },
-      { label: "Ditolak", value: `${data.filter((l) => l.result === "ditolak").length} kali` },
+      { label: "Total Pemeriksaan", value: `${combined.length} aktivitas` },
+      { label: "Valid", value: `${combined.filter((l) => l.result === "valid").length} kartu` },
+      {
+        label: "Sudah Diperiksa / Check-In",
+        value: `${combined.filter((l) => l.result === "sudah-diperiksa" || l.result === "sudah-checkin").length} kali`,
+      },
+      { label: "Ditolak", value: `${combined.filter((l) => l.result === "ditolak").length} kali` },
     ];
   } else {
     const where: Record<string, unknown> = {};

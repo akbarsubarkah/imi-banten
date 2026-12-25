@@ -12,7 +12,7 @@ export default async function OfficersPage() {
     redirect("/admin?denied=1");
   }
 
-  const [officers, scanLogs] = await Promise.all([
+  const [officers, scanLogs, oneDayLogs, oneDayCounts] = await Promise.all([
     prisma.user.findMany({
       where: { role: "petugas_scan_kis" },
       orderBy: { createdAt: "desc" },
@@ -22,7 +22,50 @@ export default async function OfficersPage() {
       orderBy: { scannedAt: "desc" },
       take: 200,
     }),
+    prisma.kisCheckin.findMany({
+      orderBy: { checkinTime: "desc" },
+      take: 200,
+    }),
+    prisma.kisCheckin.groupBy({
+      by: ["scannerUserId"],
+      _count: { _all: true },
+    }),
   ]);
+
+  const officerMap = new Map(officers.map((o) => [o.id, o]));
+  const oneDayCountMap = new Map(oneDayCounts.map((c) => [c.scannerUserId, c._count._all]));
+
+  const combinedLogs = [
+    ...scanLogs.map((l) => ({
+      id: l.id,
+      source: "kis" as const,
+      officerId: l.officerId,
+      officerName: l.officerName,
+      officerUsername: l.officerUsername,
+      kisNumber: l.kisNumber,
+      participantName: l.participantName,
+      eventName: l.eventName,
+      result: l.result,
+      notes: l.notes,
+      scannedAt: l.scannedAt.toISOString(),
+    })),
+    ...oneDayLogs.map((c) => {
+      const officer = officerMap.get(c.scannerUserId);
+      return {
+        id: c.id,
+        source: "oneday" as const,
+        officerId: c.scannerUserId,
+        officerName: c.scannerName,
+        officerUsername: officer?.username ?? officer?.email ?? "",
+        kisNumber: c.registrationNumber,
+        participantName: c.participantName,
+        eventName: c.eventName,
+        result: c.checkinStatus,
+        notes: c.reason,
+        scannedAt: c.checkinTime.toISOString(),
+      };
+    }),
+  ].sort((a, b) => new Date(b.scannedAt).getTime() - new Date(a.scannedAt).getTime());
 
   return (
     <div className="space-y-6">
@@ -46,20 +89,9 @@ export default async function OfficersPage() {
           active: o.active,
           lastLoginAt: o.lastLoginAt ? o.lastLoginAt.toISOString() : null,
           createdAt: o.createdAt.toISOString(),
-          scanCount: o._count.kisScans,
+          scanCount: o._count.kisScans + (oneDayCountMap.get(o.id) ?? 0),
         }))}
-        scanLogs={scanLogs.map((l) => ({
-          id: l.id,
-          officerId: l.officerId,
-          officerName: l.officerName,
-          officerUsername: l.officerUsername,
-          kisNumber: l.kisNumber,
-          participantName: l.participantName,
-          eventName: l.eventName,
-          result: l.result,
-          notes: l.notes,
-          scannedAt: l.scannedAt.toISOString(),
-        }))}
+        scanLogs={combinedLogs}
       />
     </div>
   );

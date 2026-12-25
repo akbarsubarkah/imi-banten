@@ -23,6 +23,7 @@ export type OfficerItem = {
 
 export type OfficerScanLog = {
   id: string;
+  source: "kis" | "oneday";
   officerId: string;
   officerName: string;
   officerUsername: string;
@@ -52,6 +53,7 @@ function fmtDateTime(iso: string | null) {
 const RESULT_BADGE: Record<string, { label: string; cls: string }> = {
   valid: { label: "VALID", cls: "border-emerald-400/40 bg-emerald-400/15 text-emerald-300" },
   "sudah-diperiksa": { label: "SUDAH DIPERIKSA", cls: "border-amber-400/40 bg-amber-400/15 text-amber-300" },
+  "sudah-checkin": { label: "SUDAH CHECK-IN", cls: "border-amber-400/40 bg-amber-400/15 text-amber-300" },
   ditolak: { label: "DITOLAK", cls: "border-red/40 bg-red/15 text-red-2" },
 };
 
@@ -70,13 +72,21 @@ export function OfficerManager({
   const [editTarget, setEditTarget] = useState<OfficerItem | null>(null);
   const [pwTarget, setPwTarget] = useState<OfficerItem | null>(null);
 
+  const [filterType, setFilterType] = useState<string>("");
   const [filterOfficer, setFilterOfficer] = useState<string>("");
   const [filterResult, setFilterResult] = useState<string>("");
   const [query, setQuery] = useState<string>("");
 
   const filteredLogs = scanLogs.filter((log) => {
+    if (filterType && log.source !== filterType) return false;
     if (filterOfficer && log.officerId !== filterOfficer) return false;
-    if (filterResult && log.result !== filterResult) return false;
+    if (filterResult) {
+      if (filterResult === "sudah") {
+        if (log.result !== "sudah-diperiksa" && log.result !== "sudah-checkin") return false;
+      } else if (log.result !== filterResult) {
+        return false;
+      }
+    }
     if (query.trim()) {
       const q = query.trim().toLowerCase();
       const hay = `${log.kisNumber} ${log.participantName} ${log.eventName} ${log.officerName} ${log.officerUsername}`.toLowerCase();
@@ -86,6 +96,7 @@ export function OfficerManager({
   });
 
   const exportQuery = new URLSearchParams({
+    ...(filterType ? { type: filterType } : {}),
     ...(filterOfficer ? { officerId: filterOfficer } : {}),
     ...(filterResult ? { result: filterResult } : {}),
     ...(query.trim() ? { q: query.trim() } : {}),
@@ -344,6 +355,15 @@ export function OfficerManager({
               />
             </div>
             <select
+              value={filterType}
+              onChange={(e) => setFilterType(e.target.value)}
+              className="admin-input w-auto !py-1.5 text-[11.5px]"
+            >
+              <option value="">Semua Jenis KIS</option>
+              <option value="kis">KIS Tahunan</option>
+              <option value="oneday">KIS One Day</option>
+            </select>
+            <select
               value={filterOfficer}
               onChange={(e) => setFilterOfficer(e.target.value)}
               className="admin-input w-auto !py-1.5 text-[11.5px]"
@@ -360,7 +380,7 @@ export function OfficerManager({
             >
               <option value="">Semua Hasil</option>
               <option value="valid">Valid</option>
-              <option value="sudah-diperiksa">Sudah Diperiksa</option>
+              <option value="sudah">Sudah Diperiksa / Check-In</option>
               <option value="ditolak">Ditolak</option>
             </select>
             <a
@@ -384,6 +404,7 @@ export function OfficerManager({
             <thead>
               <tr className="border-b border-white/8 bg-white/[0.02]">
                 <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Tanggal &amp; Jam</th>
+                <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Jenis</th>
                 <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Petugas</th>
                 <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">No. Kartu</th>
                 <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Peserta</th>
@@ -396,10 +417,22 @@ export function OfficerManager({
               {filteredLogs.map((row) => {
                 const badge = RESULT_BADGE[row.result] ?? { label: row.result, cls: "border-white/20 text-white/60" };
                 return (
-                  <tr key={row.id} className="hover:bg-white/[0.015]">
+                  <tr key={`${row.source}-${row.id}`} className="hover:bg-white/[0.015]">
                     <td className="px-4 py-3 text-[11.5px] text-white/50">{fmtDateTime(row.scannedAt)}</td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={cn(
+                          "inline-flex border px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9px] font-700 uppercase tracking-[0.12em]",
+                          row.source === "oneday"
+                            ? "border-amber-400/40 bg-amber-400/10 text-amber-300"
+                            : "border-sky-400/40 bg-sky-400/10 text-sky-300"
+                        )}
+                      >
+                        {row.source === "oneday" ? "ONE DAY" : "TAHUNAN"}
+                      </span>
+                    </td>
                     <td className="px-4 py-3 text-[12px] text-white/80">
-                      {row.officerName} <span className="text-white/35">(@{row.officerUsername})</span>
+                      {row.officerName} {row.officerUsername ? <span className="text-white/35">(@{row.officerUsername})</span> : null}
                     </td>
                     <td className="px-4 py-3 font-mono text-[11.5px] text-white/80">{row.kisNumber}</td>
                     <td className="px-4 py-3 text-[12px] text-white/85">{row.participantName}</td>
@@ -415,7 +448,7 @@ export function OfficerManager({
               })}
               {filteredLogs.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-[12.5px] text-white/40">
+                  <td colSpan={8} className="px-4 py-10 text-center text-[12.5px] text-white/40">
                     Tidak ada riwayat pemeriksaan yang cocok.
                   </td>
                 </tr>
