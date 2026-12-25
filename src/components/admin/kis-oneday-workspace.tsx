@@ -176,7 +176,6 @@ export function KisOneDayWorkspace({
   const [eventLocation, setEventLocation] = useState<string>(events[0]?.location ?? "");
   const [eventDate, setEventDate] = useState<string>(events[0] ? toInputDate(events[0].startAt) : toInputDate(new Date().toISOString()));
   const [nikValue, setNikValue] = useState<string>("");
-  const [ktaValue, setKtaValue] = useState<string>("");
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [nikMatches, setNikMatches] = useState<{ id: string; registrationNumber: string | null; fullName: string; eventName: string; status: string }[]>([]);
   const [confirmDup, setConfirmDup] = useState(false);
@@ -520,21 +519,6 @@ export function KisOneDayWorkspace({
                 placeholder="367301xxxxxxxxxx"
               />
               {formState.errors?.nik && <p className="mt-1 text-[11px] text-red-2">{formState.errors.nik}</p>}
-            </div>
-
-            <div className="sm:col-span-2">
-              <label htmlFor="ktaNumber" className="admin-label">No. KTA IMI *</label>
-              <input
-                id="ktaNumber"
-                name="ktaNumber"
-                type="text"
-                required
-                value={ktaValue}
-                onChange={(e) => setKtaValue(e.target.value)}
-                className="admin-input mt-1 font-mono tracking-[0.06em]"
-                placeholder="Nomor Kartu Tanda Anggota IMI"
-              />
-              {formState.errors?.ktaNumber && <p className="mt-1 text-[11px] text-red-2">{formState.errors.ktaNumber}</p>}
             </div>
 
             <div>

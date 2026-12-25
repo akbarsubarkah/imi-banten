@@ -63,7 +63,6 @@ export async function createOrIssueKisOneDayAction(
 
   const fullName = String(formData.get("fullName") ?? "").trim();
   const nik = String(formData.get("nik") ?? "").replace(/\D/g, "");
-  const ktaNumber = String(formData.get("ktaNumber") ?? "").trim();
   const phone = String(formData.get("phone") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim() || null;
   const birthPlace = String(formData.get("birthPlace") ?? "").trim();
@@ -84,7 +83,6 @@ export async function createOrIssueKisOneDayAction(
   const errors: Record<string, string> = {};
   if (fullName.length < 2) errors.fullName = "Nama lengkap wajib diisi.";
   if (!/^\d{16}$/.test(nik)) errors.nik = "NIK harus tepat 16 digit angka.";
-  if (!ktaNumber) errors.ktaNumber = "No. KTA IMI wajib diisi.";
   if (phone.replace(/\D/g, "").length < 8) errors.phone = "Nomor WhatsApp minimal 8 digit.";
   if (!birthPlace) errors.birthPlace = "Tempat lahir wajib diisi.";
   if (!birthDate) errors.birthDate = "Tanggal lahir wajib diisi.";
@@ -164,7 +162,7 @@ export async function createOrIssueKisOneDayAction(
             verifyToken,
             fullName,
             nik,
-            ktaNumber: ktaNumber || null,
+            ktaNumber: null,
             phone,
             email,
             birthPlace,
