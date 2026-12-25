@@ -164,17 +164,17 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.font = "900 28px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(data.kisNumber || "BELUM TERBIT", 136, 179);
 
-  // Category pill on strip (minimal selebar pas foto agar sejajar presisi)
+  // Category pill on strip (lebar tepat sama dengan pas foto agar sejajar presisi)
   const catText = (cat?.label ?? data.category ?? "KIS").toUpperCase();
-  ctx.font = "800 18px 'Segoe UI', Arial, sans-serif";
-  const catW = Math.max(photoW, Math.min(340, ctx.measureText(catText).width + 36));
+  ctx.font = "800 16px 'Segoe UI', Arial, sans-serif";
+  const catW = photoW;
   ctx.fillStyle = "#181058";
   roundRectPath(ctx, W - 34 - catW, 152, catW, 34, 6);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(catText, W - 34 - catW / 2, 169);
+  ctx.fillText(catText, W - 34 - catW / 2, 169, catW - 16);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 

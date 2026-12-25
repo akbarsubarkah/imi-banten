@@ -475,19 +475,19 @@ select.field option { background: #101214; color: #fff; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 19.4mm;
+  width: 19.4mm;
+  flex-shrink: 0;
   background: #181058;
   color: #fff;
-  padding: 0.55mm 1.6mm;
+  padding: 0.55mm 0.8mm;
   border-radius: 0.5mm;
   font-family: var(--font-cond);
-  font-size: 1.55mm;
+  font-size: 1.38mm;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  max-width: 30mm;
   overflow: hidden;
   text-overflow: ellipsis;
 }
