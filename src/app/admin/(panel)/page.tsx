@@ -15,11 +15,11 @@ export default async function AdminHome() {
   if (user.role === "petugas_oneday") redirect("/admin/kis-oneday");
   const now = new Date();
 
-  const [articles, events, partners, athletes, pendingKis, newMsgs, recentKis, recentAudit, statusGroups] = await Promise.all([
+  const [articles, events, partners, championships, pendingKis, newMsgs, recentKis, recentAudit, statusGroups] = await Promise.all([
     prisma.article.count(),
     prisma.event.count({ where: { startAt: { gte: now } } }),
     prisma.partnerApplication.count(),
-    prisma.athlete.count(),
+    prisma.championship.count(),
     prisma.registration.count({ where: { OR: [{ type: "kis" }, { code: { startsWith: "KIS-" } }], status: "baru" } }),
     prisma.message.count({ where: { status: "baru" } }),
     prisma.registration.findMany({ where: { OR: [{ type: "kis" }, { code: { startsWith: "KIS-" } }] }, orderBy: { createdAt: "desc" }, take: 6 }),
@@ -34,7 +34,7 @@ export default async function AdminHome() {
     { label: "Berita", value: articles, icon: Newspaper, href: "/admin/berita", hint: "artikel tersimpan" },
     { label: "Agenda aktif", value: events, icon: CalendarDays, href: "/admin/agenda", hint: "kegiatan mendatang" },
     { label: "Sponsor & UMKM", value: partners, icon: Building2, href: "/admin/mitra", hint: "pengajuan mitra" },
-    { label: "Atlet", value: athletes, icon: Users, href: "/admin/atlet", hint: "terdata" },
+    { label: "Hasil kejuaraan", value: championships, icon: Trophy, href: "/admin/hasil", hint: "terpublikasi" },
   ];
 
   return (

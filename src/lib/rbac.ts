@@ -89,7 +89,7 @@ const VIEW: Record<Role, string[] | "*"> = {
   admin: "*",
   editor: ["berita", "galeri"],
   operator: ["agenda", "kis", "mitra", "pesan", "berita"],
-  pengurus: ["berita", "agenda", "galeri", "klub", "atlet", "prestasi", "hasil", "pengurus", "mitra"],
+  pengurus: ["berita", "agenda", "galeri", "klub", "hasil", "pengurus", "mitra"],
   persuratan: ["persuratan"],
   petugas_oneday: ["kis-oneday"],
   petugas_scan_kis: ["scan-kis"],
