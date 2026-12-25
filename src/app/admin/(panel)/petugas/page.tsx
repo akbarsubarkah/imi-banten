@@ -14,7 +14,7 @@ export default async function OfficersPage() {
 
   const [officers, scanLogs] = await Promise.all([
     prisma.user.findMany({
-      where: { role: "petugas" },
+      where: { role: "petugas_scan_kis" },
       orderBy: { createdAt: "desc" },
       include: { _count: { select: { kisScans: true } } },
     }),

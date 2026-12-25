@@ -1,4 +1,4 @@
-export const ROLES = ["super_admin", "admin", "editor", "pengurus", "operator", "persuratan", "petugas", "petugas_oneday", "petugas_scan_kis"] as const;
+export const ROLES = ["super_admin", "admin", "editor", "pengurus", "operator", "persuratan", "petugas_oneday", "petugas_scan_kis"] as const;
 export type Role = (typeof ROLES)[number];
 
 export const ROLE_LABEL: Record<string, string> = {
@@ -8,7 +8,6 @@ export const ROLE_LABEL: Record<string, string> = {
   pengurus: "Pengurus",
   operator: "Operator",
   persuratan: "Persuratan",
-  petugas: "Petugas Pemeriksaan",
   petugas_oneday: "Petugas KIS One Day",
   petugas_scan_kis: "Petugas Scan KIS",
 };
@@ -20,9 +19,8 @@ export const ROLE_DESCRIPTION: Record<string, string> = {
   pengurus: "Melihat data organisasi, klub, atlet, dan prestasi (baca saja).",
   operator: "Mengelola agenda, event, dan pendaftaran peserta.",
   persuratan: "Mengelola surat masuk, surat keluar, dan arsip persuratan.",
-  petugas: "Mengakses fitur Scan QR Code KIS dan melihat riwayat pemeriksaan miliknya.",
   petugas_oneday: "Melayani registrasi walk-in, persetujuan, penerbitan, dan cetak kartu KIS One Day.",
-  petugas_scan_kis: "Melakukan pemindaian QR Code dan check-in peserta KIS One Day di gerbang event.",
+  petugas_scan_kis: "Melakukan pemindaian QR Code KIS & check-in peserta di gerbang event.",
 };
 
 export type Permission =
@@ -65,7 +63,6 @@ const MATRIX: Record<Role, Permission[]> = {
   pengurus: [],
   operator: ["events.write", "registrations.write"],
   persuratan: ["letters.write"],
-  petugas: ["kis.scan", "kis_oneday.checkin"],
   petugas_oneday: ["kis_oneday.serve"],
   petugas_scan_kis: ["kis.scan", "kis_oneday.checkin"],
 };
@@ -94,7 +91,6 @@ const VIEW: Record<Role, string[] | "*"> = {
   operator: ["agenda", "kis", "mitra", "pesan", "berita"],
   pengurus: ["berita", "agenda", "galeri", "klub", "atlet", "prestasi", "hasil", "pengurus", "mitra"],
   persuratan: ["persuratan"],
-  petugas: ["scan-kis"],
   petugas_oneday: ["kis-oneday"],
   petugas_scan_kis: ["scan-kis"],
 };

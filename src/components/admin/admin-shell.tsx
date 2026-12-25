@@ -157,7 +157,7 @@ export function AdminShell({
         </div>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4">
-          {user.role !== "petugas" && user.role !== "petugas_oneday" && user.role !== "petugas_scan_kis" && (
+          {user.role !== "petugas_oneday" && user.role !== "petugas_scan_kis" && (
             <Link
               href="/admin"
               className={cn(
@@ -247,7 +247,7 @@ export function AdminShell({
 
           <div className="flex items-center gap-3">
             {/* Lonceng notifikasi operasional */}
-            {user.role !== "petugas" && user.role !== "petugas_oneday" && user.role !== "petugas_scan_kis" && (
+            {user.role !== "petugas_oneday" && user.role !== "petugas_scan_kis" && (
             <div className="relative" ref={notifRef}>
               <button
                 type="button"

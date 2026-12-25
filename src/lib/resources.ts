@@ -395,7 +395,7 @@ export const RESOURCES: Resource[] = [
       { name: "name", label: "Nama", type: "text", required: true },
       { name: "email", label: "Email", type: "text", required: true },
       { name: "password", label: "Kata sandi", type: "password", help: "Kosongkan bila tidak ingin mengubah. Minimal 8 karakter." },
-      { name: "role", label: "Peran", type: "select", required: true, options: ["super_admin", "admin", "editor", "pengurus", "operator", "persuratan", "petugas", "petugas_oneday", "petugas_scan_kis"] },
+      { name: "role", label: "Peran", type: "select", required: true, options: ["super_admin", "admin", "editor", "pengurus", "operator", "persuratan", "petugas_oneday", "petugas_scan_kis"] },
       { name: "active", label: "Akun aktif", type: "switch" },
     ],
     search: ["name", "email", "role"],

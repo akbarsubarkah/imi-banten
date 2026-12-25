@@ -100,6 +100,12 @@ async function main() {
     });
   }
 
+  // Migrasi role lama "petugas" menjadi "petugas_scan_kis"
+  await prisma.user.updateMany({
+    where: { role: "petugas" },
+    data: { role: "petugas_scan_kis" },
+  });
+
   // Sinkronkan susunan Pengurus Provinsi IMI Banten Masa Bakti 2022–2027 (SK 065/IMI/KEP/IV/2024)
   await prisma.staff.deleteMany({
     where: { slug: { in: PLACEHOLDER_STAFF_SLUGS } },

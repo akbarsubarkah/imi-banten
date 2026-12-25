@@ -49,7 +49,7 @@ export async function createOfficerAction(_prev: ActionState, formData: FormData
       username,
       email,
       passwordHash,
-      role: "petugas",
+      role: "petugas_scan_kis",
       active: true,
     },
   });
@@ -83,7 +83,7 @@ export async function updateOfficerAction(_prev: ActionState, formData: FormData
   }
 
   const target = await prisma.user.findUnique({ where: { id } });
-  if (!target || target.role !== "petugas") {
+  if (!target || target.role !== "petugas_scan_kis") {
     return { ok: false, message: "Akun petugas tidak ditemukan." };
   }
 
@@ -128,7 +128,7 @@ export async function resetOfficerPasswordAction(_prev: ActionState, formData: F
   }
 
   const target = await prisma.user.findUnique({ where: { id } });
-  if (!target || target.role !== "petugas") {
+  if (!target || target.role !== "petugas_scan_kis") {
     return { ok: false, message: "Akun petugas tidak ditemukan." };
   }
 
@@ -157,7 +157,7 @@ export async function toggleOfficerActiveAction(formData: FormData) {
   if (!id) return;
 
   const target = await prisma.user.findUnique({ where: { id } });
-  if (!target || target.role !== "petugas") return;
+  if (!target || target.role !== "petugas_scan_kis") return;
 
   const nextActive = !target.active;
   await prisma.user.update({

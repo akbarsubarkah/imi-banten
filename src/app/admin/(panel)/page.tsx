@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminHome() {
   const user = await requireUser();
-  if (user.role === "petugas" || user.role === "petugas_scan_kis") redirect("/admin/scan-kis");
+  if (user.role === "petugas_scan_kis") redirect("/admin/scan-kis");
   if (user.role === "petugas_oneday") redirect("/admin/kis-oneday");
   const now = new Date();
 
