@@ -404,7 +404,7 @@ select.field option { background: #101214; color: #fff; }
 }
 
 .kis-ktp-badge-wrap {
-  width: 22mm;
+  width: 19.4mm;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -475,7 +475,7 @@ select.field option { background: #101214; color: #fff; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 22mm;
+  min-width: 19.4mm;
   background: #181058;
   color: #fff;
   padding: 0.55mm 1.6mm;
