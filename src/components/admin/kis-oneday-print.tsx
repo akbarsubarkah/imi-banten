@@ -2,38 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, Printer, CheckCircle2, FileDown, RotateCcw } from "lucide-react";
+import { ArrowLeft, Printer, CheckCircle2, FileDown, RotateCcw, Grid2x2 } from "lucide-react";
 import { completeKisOneDayAction, recordKisOneDayPrintAction } from "@/app/admin/actions-kis-oneday";
+import { KisOneDayCard, type OneDayCardProps } from "./kis-oneday-card";
 
-export type OneDayCardProps = {
-  id: string;
-  registrationNumber: string;
-  fullName: string;
-  nik: string;
-  institution: string;
-  purpose: string;
-  eventName: string;
-  eventDate: string;
-  eventLocation: string;
-  issuedAt: string;
-  officerName: string;
-  orgName: string;
-  photoUrl: string | null;
-  qrSvg: string;
-  status: string;
-  printCount: number;
-  cardSize: "id1" | "idcard";
-};
-
-function fmtDate(iso: string) {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return new Intl.DateTimeFormat("id-ID", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(d);
-}
+export type { OneDayCardProps };
 
 export function KisOneDayPrintStudio({
   card,
@@ -42,10 +15,11 @@ export function KisOneDayPrintStudio({
   card: OneDayCardProps;
   justIssued: boolean;
 }) {
-  const [size, setSize] = useState<"id1" | "idcard">(card.cardSize);
+  const [size, setSize] = useState<"id1" | "idcard">(card.cardSize ?? "id1");
   const [printing, setPrinting] = useState(false);
 
-  const widthMm = size === "idcard" ? "90mm" : "85.6mm";
+  // Standar KIS One Day A4: 86 × 54 mm (atau 90 × 60 mm jika dikonfigurasi ID Card)
+  const widthMm = size === "idcard" ? "90mm" : "86mm";
   const heightMm = size === "idcard" ? "60mm" : "54mm";
 
   const handlePrint = async (mode: "cetak" | "pdf") => {
@@ -66,8 +40,22 @@ export function KisOneDayPrintStudio({
         dangerouslySetInnerHTML={{
           __html: `
             @media print {
-              @page { size: A4 portrait; margin: 12mm; }
+              @page { size: 210mm 297mm; margin: 0; }
+              html, body {
+                width: 210mm;
+                height: 297mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+              }
               .no-print { display: none !important; }
+              .oneday-a4-single {
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+              }
               .oneday-card-print {
                 box-shadow: none !important;
                 -webkit-print-color-adjust: exact !important;
@@ -101,9 +89,16 @@ export function KisOneDayPrintStudio({
               className="admin-input w-auto !py-2 text-[11px]"
               aria-label="Ukuran kartu"
             >
-              <option value="id1">Ukuran KTP (85,6 × 54 mm)</option>
-              <option value="idcard">Ukuran ID Card (90 × 60 mm)</option>
+              <option value="id1">Standar A4 (86 × 54 mm)</option>
+              <option value="idcard">ID Card (90 × 60 mm)</option>
             </select>
+
+            <Link
+              href={`/admin/kis-oneday/cetak-massal?selected=${card.id}`}
+              className="btn btn-outline !px-3.5 !py-2 text-[11px]"
+            >
+              <Grid2x2 className="h-3.5 w-3.5" /> Cetak Massal A4
+            </Link>
 
             <button
               type="button"
@@ -111,7 +106,7 @@ export function KisOneDayPrintStudio({
               disabled={printing}
               className="btn btn-outline !px-3.5 !py-2 text-[11px]"
             >
-              <FileDown className="h-3.5 w-3.5" /> Simpan PDF
+              <FileDown className="h-3.5 w-3.5" /> Download PDF
             </button>
 
             <button
@@ -140,94 +135,36 @@ export function KisOneDayPrintStudio({
         </div>
       </div>
 
-      <div className="mx-auto max-w-5xl px-6 py-8 print:p-0">
+      <div className="mx-auto max-w-5xl px-6 py-8 print:max-w-none print:p-0">
         {justIssued && (
           <div className="no-print mb-6 flex items-center gap-2 border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-[12.5px] text-emerald-200">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
-            Pendaftaran disetujui dan nomor registrasi <strong>{card.registrationNumber}</strong> berhasil diterbitkan. Silakan cetak kartu dan klik &ldquo;Tandai Selesai Diserahkan&rdquo;.
+            Pendaftaran disetujui dan nomor registrasi <strong>{card.registrationNumber}</strong> berhasil diterbitkan. Silakan cetak kartu pada kertas A4 (skala 100%) lalu klik &ldquo;Tandai Selesai Diserahkan&rdquo;.
           </div>
         )}
 
-        <div className="flex flex-col items-center justify-center rounded-sm bg-white p-8 shadow-2xl print:bg-transparent print:p-0 print:shadow-none">
-          <p className="no-print mb-4 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.18em] text-slate-400">
-            Pratinjau Kartu KIS One Day ({widthMm} × {heightMm})
-          </p>
-
-          {/* KARTU KIS ONE DAY */}
+        {/* Lembar A4 Portrait (210 × 297 mm) — Mode Cetak Satu Kartu di Tengah Halaman */}
+        <div className="overflow-x-auto print:overflow-visible">
           <div
-            className="oneday-card-print relative flex flex-col overflow-hidden rounded-[3mm] border border-slate-300 bg-gradient-to-br from-slate-50 via-blue-50/70 to-slate-100 text-slate-900 shadow-lg"
-            style={{ width: widthMm, height: heightMm }}
+            className="oneday-a4-single relative mx-auto flex flex-col items-center justify-center bg-white shadow-2xl print:shadow-none"
+            style={{ width: "210mm", height: "297mm" }}
           >
-            {/* Header Biru Modern */}
-            <header className="flex items-center gap-2 border-b-[0.7mm] border-[#f5e400] bg-gradient-to-r from-[#0a1440] to-[#163172] px-[3mm] py-[1.8mm] text-white">
-              <img src="/brand/imi-banten.png" alt="Logo" className="h-[7mm] w-[7mm] shrink-0 object-contain" />
-              <div className="min-w-0 flex-1 leading-tight">
-                <p className="truncate text-[1.5mm] font-semibold uppercase tracking-[0.12em] text-sky-200">
-                  {card.orgName}
-                </p>
-                <p className="text-[2.45mm] font-black uppercase tracking-wide text-white">
-                  KARTU IZIN START (KIS) ONE DAY
-                </p>
-              </div>
-              <span className="shrink-0 rounded-[0.6mm] bg-[#f5e400] px-[1.4mm] py-[0.5mm] text-[1.5mm] font-extrabold uppercase tracking-wider text-[#0a1440]">
-                ONE DAY
-              </span>
-            </header>
+            <p className="no-print absolute top-5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.18em] text-slate-400">
+              Preview A4 Portrait (210 × 297 mm) · Mode Satu Kartu ({widthMm} × {heightMm})
+            </p>
 
-            {/* Strip Nomor Registrasi */}
-            <div className="flex items-center justify-between border-b border-slate-300/70 bg-slate-200/70 px-[3mm] py-[1mm]">
-              <span className="text-[1.5mm] font-bold uppercase tracking-wider text-slate-600">NO. REG</span>
-              <span className="font-mono text-[2.2mm] font-extrabold tracking-wide text-[#0a1440]">
-                {card.registrationNumber}
-              </span>
-              <span className="text-[1.45mm] font-bold uppercase text-sky-800">
-                TERBIT: {fmtDate(card.issuedAt)}
-              </span>
+            {/* Garis potong sudut tipis */}
+            <div className="relative p-[2.5mm]">
+              <span className="pointer-events-none absolute left-0 top-0 h-[3mm] w-[3mm] border-l-[0.25mm] border-t-[0.25mm] border-slate-500" />
+              <span className="pointer-events-none absolute right-0 top-0 h-[3mm] w-[3mm] border-r-[0.25mm] border-t-[0.25mm] border-slate-500" />
+              <span className="pointer-events-none absolute bottom-0 left-0 h-[3mm] w-[3mm] border-b-[0.25mm] border-l-[0.25mm] border-slate-500" />
+              <span className="pointer-events-none absolute bottom-0 right-0 h-[3mm] w-[3mm] border-b-[0.25mm] border-r-[0.25mm] border-slate-500" />
+              <KisOneDayCard card={card} widthMm={widthMm} heightMm={heightMm} />
             </div>
 
-            {/* Isi Kartu */}
-            <div className="flex flex-1 gap-[2.2mm] px-[3mm] py-[1.8mm] min-h-0">
-              <div className="min-w-0 flex-1 space-y-[0.7mm] text-[1.65mm] leading-tight">
-                <p className="truncate text-[2.5mm] font-extrabold uppercase text-[#0a1440]">{card.fullName}</p>
-                <div className="grid grid-cols-[15mm_1fr] gap-y-[0.5mm]">
-                  <span className="font-semibold text-slate-500">NIK</span>
-                  <span className="font-mono font-bold text-slate-800">: {card.nik}</span>
-
-                  <span className="font-semibold text-slate-500">Instansi</span>
-                  <span className="truncate font-semibold text-slate-800">: {card.institution}</span>
-
-                  <span className="font-semibold text-slate-500">Event</span>
-                  <span className="truncate font-bold text-[#163172]">: {card.eventName}</span>
-
-                  <span className="font-semibold text-slate-500">Tgl / Lokasi</span>
-                  <span className="truncate text-slate-700">: {fmtDate(card.eventDate)} · {card.eventLocation}</span>
-
-                  <span className="font-semibold text-slate-500">Keperluan</span>
-                  <span className="line-clamp-2 text-slate-700">: {card.purpose}</span>
-                </div>
-              </div>
-
-              {/* Kolom Kanan: Foto + QR Code */}
-              <div className="flex w-[16mm] shrink-0 flex-col items-center justify-between gap-[1mm]">
-                {card.photoUrl ? (
-                  <img
-                    src={card.photoUrl}
-                    alt={card.fullName}
-                    className="h-[13.5mm] w-[11mm] rounded-[0.8mm] border border-[#0a1440] object-cover object-top"
-                  />
-                ) : null}
-                <div
-                  className="h-[14mm] w-[14mm] rounded-[0.8mm] border border-slate-300 bg-white p-[0.7mm] [&>svg]:h-full [&>svg]:w-full"
-                  dangerouslySetInnerHTML={{ __html: card.qrSvg }}
-                />
-              </div>
-            </div>
-
-            {/* Footer */}
-            <footer className="flex items-center justify-between bg-[#0a1440] px-[3mm] py-[0.9mm] text-[1.4mm] font-semibold text-white/85">
-              <span>Petugas Penerbit: {card.officerName}</span>
-              <span className="text-[#f5e400]">SAH UNTUK EVENT TERTERA</span>
-            </footer>
+            <p className="absolute bottom-6 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-slate-400">
+              Halaman 1 dari 1 · Skala 100% ({widthMm} × {heightMm})
+            </p>
           </div>
         </div>
       </div>

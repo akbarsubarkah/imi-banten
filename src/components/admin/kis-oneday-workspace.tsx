@@ -292,13 +292,21 @@ export function KisOneDayWorkspace({
           })}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setTab("registrasi")}
-          className="btn !bg-sky-500 !text-white hover:!bg-sky-400 !px-4 !py-2.5 text-[11px]"
-        >
-          <UserPlus className="h-3.5 w-3.5" /> DAFTAR PESERTA BARU
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/admin/kis-oneday/cetak-massal"
+            className="btn btn-outline !px-4 !py-2.5 text-[11px]"
+          >
+            <Printer className="h-3.5 w-3.5" /> Cetak A4 (Massal 10/Hal)
+          </Link>
+          <button
+            type="button"
+            onClick={() => setTab("registrasi")}
+            className="btn !bg-sky-500 !text-white hover:!bg-sky-400 !px-4 !py-2.5 text-[11px]"
+          >
+            <UserPlus className="h-3.5 w-3.5" /> DAFTAR PESERTA BARU
+          </button>
+        </div>
       </div>
 
       {/* TAB 1: DASHBOARD */}

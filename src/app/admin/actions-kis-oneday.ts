@@ -428,6 +428,50 @@ export async function recordKisOneDayPrintAction(id: string, printType: "cetak" 
   return { ok: true };
 }
 
+export async function recordKisOneDayBatchPrintAction(ids: string[], printType: "cetak" | "cetak-ulang" | "pdf") {
+  const user = await requireOneDayServe();
+  const uniqueIds = Array.from(new Set(ids)).filter(Boolean);
+  if (uniqueIds.length === 0) return { ok: false };
+
+  const items = await prisma.kisOneDay.findMany({
+    where: { id: { in: uniqueIds }, registrationNumber: { not: null } },
+    select: { id: true, printCount: true },
+  });
+  if (items.length === 0) return { ok: false };
+
+  const now = new Date();
+  await prisma.$transaction([
+    ...items.map((item) =>
+      prisma.kisOneDay.update({
+        where: { id: item.id },
+        data: { printedAt: now, printCount: { increment: 1 } },
+      })
+    ),
+    ...items.map((item) =>
+      prisma.kisPrintHistory.create({
+        data: {
+          kisOneDayId: item.id,
+          printedById: user.id,
+          printedByName: user.name,
+          printType: item.printCount > 0 && printType === "cetak" ? "cetak-ulang" : printType,
+        },
+      })
+    ),
+  ]);
+
+  await logAudit({
+    userId: user.id,
+    userName: user.name,
+    action: "update",
+    entity: "kis-oneday",
+    detail: `Mencetak massal A4 (${printType}) sebanyak ${items.length} kartu KIS One Day`,
+  });
+
+  revalidatePath("/admin/kis-oneday");
+  revalidatePath("/admin/kis-oneday/cetak-massal");
+  return { ok: true, count: items.length };
+}
+
 export async function saveOneDayCardSettingsAction(
   _prev: OneDayActionState,
   formData: FormData
