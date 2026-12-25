@@ -2,39 +2,89 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import jsQR from "jsqr";
-import { Camera, CameraOff, CheckCircle2, AlertTriangle, XCircle, Search, QrCode } from "lucide-react";
+import {
+  Camera,
+  CameraOff,
+  SwitchCamera,
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  Search,
+  QrCode,
+  Download,
+  Volume2,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type ScanEventOption = { id: string; title: string };
 
 export type ScanLogRow = {
   id: string;
+  source: "kis" | "oneday";
   officerName: string;
   officerUsername: string;
   kisNumber: string;
   participantName: string;
   eventName: string;
-  result: string;
+  result: string; // valid | sudah-diperiksa | sudah-checkin | ditolak
   notes: string | null;
   scannedAt: string;
 };
 
-type ScanResponse = {
-  scan: ScanLogRow;
+type UnifiedResult = {
+  source: "kis" | "oneday";
+  result: string;
+  notes: string | null;
+  eventName: string;
+  scannedAt: string;
   participant: {
-    id: string;
-    code: string;
-    kisNumber: string | null;
     name: string;
-    club: string | null;
-    category: string | null;
-    photo: string | null;
-    city: string | null;
-    status: string;
-    paymentStatus: string;
+    number: string;
+    subtitle: string;
+    extra?: string | null;
+    photo?: string | null;
   } | null;
-  error?: string;
 };
+
+function playTone(status: string) {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (status === "valid") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.setValueAtTime(1174, ctx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.28);
+    } else if (status === "sudah-diperiksa" || status === "sudah-checkin") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.25);
+    } else {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, ctx.currentTime);
+      gain.gain.setValueAtTime(0.16, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    }
+  } catch {
+    // abaikan jika audio diblokir browser
+  }
+}
 
 function fmtTime(iso: string) {
   const d = new Date(iso);
@@ -50,10 +100,16 @@ function fmtTime(iso: string) {
 }
 
 const RESULT_BADGE: Record<string, { label: string; cls: string }> = {
-  valid: { label: "VALID", cls: "border-emerald-400/40 bg-emerald-400/15 text-emerald-300" },
+  valid: { label: "VALID - DIIZINKAN MASUK", cls: "border-emerald-400/40 bg-emerald-400/15 text-emerald-300" },
   "sudah-diperiksa": { label: "SUDAH DIPERIKSA", cls: "border-amber-400/40 bg-amber-400/15 text-amber-300" },
+  "sudah-checkin": { label: "SUDAH CHECK-IN", cls: "border-amber-400/40 bg-amber-400/15 text-amber-300" },
   ditolak: { label: "DITOLAK", cls: "border-red/40 bg-red/15 text-red-2" },
 };
+
+function isOneDayQr(raw: string): boolean {
+  const t = raw.trim();
+  return /\/verifikasi\/oneday\//i.test(t) || /^KIS-\d{8}-\d+$/i.test(t);
+}
 
 export function KisScanner({
   events,
@@ -66,12 +122,14 @@ export function KisScanner({
 }) {
   const [eventId, setEventId] = useState<string>(events[0]?.id ?? "");
   const [customEvent, setCustomEvent] = useState<string>("");
+  const [facing, setFacing] = useState<"environment" | "user">("environment");
   const [manualCode, setManualCode] = useState<string>("");
   const [scanning, setScanning] = useState(false);
   const [busy, setBusy] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
-  const [lastResult, setLastResult] = useState<ScanResponse | null>(null);
+  const [lastResult, setLastResult] = useState<UnifiedResult | null>(null);
   const [logs, setLogs] = useState<ScanLogRow[]>(initialLogs);
+  const [historyFilter, setHistoryFilter] = useState<"all" | "kis" | "oneday">("all");
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -79,6 +137,11 @@ export function KisScanner({
   const rafRef = useRef<number | null>(null);
   const lastScannedRef = useRef<{ value: string; at: number }>({ value: "", at: 0 });
   const busyRef = useRef(false);
+
+  const selectedEventTitle =
+    eventId === "__custom__"
+      ? customEvent.trim()
+      : events.find((e) => e.id === eventId)?.title ?? "";
 
   const stopCamera = useCallback(() => {
     if (rafRef.current != null) {
@@ -106,25 +169,112 @@ export function KisScanner({
       setBusy(true);
       setCameraError(null);
 
+      const oneDay = isOneDayQr(value);
+
       try {
-        const res = await fetch("/api/kis/scan", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            qrValue: value,
-            eventId: eventId === "__custom__" ? "" : eventId,
-            eventName: eventId === "__custom__" ? customEvent : undefined,
-          }),
-        });
-        const data = (await res.json()) as ScanResponse;
-        if (!res.ok) {
-          setCameraError(data.error ?? "Gagal memvalidasi QR KIS.");
-          return;
+        if (oneDay) {
+          const res = await fetch("/api/kis-oneday/checkin", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              qrValue: value,
+              eventId: eventId === "__custom__" ? "" : eventId,
+              eventName: selectedEventTitle,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setCameraError(data.error ?? "Gagal memvalidasi KIS One Day.");
+            return;
+          }
+          const c = data.checkin;
+          const p = data.participant;
+          const unified: UnifiedResult = {
+            source: "oneday",
+            result: c.checkinStatus,
+            notes: c.reason,
+            eventName: c.eventName,
+            scannedAt: c.checkinTime,
+            participant: p
+              ? {
+                  name: p.fullName,
+                  number: p.registrationNumber ?? c.registrationNumber,
+                  subtitle: p.purpose,
+                  extra: p.institution,
+                  photo: p.photoUrl,
+                }
+              : null,
+          };
+          setLastResult(unified);
+          setLogs((prev) => [
+            {
+              id: c.id,
+              source: "oneday" as const,
+              officerName: c.scannerName,
+              officerUsername: "",
+              kisNumber: c.registrationNumber,
+              participantName: c.participantName,
+              eventName: c.eventName,
+              result: c.checkinStatus,
+              notes: c.reason,
+              scannedAt: c.checkinTime,
+            },
+            ...prev,
+          ].slice(0, 80));
+          playTone(c.checkinStatus);
+        } else {
+          const res = await fetch("/api/kis/scan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              qrValue: value,
+              eventId: eventId === "__custom__" ? "" : eventId,
+              eventName: eventId === "__custom__" ? customEvent : undefined,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setCameraError(data.error ?? "Gagal memvalidasi QR KIS.");
+            return;
+          }
+          const s = data.scan;
+          const p = data.participant;
+          const unified: UnifiedResult = {
+            source: "kis",
+            result: s.result,
+            notes: s.notes,
+            eventName: s.eventName,
+            scannedAt: s.scannedAt,
+            participant: p
+              ? {
+                  name: p.name,
+                  number: p.kisNumber ?? p.code,
+                  subtitle: p.category ?? "KIS",
+                  extra: p.club ?? "Independen",
+                  photo: p.photo,
+                }
+              : null,
+          };
+          setLastResult(unified);
+          setLogs((prev) => [
+            {
+              id: s.id,
+              source: "kis" as const,
+              officerName: s.officerName,
+              officerUsername: s.officerUsername,
+              kisNumber: s.kisNumber,
+              participantName: s.participantName,
+              eventName: s.eventName,
+              result: s.result,
+              notes: s.notes,
+              scannedAt: s.scannedAt,
+            },
+            ...prev,
+          ].slice(0, 80));
+          playTone(s.result);
         }
-        setLastResult(data);
-        setLogs((prev) => [data.scan, ...prev].slice(0, 50));
+
         setManualCode("");
-        // Hentikan kamera otomatis setelah hasil keluar agar tidak terpindai berkali-kali
         stopCamera();
       } catch {
         setCameraError("Koneksi bermasalah saat memvalidasi QR KIS.");
@@ -133,7 +283,7 @@ export function KisScanner({
         setBusy(false);
       }
     },
-    [eventId, customEvent, stopCamera]
+    [eventId, customEvent, selectedEventTitle, stopCamera]
   );
 
   const tick = useCallback(() => {
@@ -157,6 +307,7 @@ export function KisScanner({
           if (code.data !== prev.value || now - prev.at > 4000) {
             lastScannedRef.current = { value: code.data, at: now };
             void submitCode(code.data);
+            return;
           }
         }
       }
@@ -164,34 +315,40 @@ export function KisScanner({
     rafRef.current = requestAnimationFrame(tick);
   }, [submitCode]);
 
-  const startCamera = async () => {
-    setCameraError(null);
-    if (!navigator.mediaDevices?.getUserMedia) {
-      setCameraError("Browser ini tidak mendukung akses kamera. Gunakan input kode manual.");
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: "environment" } },
-        audio: false,
-      });
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
-      }
-      setScanning(true);
-      rafRef.current = requestAnimationFrame(tick);
-    } catch {
-      setCameraError("Izin kamera ditolak atau kamera tidak ditemukan.");
+  const startCamera = useCallback(
+    async (modeOverride?: "environment" | "user") => {
+      setCameraError(null);
       stopCamera();
-    }
-  };
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setCameraError("Browser ini tidak mendukung akses kamera. Gunakan input kode manual.");
+        return;
+      }
+      const targetFacing = modeOverride ?? facing;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: targetFacing } },
+          audio: false,
+        });
+        streamRef.current = stream;
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          await videoRef.current.play();
+        }
+        setScanning(true);
+        rafRef.current = requestAnimationFrame(tick);
+      } catch {
+        setCameraError("Izin kamera ditolak atau kamera tidak ditemukan.");
+        stopCamera();
+      }
+    },
+    [facing, stopCamera, tick]
+  );
+
+  const visibleLogs = logs.filter((l) => (historyFilter === "all" ? true : l.source === historyFilter));
 
   return (
     <div className="space-y-6">
-      {/* Pilih Event + Scanner */}
-      <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="admin-card space-y-5 p-6">
           <div>
             <label htmlFor="eventSelect" className="admin-label">Event / Kejuaraan Aktif</label>
@@ -217,48 +374,53 @@ export function KisScanner({
             )}
           </div>
 
-          {/* Kamera QR */}
-          <div>
-            <div className="flex items-center justify-between">
-              <p className="admin-label">Pemindai Kamera QR Code</p>
-              {scanning ? (
-                <button type="button" onClick={stopCamera} className="btn btn-outline !px-3 !py-1.5 text-[10.5px]">
-                  <CameraOff className="h-3.5 w-3.5" /> Matikan Kamera
-                </button>
-              ) : (
-                <button type="button" onClick={() => void startCamera()} className="btn !px-3.5 !py-1.5 text-[10.5px]">
-                  <Camera className="h-3.5 w-3.5" /> Aktifkan Kamera
-                </button>
-              )}
-            </div>
-
-            <div className="relative mt-2.5 flex aspect-[4/3] items-center justify-center overflow-hidden border border-white/12 bg-black/60">
-              <video
-                ref={videoRef}
-                muted
-                playsInline
-                className={cn("h-full w-full object-cover", !scanning && "hidden")}
-              />
-              <canvas ref={canvasRef} className="hidden" />
-              {!scanning && (
-                <div className="flex flex-col items-center gap-2 px-6 text-center text-white/40">
-                  <QrCode className="h-10 w-10 text-white/25" />
-                  <p className="text-[12.5px]">Klik &ldquo;Aktifkan Kamera&rdquo; lalu arahkan ke QR Code kartu KIS.</p>
-                </div>
-              )}
-              {scanning && (
-                <div className="pointer-events-none absolute inset-6 border-2 border-dashed border-red/70" />
-              )}
-            </div>
-
-            {cameraError && (
-              <p className="mt-2 border border-red/30 bg-red/[0.08] px-3 py-2 text-[12px] text-red-2">
-                {cameraError}
-              </p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {scanning ? (
+              <button type="button" onClick={stopCamera} className="btn btn-outline !px-4 !py-2 text-[10.5px]">
+                <CameraOff className="h-3.5 w-3.5" /> Matikan Kamera
+              </button>
+            ) : (
+              <button type="button" onClick={() => void startCamera()} className="btn !px-4 !py-2 text-[10.5px]">
+                <Camera className="h-3.5 w-3.5" /> Aktifkan Kamera
+              </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => {
+                const next = facing === "environment" ? "user" : "environment";
+                setFacing(next);
+                if (scanning) void startCamera(next);
+              }}
+              className="btn btn-outline !px-3.5 !py-2 text-[10.5px]"
+            >
+              <SwitchCamera className="h-3.5 w-3.5" /> {facing === "environment" ? "Kamera Belakang" : "Kamera Depan"}
+            </button>
           </div>
 
-          {/* Input Manual / Scanner USB */}
+          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border border-white/12 bg-black/60">
+            <video
+              ref={videoRef}
+              muted
+              playsInline
+              className={cn("h-full w-full object-cover", !scanning && "hidden")}
+            />
+            <canvas ref={canvasRef} className="hidden" />
+            {!scanning && (
+              <div className="flex flex-col items-center gap-2 px-6 text-center text-white/40">
+                <QrCode className="h-10 w-10 text-white/25" />
+                <p className="text-[12.5px]">
+                  Klik &ldquo;Aktifkan Kamera&rdquo; lalu arahkan ke QR Code kartu KIS Tahunan atau KIS One Day.
+                </p>
+              </div>
+            )}
+            {scanning && <div className="pointer-events-none absolute inset-6 border-2 border-dashed border-red/70" />}
+          </div>
+
+          {cameraError && (
+            <p className="border border-red/30 bg-red/[0.08] px-3 py-2 text-[12px] text-red-2">{cameraError}</p>
+          )}
+
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -275,7 +437,7 @@ export function KisScanner({
                   type="text"
                   value={manualCode}
                   onChange={(e) => setManualCode(e.target.value)}
-                  placeholder="Tempel URL QR, kode (KIS-2026-...), atau nomor KIS..."
+                  placeholder="Tempel URL QR, KIS-20261225-0001, atau KIS-BTN-..."
                   className="admin-input pl-9"
                 />
               </div>
@@ -286,45 +448,50 @@ export function KisScanner({
           </form>
         </div>
 
-        {/* Hasil Validasi Terakhir */}
+        {/* Hasil Validasi */}
         <div className="admin-card flex flex-col justify-between p-6">
           <div>
-            <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-white/40">
-              Hasil Validasi Kartu
-            </p>
+            <div className="flex items-center justify-between">
+              <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-white/40">
+                Hasil Validasi Kartu
+              </p>
+              <span className="inline-flex items-center gap-1 text-[10.5px] text-white/35">
+                <Volume2 className="h-3.5 w-3.5" /> Suara aktif
+              </span>
+            </div>
 
             {!lastResult ? (
               <div className="mt-8 flex flex-col items-center justify-center border border-dashed border-white/10 px-6 py-14 text-center">
                 <QrCode className="h-8 w-8 text-white/20" />
                 <p className="mt-3 text-[13px] text-white/50">Belum ada kartu yang dipindai.</p>
                 <p className="mt-1 text-[11.5px] text-white/30">
-                  Pindai QR Code pada kartu KIS peserta atau masukkan kode secara manual.
+                  Mendukung QR Code KIS Tahunan maupun KIS One Day (Gate Check-In).
                 </p>
               </div>
             ) : (
               <div className="mt-4 space-y-4">
                 <div
                   className={cn(
-                    "flex items-start gap-3 border p-4",
-                    lastResult.scan.result === "valid"
-                      ? "border-emerald-400/40 bg-emerald-400/10"
-                      : lastResult.scan.result === "sudah-diperiksa"
-                      ? "border-amber-400/40 bg-amber-400/10"
-                      : "border-red/40 bg-red/10"
+                    "flex items-start gap-3 border-2 p-4",
+                    lastResult.result === "valid"
+                      ? "border-emerald-400 bg-emerald-500/15"
+                      : lastResult.result === "sudah-diperiksa" || lastResult.result === "sudah-checkin"
+                      ? "border-amber-400 bg-amber-500/15"
+                      : "border-red bg-red/15"
                   )}
                 >
-                  {lastResult.scan.result === "valid" ? (
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
-                  ) : lastResult.scan.result === "sudah-diperiksa" ? (
-                    <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+                  {lastResult.result === "valid" ? (
+                    <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-300" />
+                  ) : lastResult.result === "sudah-diperiksa" || lastResult.result === "sudah-checkin" ? (
+                    <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-amber-300" />
                   ) : (
-                    <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-2" />
+                    <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-red-2" />
                   )}
                   <div>
-                    <p className="font-[family-name:var(--font-display)] text-[16px] font-800 uppercase tracking-wide text-white">
-                      {RESULT_BADGE[lastResult.scan.result]?.label ?? lastResult.scan.result}
+                    <p className="font-[family-name:var(--font-display)] text-[18px] font-800 uppercase tracking-wide text-white">
+                      {RESULT_BADGE[lastResult.result]?.label ?? lastResult.result}
                     </p>
-                    <p className="mt-1 text-[12.5px] text-white/80">{lastResult.scan.notes}</p>
+                    <p className="mt-1 text-[12.5px] text-white/85">{lastResult.notes}</p>
                   </div>
                 </div>
 
@@ -345,27 +512,24 @@ export function KisScanner({
                       <p className="font-[family-name:var(--font-display)] text-[16px] font-700 text-white">
                         {lastResult.participant.name}
                       </p>
-                      <p className="font-mono text-[12px] text-red-2">
-                        {lastResult.participant.kisNumber ?? lastResult.participant.code}
-                      </p>
-                      <p className="text-[12px] text-white/60">
-                        {lastResult.participant.category ?? "—"} · {lastResult.participant.club ?? "Independen"}
-                      </p>
-                      {lastResult.participant.city && (
-                        <p className="text-[11px] text-white/40">{lastResult.participant.city}</p>
+                      <p className="font-mono text-[12px] text-sky-300">{lastResult.participant.number}</p>
+                      <p className="text-[12px] text-white/70">{lastResult.participant.subtitle}</p>
+                      {lastResult.participant.extra && (
+                        <p className="text-[11px] text-white/45">{lastResult.participant.extra}</p>
                       )}
                     </div>
                   </div>
                 )}
 
                 <div className="border-t border-white/8 pt-3 text-[11px] text-white/40">
-                  Event: <span className="text-white/75">{lastResult.scan.eventName}</span> · Waktu:{" "}
-                  <span className="text-white/75">{fmtTime(lastResult.scan.scannedAt)}</span>
+                  Jenis: <span className="text-white/75">{lastResult.source === "oneday" ? "KIS One Day" : "KIS Tahunan"}</span> · Event:{" "}
+                  <span className="text-white/75">{lastResult.eventName}</span> · Waktu:{" "}
+                  <span className="text-white/75">{fmtTime(lastResult.scannedAt)}</span>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 border border-sky-400/25 bg-sky-400/[0.06] px-4 py-3">
                   <p className="text-[11.5px] text-sky-200">
-                    Kartu sudah diproses dan kamera dijeda otomatis agar tidak terpindai berkali-kali.
+                    Kamera dijeda otomatis agar kartu tidak terpindai berkali-kali.
                   </p>
                   <button
                     type="button"
@@ -385,21 +549,47 @@ export function KisScanner({
         </div>
       </div>
 
-      {/* Riwayat Scan */}
+      {/* Riwayat Scan Gabungan */}
       <div className="admin-card overflow-hidden">
-        <div className="flex items-center justify-between border-b border-white/8 px-5 py-4">
-          <div>
-            <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-white/45">
-              {isSuperAdmin ? "Riwayat Pemeriksaan (Semua Petugas)" : "Riwayat Scan Saya"}
-            </p>
-            <p className="mt-0.5 text-[11.5px] text-white/35">Menampilkan {logs.length} aktivitas pemeriksaan terbaru.</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 px-5 py-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { key: "all" as const, label: `Semua (${logs.length})` },
+              { key: "kis" as const, label: `KIS Tahunan (${logs.filter((l) => l.source === "kis").length})` },
+              { key: "oneday" as const, label: `KIS One Day (${logs.filter((l) => l.source === "oneday").length})` },
+            ].map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setHistoryFilter(t.key)}
+                className={cn(
+                  "border px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.14em] transition",
+                  historyFilter === t.key ? "border-red bg-red/20 text-white" : "border-white/10 text-white/50 hover:text-white"
+                )}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
+
+          {isSuperAdmin && (
+            <div className="flex flex-wrap gap-2">
+              <a href="/admin/export/gate-checkin?format=pdf" className="btn btn-outline !px-3 !py-1.5 text-[10.5px]">
+                <Download className="h-3.5 w-3.5" /> PDF Check-In One Day
+              </a>
+              <a href="/admin/export/gate-checkin?format=excel" className="btn btn-outline !px-3 !py-1.5 text-[10.5px]">
+                <Download className="h-3.5 w-3.5" /> Excel Check-In One Day
+              </a>
+            </div>
+          )}
         </div>
+
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] text-left">
             <thead>
               <tr className="border-b border-white/8 bg-white/[0.02]">
                 <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Waktu</th>
+                <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Jenis</th>
                 <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">No. Kartu</th>
                 <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Peserta</th>
                 <th className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">Event</th>
@@ -411,18 +601,19 @@ export function KisScanner({
               </tr>
             </thead>
             <tbody className="divide-y divide-white/6">
-              {logs.map((row) => {
+              {visibleLogs.map((row) => {
                 const badge = RESULT_BADGE[row.result] ?? { label: row.result, cls: "border-white/20 text-white/60" };
                 return (
-                  <tr key={row.id} className="hover:bg-white/[0.015]">
+                  <tr key={`${row.source}-${row.id}`} className="hover:bg-white/[0.015]">
                     <td className="px-4 py-3 text-[11.5px] text-white/50">{fmtTime(row.scannedAt)}</td>
+                    <td className="px-4 py-3 text-[10.5px] uppercase tracking-wider text-white/65">
+                      {row.source === "oneday" ? "One Day" : "KIS"}
+                    </td>
                     <td className="px-4 py-3 font-mono text-[11.5px] text-white/80">{row.kisNumber}</td>
                     <td className="px-4 py-3 text-[12px] text-white/85">{row.participantName}</td>
                     <td className="px-4 py-3 text-[12px] text-white/60">{row.eventName}</td>
                     {isSuperAdmin && (
-                      <td className="px-4 py-3 text-[11.5px] text-white/60">
-                        {row.officerName} <span className="text-white/30">(@{row.officerUsername})</span>
-                      </td>
+                      <td className="px-4 py-3 text-[11.5px] text-white/60">{row.officerName}</td>
                     )}
                     <td className="px-4 py-3">
                       <span className={cn("inline-flex border px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9.5px] font-700 uppercase tracking-[0.12em]", badge.cls)}>
@@ -433,9 +624,9 @@ export function KisScanner({
                   </tr>
                 );
               })}
-              {logs.length === 0 && (
+              {visibleLogs.length === 0 && (
                 <tr>
-                  <td colSpan={isSuperAdmin ? 7 : 6} className="px-4 py-10 text-center text-[12.5px] text-white/40">
+                  <td colSpan={isSuperAdmin ? 8 : 7} className="px-4 py-10 text-center text-[12.5px] text-white/40">
                     Belum ada riwayat pemeriksaan.
                   </td>
                 </tr>

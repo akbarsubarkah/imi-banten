@@ -65,9 +65,9 @@ const MATRIX: Record<Role, Permission[]> = {
   pengurus: [],
   operator: ["events.write", "registrations.write"],
   persuratan: ["letters.write"],
-  petugas: ["kis.scan"],
+  petugas: ["kis.scan", "kis_oneday.checkin"],
   petugas_oneday: ["kis_oneday.serve"],
-  petugas_scan_kis: ["kis_oneday.checkin"],
+  petugas_scan_kis: ["kis.scan", "kis_oneday.checkin"],
 };
 
 export function can(role: string, permission: Permission) {
@@ -96,7 +96,7 @@ const VIEW: Record<Role, string[] | "*"> = {
   persuratan: ["persuratan"],
   petugas: ["scan-kis"],
   petugas_oneday: ["kis-oneday"],
-  petugas_scan_kis: ["gate-checkin"],
+  petugas_scan_kis: ["scan-kis"],
 };
 
 export function canView(role: string, resourceKey: string) {

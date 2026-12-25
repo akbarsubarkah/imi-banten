@@ -21,7 +21,6 @@ const ICONS: Record<string, string> = {
   pengurus: "M4 20v-2a5 5 0 0 1 10 0v2 M9 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M17 20v-2a4 4 0 0 0-2-3.4 M16 9.5a3 3 0 1 0 0-6",
   kis: "M3 6h18v12H3z M7 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3 M5 16c.5-1.4 3.5-1.4 4 0 M13 10h5 M13 13.5h5",
   "kis-oneday": "M3 6h18v12H3z M7 11h4 M7 14h6 M15 10l2 2 3-3",
-  "gate-checkin": "M4 6h16v12H4z M9 12l2 2 4-4 M4 10h16",
   "scan-kis": "M4 8V4h4 M16 4h4v4 M4 16v4h4 M16 20h4v-4 M8 8h3v3H8z M13 8h3v3h-3z M8 13h3v3H8z M13 13h3v3h-3z",
   mitra: "M3 9l2-5h14l2 5 M4 9h16v11H4z M9 20v-6h6v6",
   pesan: "M3 6h18v12H3z M3 6l9 7 9-7",
@@ -121,9 +120,8 @@ export function AdminShell({
       if (item.key === "audit") return can(user.role, "audit.read");
       if (item.key === "pengguna") return user.role === "super_admin";
       if (item.key === "petugas") return can(user.role, "officers.manage");
-      if (item.key === "scan-kis") return can(user.role, "kis.scan");
+      if (item.key === "scan-kis") return can(user.role, "kis.scan") || can(user.role, "kis_oneday.checkin");
       if (item.key === "kis-oneday") return can(user.role, "kis_oneday.serve") || can(user.role, "kis_oneday.manage");
-      if (item.key === "gate-checkin") return can(user.role, "kis_oneday.checkin") || can(user.role, "kis_oneday.checkin_monitor");
       if (item.key === "persuratan") return can(user.role, "letters.write");
       return canView(user.role, item.key);
     }),
