@@ -102,7 +102,7 @@ export function KisOneDayCard({
               <dd className="font-mono font-bold text-[#0c1b52]">{card.nik}</dd>
             </div>
             <div className="grid grid-cols-[38mm_1fr] items-baseline gap-[3mm]">
-              <dt className="font-bold uppercase tracking-[0.05em] text-[#52628e]">Klub / Instansi</dt>
+              <dt className="font-bold uppercase tracking-[0.05em] text-[#52628e]">Klub</dt>
               <dd className="truncate font-semibold text-[#1b2954]">{card.institution}</dd>
             </div>
             <div className="grid grid-cols-[38mm_1fr] items-baseline gap-[3mm]">
