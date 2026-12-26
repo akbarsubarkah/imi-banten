@@ -61,21 +61,21 @@ export function KisOneDayCard({
       />
 
       {/* Header gaya KIS Tahunan */}
-      <header className="relative z-10 flex items-center gap-[5mm] border-b-[1.6mm] border-[#f2d600] bg-gradient-to-r from-[#0a1440] via-[#0c1b52] to-[#163172] px-[8mm] py-[4.8mm] text-white">
-        <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="h-[18mm] w-[18mm] shrink-0 object-contain" />
+      <header className="relative z-10 flex items-center gap-[4.5mm] border-b-[1.6mm] border-[#f2d600] bg-gradient-to-r from-[#0a1440] via-[#0c1b52] to-[#163172] px-[8mm] py-[4.6mm] text-white">
+        <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="h-[17mm] w-[17mm] shrink-0 object-contain" />
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="truncate text-[3.7mm] font-bold uppercase tracking-[0.14em] text-sky-200">
+          <p className="whitespace-nowrap text-[3.2mm] font-bold uppercase tracking-[0.12em] text-sky-200">
             IKATAN MOTOR INDONESIA · PROVINSI BANTEN
           </p>
-          <p className="mt-[0.8mm] text-[6.3mm] font-black uppercase tracking-[0.04em] text-white">
+          <p className="mt-[1mm] whitespace-nowrap text-[5.2mm] font-black uppercase tracking-[0.03em] text-white">
             KARTU IZIN START (KIS) ONE DAY
           </p>
         </div>
-        <div className="flex shrink-0 flex-col items-end justify-center gap-[1.2mm]">
-          <span className="inline-flex items-center justify-center rounded-[1.5mm] bg-[#f2d600] px-[4.4mm] py-[1.6mm] text-center text-[3.9mm] font-black uppercase leading-none tracking-[0.08em] text-[#0a1440]">
+        <div className="flex shrink-0 flex-col items-end justify-center gap-[1.1mm]">
+          <span className="inline-flex items-center justify-center whitespace-nowrap rounded-[1.5mm] bg-[#f2d600] px-[3.8mm] py-[1.5mm] text-center text-[3.4mm] font-black uppercase leading-none tracking-[0.07em] text-[#0a1440]">
             {card.dayNumber ? `ONE DAY · HARI KE-${card.dayNumber}` : "ONE DAY"}
           </span>
-          <span className="w-full text-center text-[4.2mm] font-extrabold leading-none tracking-[0.08em] text-white/90">
+          <span className="w-full text-center text-[4mm] font-extrabold leading-none tracking-[0.08em] text-white/90">
             {year}
           </span>
         </div>
@@ -98,29 +98,35 @@ export function KisOneDayCard({
           <p className="truncate text-[6.8mm] font-black uppercase tracking-[0.01em] text-[#0c1b52]">
             {card.fullName}
           </p>
-          <dl className="mt-[3.8mm] space-y-[2.2mm] text-[4.2mm] leading-[1.32]">
-            <div className="grid grid-cols-[38mm_1fr] items-baseline gap-[3mm]">
-              <dt className="font-bold uppercase tracking-[0.05em] text-[#52628e]">NIK</dt>
+          <dl className="mt-[3.8mm] space-y-[2.3mm] text-[4.2mm] leading-[1.32]">
+            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">NIK</dt>
+              <span className="font-bold text-[#52628e]">:</span>
               <dd className="font-mono font-bold text-[#0c1b52]">{card.nik}</dd>
             </div>
-            <div className="grid grid-cols-[38mm_1fr] items-baseline gap-[3mm]">
-              <dt className="font-bold uppercase tracking-[0.05em] text-[#52628e]">Klub</dt>
+            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">Klub</dt>
+              <span className="font-bold text-[#52628e]">:</span>
               <dd className="truncate font-semibold text-[#1b2954]">{card.institution}</dd>
             </div>
-            <div className="grid grid-cols-[38mm_1fr] items-baseline gap-[3mm]">
-              <dt className="font-bold uppercase tracking-[0.05em] text-[#52628e]">Event</dt>
+            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">Event</dt>
+              <span className="font-bold text-[#52628e]">:</span>
               <dd className="truncate font-bold text-[#10246a]">{card.eventName}</dd>
             </div>
-            <div className="grid grid-cols-[38mm_1fr] items-baseline gap-[3mm]">
-              <dt className="font-bold uppercase tracking-[0.05em] text-[#52628e]">Tanggal Event</dt>
-              <dd className="font-semibold text-[#1b2954]">{fmtDate(card.eventDate)}</dd>
+            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">Tanggal Event</dt>
+              <span className="font-bold text-[#52628e]">:</span>
+              <dd className="font-semibold text-[#1b2954]">{fmtDate(card.dayDate ?? card.eventDate)}</dd>
             </div>
-            <div className="grid grid-cols-[38mm_1fr] items-baseline gap-[3mm]">
-              <dt className="font-bold uppercase tracking-[0.05em] text-[#52628e]">Lokasi Event</dt>
+            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">Lokasi Event</dt>
+              <span className="font-bold text-[#52628e]">:</span>
               <dd className="truncate font-semibold text-[#1b2954]">{card.eventLocation}</dd>
             </div>
-            <div className="grid grid-cols-[38mm_1fr] items-baseline gap-[3mm]">
-              <dt className="font-bold uppercase tracking-[0.05em] text-[#52628e]">Keperluan</dt>
+            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">Keperluan</dt>
+              <span className="font-bold text-[#52628e]">:</span>
               <dd className="line-clamp-2 font-semibold text-[#1b2954]">{card.purpose}</dd>
             </div>
           </dl>
