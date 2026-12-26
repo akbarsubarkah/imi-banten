@@ -15,12 +15,11 @@ export function KisOneDayPrintStudio({
   card: OneDayCardProps;
   justIssued: boolean;
 }) {
-  const [size, setSize] = useState<"id1" | "idcard">(card.cardSize ?? "id1");
   const [printing, setPrinting] = useState(false);
 
-  // Standar KIS One Day A4: 86 × 54 mm (atau 90 × 60 mm jika dikonfigurasi ID Card)
-  const widthMm = size === "idcard" ? "90mm" : "86mm";
-  const heightMm = size === "idcard" ? "60mm" : "54mm";
+  // Ukuran resmi KIS One Day: 21 × 14,8 cm (210 × 148 mm)
+  const widthMm = "210mm";
+  const heightMm = "148mm";
 
   const handlePrint = async (mode: "cetak" | "pdf") => {
     setPrinting(true);
@@ -83,15 +82,9 @@ export function KisOneDayPrintStudio({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <select
-              value={size}
-              onChange={(e) => setSize(e.target.value === "idcard" ? "idcard" : "id1")}
-              className="admin-input w-auto !py-2 text-[11px]"
-              aria-label="Ukuran kartu"
-            >
-              <option value="id1">Standar A4 (86 × 54 mm)</option>
-              <option value="idcard">ID Card (90 × 60 mm)</option>
-            </select>
+            <span className="border border-white/15 bg-white/5 px-3 py-2 font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.12em] text-white/75">
+              Ukuran: 21 × 14,8 cm (210 × 148 mm)
+            </span>
 
             <Link
               href={`/admin/kis-oneday/cetak-massal?selected=${card.id}`}
@@ -150,20 +143,16 @@ export function KisOneDayPrintStudio({
             style={{ width: "210mm", height: "297mm" }}
           >
             <p className="no-print absolute top-5 font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.18em] text-slate-400">
-              Preview A4 Portrait (210 × 297 mm) · Mode Satu Kartu ({widthMm} × {heightMm})
+              Preview A4 Portrait (210 × 297 mm) · Kartu 21 × 14,8 cm ({widthMm} × {heightMm})
             </p>
 
-            {/* Garis potong sudut tipis */}
-            <div className="relative p-[2.5mm]">
-              <span className="pointer-events-none absolute left-0 top-0 h-[3mm] w-[3mm] border-l-[0.25mm] border-t-[0.25mm] border-slate-500" />
-              <span className="pointer-events-none absolute right-0 top-0 h-[3mm] w-[3mm] border-r-[0.25mm] border-t-[0.25mm] border-slate-500" />
-              <span className="pointer-events-none absolute bottom-0 left-0 h-[3mm] w-[3mm] border-b-[0.25mm] border-l-[0.25mm] border-slate-500" />
-              <span className="pointer-events-none absolute bottom-0 right-0 h-[3mm] w-[3mm] border-b-[0.25mm] border-r-[0.25mm] border-slate-500" />
+            {/* Garis potong horizontal tipis atas & bawah */}
+            <div className="relative border-y border-dashed border-slate-400 py-[0.5mm]">
               <KisOneDayCard card={card} widthMm={widthMm} heightMm={heightMm} />
             </div>
 
             <p className="absolute bottom-6 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-slate-400">
-              Halaman 1 dari 1 · Skala 100% ({widthMm} × {heightMm})
+              Halaman 1 dari 1 · Skala 100% (21 × 14,8 cm / {widthMm} × {heightMm})
             </p>
           </div>
         </div>

@@ -478,11 +478,11 @@ export async function saveOneDayCardSettingsAction(
   formData: FormData
 ): Promise<OneDayActionState> {
   const user = await requireOneDayManage();
-  const cardSize = String(formData.get("kis_oneday_card_size") ?? "id1");
+  const cardSize = String(formData.get("kis_oneday_card_size") ?? "a5");
   const orgName = String(formData.get("kis_oneday_org_name") ?? "IMI Provinsi Banten").trim();
 
   const entries: [string, string][] = [
-    ["kis_oneday_card_size", cardSize === "idcard" ? "idcard" : "id1"],
+    ["kis_oneday_card_size", cardSize === "idcard" || cardSize === "id1" ? cardSize : "a5"],
     ["kis_oneday_org_name", orgName || "IMI Provinsi Banten"],
   ];
 

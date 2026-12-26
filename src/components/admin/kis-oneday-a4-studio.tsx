@@ -81,9 +81,9 @@ export function KisOneDayA4Studio({
 
   const clearSelection = () => setSelectedIds([]);
 
-  // Bagi menjadi halaman: Mode Massal = 10 kartu/halaman (2×5), Mode Satu Kartu = 1 kartu/halaman
+  // Bagi menjadi halaman: Mode Massal = 2 kartu/halaman (1×2 ukuran 210 × 148 mm), Mode Satu Kartu = 1 kartu/halaman
   const pages = useMemo(() => {
-    const perPage = mode === "single" ? 1 : 10;
+    const perPage = mode === "single" ? 1 : 2;
     const chunks: OneDayCardProps[][] = [];
     for (let i = 0; i < selectedCards.length; i += perPage) {
       chunks.push(selectedCards.slice(i, i + perPage));
@@ -159,7 +159,7 @@ export function KisOneDayA4Studio({
                 Cetak Format A4 · 210 × 297 mm Portrait
               </p>
               <p className="text-[12.5px] text-white/75">
-                {selectedCards.length} kartu dipilih · {pages.length} halaman A4 (ukuran kartu 86 × 54 mm)
+                {selectedCards.length} kartu dipilih · {pages.length} halaman A4 (ukuran kartu 21 × 14,8 cm / 210 × 148 mm)
               </p>
             </div>
           </div>
@@ -183,7 +183,7 @@ export function KisOneDayA4Studio({
                 mode === "batch" ? "border-red bg-red/15 text-white" : "border-white/15 text-white/55 hover:text-white"
               )}
             >
-              <Grid2x2 className="h-3.5 w-3.5" /> Massal (2×5 = 10 / Hal)
+              <Grid2x2 className="h-3.5 w-3.5" /> Massal (1×2 = 2 / Hal)
             </button>
 
             <button
@@ -299,63 +299,32 @@ export function KisOneDayA4Studio({
                   className="a4-sheet relative mx-auto flex flex-col items-center justify-center bg-white shadow-2xl print:shadow-none"
                   style={{ width: "210mm", height: "297mm" }}
                 >
-                  <div className="relative p-[2.5mm]">
-                    <span className="pointer-events-none absolute left-0 top-0 h-[3mm] w-[3mm] border-l-[0.25mm] border-t-[0.25mm] border-slate-500" />
-                    <span className="pointer-events-none absolute right-0 top-0 h-[3mm] w-[3mm] border-r-[0.25mm] border-t-[0.25mm] border-slate-500" />
-                    <span className="pointer-events-none absolute bottom-0 left-0 h-[3mm] w-[3mm] border-b-[0.25mm] border-l-[0.25mm] border-slate-500" />
-                    <span className="pointer-events-none absolute bottom-0 right-0 h-[3mm] w-[3mm] border-b-[0.25mm] border-r-[0.25mm] border-slate-500" />
-                    <KisOneDayCard card={pageCards[0]} widthMm="86mm" heightMm="54mm" />
+                  <div className="relative border-y border-dashed border-slate-400 py-[0.5mm]">
+                    <KisOneDayCard card={pageCards[0]} widthMm="210mm" heightMm="148mm" />
                   </div>
-                  <p className="absolute bottom-6 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-slate-400">
-                    Halaman {pageIndex + 1} dari {pages.length} · Ukuran Kartu 86 × 54 mm
+                  <p className="absolute bottom-4 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-slate-400">
+                    Halaman {pageIndex + 1} dari {pages.length} · Ukuran Kartu 21 × 14,8 cm (210 × 148 mm)
                   </p>
                 </div>
               ) : (
-                /* MODE B: CETAK MASSAL 2 KOLOM × 5 BARIS = MAKSIMAL 10 KARTU PER HALAMAN A4 */
-                /* Geometri: Lebar = 14 + 86 + 10 + 86 + 14 = 210mm | Tinggi = 7 + (5×54) + (4×3) + 8 = 297mm */
+                /* MODE B: CETAK MASSAL 1 KOLOM × 2 BARIS = MAKSIMAL 2 KARTU PER HALAMAN A4 (210 × 148 mm) */
                 <div
                   className="a4-sheet relative mx-auto box-border flex flex-col justify-between bg-white shadow-2xl print:shadow-none"
                   style={{
                     width: "210mm",
                     height: "297mm",
-                    paddingTop: "7mm",
-                    paddingBottom: "4mm",
-                    paddingLeft: "14mm",
-                    paddingRight: "14mm",
+                    paddingTop: "0mm",
+                    paddingBottom: "0mm",
+                    paddingLeft: "0mm",
+                    paddingRight: "0mm",
                   }}
                 >
-                  <div
-                    className="relative grid"
-                    style={{
-                      gridTemplateColumns: "86mm 86mm",
-                      columnGap: "10mm",
-                      rowGap: "3mm",
-                    }}
-                  >
-                    {/* Garis potong vertikal di tengah antar kolom */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute bottom-0 top-0 border-l-[0.2mm] border-dashed border-slate-400"
-                      style={{ left: "91mm" }}
-                    />
-
-                    {pageCards.map((card) => (
-                      <div key={card.id} className="relative">
-                        {/* Garis potong sudut tipis di sekitar kartu */}
-                        <span className="pointer-events-none absolute -left-[1.5mm] -top-[1.5mm] h-[2mm] w-[2mm] border-l-[0.2mm] border-t-[0.2mm] border-slate-400" />
-                        <span className="pointer-events-none absolute -right-[1.5mm] -top-[1.5mm] h-[2mm] w-[2mm] border-r-[0.2mm] border-t-[0.2mm] border-slate-400" />
-                        <span className="pointer-events-none absolute -bottom-[1.5mm] -left-[1.5mm] h-[2mm] w-[2mm] border-b-[0.2mm] border-l-[0.2mm] border-slate-400" />
-                        <span className="pointer-events-none absolute -bottom-[1.5mm] -right-[1.5mm] h-[2mm] w-[2mm] border-b-[0.2mm] border-r-[0.2mm] border-slate-400" />
-                        <KisOneDayCard card={card} widthMm="86mm" heightMm="54mm" />
+                  <div className="flex flex-col">
+                    {pageCards.map((card, idx) => (
+                      <div key={card.id} className={idx === 1 ? "border-t border-dashed border-slate-400" : ""}>
+                        <KisOneDayCard card={card} widthMm="210mm" heightMm="148mm" />
                       </div>
                     ))}
-                  </div>
-
-                  <div className="flex items-center justify-between text-[8.5px] uppercase tracking-[0.14em] text-slate-400">
-                    <span>KIS One Day · IMI Provinsi Banten (86 × 54 mm · Skala 100%)</span>
-                    <span>
-                      Halaman {pageIndex + 1} dari {pages.length}
-                    </span>
                   </div>
                 </div>
               )}
