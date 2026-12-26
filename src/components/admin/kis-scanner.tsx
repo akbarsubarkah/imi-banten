@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 export type ScanEventOption = {
   id: string;
   title: string;
-  days: { dayNumber: number; label: string }[];
+  days: { dayNumber: number; ymd: string; label: string }[];
   registeredCount: number;
 };
 
@@ -112,6 +112,26 @@ const RESULT_BADGE: Record<string, { label: string; cls: string }> = {
   ditolak: { label: "DITOLAK", cls: "border-red/40 bg-red/15 text-red-2" },
 };
 
+function todayJakartaYmd(): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const y = parts.find((p) => p.type === "year")?.value ?? "2026";
+  const m = parts.find((p) => p.type === "month")?.value ?? "01";
+  const d = parts.find((p) => p.type === "day")?.value ?? "01";
+  return `${y}-${m}-${d}`;
+}
+
+function detectRealTimeDay(days?: { dayNumber: number; ymd: string }[]): number {
+  if (!days || days.length === 0) return 1;
+  const today = todayJakartaYmd();
+  const match = days.find((d) => d.ymd === today);
+  return match ? match.dayNumber : 1;
+}
+
 function isOneDayQr(raw: string): boolean {
   const t = raw.trim();
   return /\/verifikasi\/oneday\//i.test(t) || /^KIS-BTN-\d{4}-OD-/i.test(t) || /^KIS-\d{8}-\d+/i.test(t);
@@ -126,7 +146,7 @@ export function KisScanner({
   isSuperAdmin?: boolean;
 }) {
   const [eventId, setEventId] = useState<string>(events[0]?.id ?? "");
-  const [dayNumber, setDayNumber] = useState<number>(1);
+  const [dayNumber, setDayNumber] = useState<number>(() => detectRealTimeDay(events[0]?.days));
   const [customEvent, setCustomEvent] = useState<string>("");
   const [facing, setFacing] = useState<"environment" | "user">("environment");
   const [manualCode, setManualCode] = useState<string>("");
@@ -148,11 +168,13 @@ export function KisScanner({
   const availableDays =
     eventId === "__custom__" || !activeEvent || activeEvent.days.length === 0
       ? [
-          { dayNumber: 1, label: "Hari ke-1" },
-          { dayNumber: 2, label: "Hari ke-2" },
-          { dayNumber: 3, label: "Hari ke-3" },
+          { dayNumber: 1, ymd: "", label: "Hari ke-1" },
+          { dayNumber: 2, ymd: "", label: "Hari ke-2" },
+          { dayNumber: 3, ymd: "", label: "Hari ke-3" },
         ]
       : activeEvent.days;
+  const selectedDayInfo = availableDays.find((d) => d.dayNumber === dayNumber);
+  const isRealTimeToday = Boolean(selectedDayInfo?.ymd && selectedDayInfo.ymd === todayJakartaYmd());
 
   const stopCamera = useCallback(() => {
     if (rafRef.current != null) {
@@ -359,9 +381,16 @@ export function KisScanner({
       {/* Ringkasan Statistik Event & Hari Aktif */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div className="admin-card p-4">
-          <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/40">
-            Hari Pelaksanaan
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/40">
+              Hari Pelaksanaan
+            </p>
+            {isRealTimeToday && (
+              <span className="border border-emerald-400/40 bg-emerald-400/15 px-1.5 py-0.5 font-[family-name:var(--font-cond)] text-[8px] font-700 uppercase tracking-[0.12em] text-emerald-300">
+                Hari Ini (WIB)
+              </span>
+            )}
+          </div>
           <p className="mt-1.5 font-[family-name:var(--font-display)] text-[22px] font-800 leading-none text-red">
             Hari ke-{dayNumber}
           </p>
@@ -412,8 +441,10 @@ export function KisScanner({
                 id="eventSelect"
                 value={eventId}
                 onChange={(e) => {
-                  setEventId(e.target.value);
-                  setDayNumber(1);
+                  const nextId = e.target.value;
+                  setEventId(nextId);
+                  const nextEv = events.find((ev) => ev.id === nextId);
+                  setDayNumber(detectRealTimeDay(nextEv?.days));
                 }}
                 className="admin-input mt-1.5"
               >

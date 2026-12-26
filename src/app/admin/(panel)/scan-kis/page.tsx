@@ -45,6 +45,7 @@ export default async function ScanKisPage() {
     title: ev.title,
     days: getEventDays(ev.startAt, ev.endAt).map((d) => ({
       dayNumber: d.dayNumber,
+      ymd: d.ymd,
       label: d.label,
     })),
     registeredCount: countMap.get(ev.id) ?? 0,
