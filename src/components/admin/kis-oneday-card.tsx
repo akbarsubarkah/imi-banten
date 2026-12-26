@@ -69,11 +69,11 @@ export function KisOneDayCard({
             KARTU IZIN START (KIS) ONE DAY
           </p>
         </div>
-        <div className="flex w-[48mm] shrink-0 flex-col items-center justify-center gap-[1.2mm]">
+        <div className="flex shrink-0 flex-col items-end justify-center gap-[1.2mm]">
           <span className="inline-flex items-center justify-center rounded-[1.5mm] bg-[#f2d600] px-[4.4mm] py-[1.6mm] text-center text-[3.9mm] font-black uppercase leading-none tracking-[0.08em] text-[#0a1440]">
             ONE DAY
           </span>
-          <span className="text-center text-[4.2mm] font-extrabold leading-none tracking-[0.08em] text-white/90">
+          <span className="w-full text-center text-[4.2mm] font-extrabold leading-none tracking-[0.08em] text-white/90">
             {year}
           </span>
         </div>
@@ -85,7 +85,7 @@ export function KisOneDayCard({
         <span className="font-mono text-[5.3mm] font-extrabold tracking-[0.06em] text-[#0c1b52]">
           {card.registrationNumber}
         </span>
-        <span className="ml-auto inline-flex w-[48mm] shrink-0 items-center justify-center rounded-[1.2mm] bg-[#0c1b52] px-[3mm] py-[1.4mm] text-center text-[3.3mm] font-bold uppercase leading-none tracking-[0.06em] text-white">
+        <span className="ml-auto inline-flex shrink-0 items-center justify-center rounded-[1.2mm] bg-[#0c1b52] px-[3.8mm] py-[1.4mm] text-center text-[3.3mm] font-bold uppercase leading-none tracking-[0.06em] text-white">
           TERBIT: {fmtDate(card.issuedAt)}
         </span>
       </div>
