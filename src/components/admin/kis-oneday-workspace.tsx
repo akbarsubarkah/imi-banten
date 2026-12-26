@@ -1161,12 +1161,11 @@ export function KisOneDayWorkspace({
             )}
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="kis_oneday_card_size" className="admin-label">Ukuran Kartu Cetak</label>
-                <select id="kis_oneday_card_size" name="kis_oneday_card_size" defaultValue={cardSettings.cardSize || "a5"} className="admin-input mt-1">
-                  <option value="a5">Standar KIS One Day (21 × 14,8 cm / 210 × 148 mm)</option>
-                  <option value="id1">Standar KTP / CR80 (85,6 × 54 mm)</option>
-                  <option value="idcard">ID Card Event / Lanyard (90 × 60 mm)</option>
-                </select>
+                <p className="admin-label">Ukuran Kartu Cetak</p>
+                <input type="hidden" name="kis_oneday_card_size" value="a5" />
+                <div className="mt-1 border border-white/10 bg-black/25 px-3 py-2.5 text-[12px] text-white/75">
+                  A5 Landscape — 21 × 14,8 cm (210 × 148 mm)
+                </div>
               </div>
               <div>
                 <label htmlFor="kis_oneday_org_name" className="admin-label">Nama Instansi pada Kartu</label>

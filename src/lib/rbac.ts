@@ -16,7 +16,7 @@ export const ROLE_DESCRIPTION: Record<string, string> = {
   super_admin: "Akses penuh termasuk pengguna, petugas pemeriksaan, pengaturan, dan audit log.",
   admin: "Mengelola seluruh konten, pendaftaran, KIS One Day, persuratan, manajemen petugas, dan pesan masuk.",
   editor: "Mengelola berita, artikel, dan galeri multimedia.",
-  pengurus: "Melihat data organisasi, klub, atlet, dan prestasi (baca saja).",
+  pengurus: "Melihat berita, agenda, galeri, hasil kejuaraan, pengurus, dan sponsor/UMKM (baca saja).",
   operator: "Mengelola agenda, event, dan pendaftaran peserta.",
   persuratan: "Mengelola surat masuk, surat keluar, dan arsip persuratan.",
   petugas_oneday: "Melayani registrasi walk-in, persetujuan, penerbitan, dan cetak kartu KIS One Day.",
@@ -27,11 +27,9 @@ export type Permission =
   | "news.write"
   | "events.write"
   | "clubs.write"
-  | "athletes.write"
   | "results.write"
   | "gallery.write"
   | "staff.write"
-  | "documents.write"
   | "registrations.write"
   | "messages.write"
   | "letters.write"
@@ -47,15 +45,15 @@ export type Permission =
 
 const MATRIX: Record<Role, Permission[]> = {
   super_admin: [
-    "news.write", "events.write", "clubs.write", "athletes.write", "results.write",
-    "gallery.write", "staff.write", "documents.write", "registrations.write",
+    "news.write", "events.write", "clubs.write", "results.write",
+    "gallery.write", "staff.write", "registrations.write",
     "messages.write", "letters.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
     "kis_oneday.checkin", "kis_oneday.checkin_monitor",
     "officers.manage", "users.write", "settings.write", "audit.read",
   ],
   admin: [
-    "news.write", "events.write", "clubs.write", "athletes.write", "results.write",
-    "gallery.write", "staff.write", "documents.write", "registrations.write",
+    "news.write", "events.write", "clubs.write", "results.write",
+    "gallery.write", "staff.write", "registrations.write",
     "messages.write", "letters.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
     "kis_oneday.checkin", "kis_oneday.checkin_monitor", "officers.manage", "audit.read",
   ],
@@ -89,7 +87,7 @@ const VIEW: Record<Role, string[] | "*"> = {
   admin: "*",
   editor: ["berita", "galeri"],
   operator: ["agenda", "kis", "mitra", "pesan", "berita"],
-  pengurus: ["berita", "agenda", "galeri", "klub", "hasil", "pengurus", "mitra"],
+  pengurus: ["berita", "agenda", "galeri", "hasil", "pengurus", "mitra"],
   persuratan: ["persuratan"],
   petugas_oneday: ["kis-oneday"],
   petugas_scan_kis: ["scan-kis"],
