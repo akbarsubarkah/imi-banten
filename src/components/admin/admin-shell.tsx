@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Menu, X, LogOut, ExternalLink, ChevronDown, Bell, CheckCircle2, ArrowUpRight } from "lucide-react";
+import { Menu, X, LogOut, ExternalLink, ChevronDown, Bell, CheckCircle2, ArrowUpRight, KeyRound } from "lucide-react";
 import { ADMIN_NAV } from "@/lib/resources";
 import { ROLE_LABEL, can, canView } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
@@ -392,7 +392,22 @@ export function AdminShell({
               </button>
               {userMenu && (
                 <div className="absolute right-0 top-11 w-52 border border-white/10 bg-[#0e1013] p-1.5 shadow-2xl">
-                  <Link href="/admin/pengaturan" className="block px-3 py-2 text-[12px] text-white/60 hover:bg-white/5 hover:text-white">Pengaturan akun</Link>
+                  <Link
+                    href="/admin/akun"
+                    onClick={() => setUserMenu(false)}
+                    className="flex items-center gap-2 px-3 py-2 text-[12px] text-white/75 hover:bg-white/5 hover:text-white"
+                  >
+                    <KeyRound className="h-3.5 w-3.5 text-red" /> Perbarui kata sandi
+                  </Link>
+                  {can(user.role, "settings.write") && (
+                    <Link
+                      href="/admin/pengaturan"
+                      onClick={() => setUserMenu(false)}
+                      className="block px-3 py-2 text-[12px] text-white/60 hover:bg-white/5 hover:text-white"
+                    >
+                      Pengaturan situs
+                    </Link>
+                  )}
                   <form action="/admin/logout" method="post">
                     <button type="submit" className="flex w-full items-center gap-2 px-3 py-2 text-left text-[12px] text-red-2 hover:bg-white/5">
                       <LogOut className="h-3.5 w-3.5" /> Keluar

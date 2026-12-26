@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { headers } from "next/headers";
+import bcrypt from "bcryptjs";
 import { saveUpload as saveUploadFile } from "@/lib/upload";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
@@ -641,10 +642,29 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
 
 export async function changeOwnPassword(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser();
+  const currentPassword = String(formData.get("currentPassword") ?? "");
   const password = String(formData.get("password") ?? "");
-  if (password.length < 8) return { ok: false, message: "Kata sandi minimal 8 karakter." };
+  const confirmPassword = String(formData.get("confirmPassword") ?? "");
+
+  if (!currentPassword) {
+    return { ok: false, message: "Kata sandi saat ini wajib diisi." };
+  }
+  const dbUser = await prisma.user.findUnique({
+    where: { id: user.id },
+    select: { id: true, passwordHash: true },
+  });
+  if (!dbUser || !(await bcrypt.compare(currentPassword, dbUser.passwordHash))) {
+    return { ok: false, message: "Kata sandi saat ini tidak sesuai." };
+  }
+  if (password.length < 8) {
+    return { ok: false, message: "Kata sandi baru minimal 8 karakter." };
+  }
+  if (password !== confirmPassword) {
+    return { ok: false, message: "Konfirmasi kata sandi baru tidak cocok." };
+  }
+
   await prisma.user.update({ where: { id: user.id }, data: { passwordHash: await hashPassword(password) } });
-  await logAudit({ userId: user.id, userName: user.name, action: "update", entity: "user", entityId: user.id, detail: "Mengubah kata sandi sendiri" });
+  await logAudit({ userId: user.id, userName: user.name, action: "update", entity: "user", entityId: user.id, detail: "Memperbarui kata sandi sendiri" });
   return { ok: true, message: "Kata sandi berhasil diperbarui." };
 }
 
