@@ -570,16 +570,12 @@ export function KisScanner({
 
                 {lastResult.participant && (
                   <div className="flex items-start gap-4 border border-white/10 bg-white/[0.02] p-4">
-                    {lastResult.participant.photo ? (
+                    {lastResult.source === "kis" && lastResult.participant.photo && (
                       <img
                         src={lastResult.participant.photo}
                         alt={lastResult.participant.name}
                         className="h-20 w-16 shrink-0 border border-white/15 object-cover"
                       />
-                    ) : (
-                      <div className="grid h-20 w-16 shrink-0 place-items-center border border-white/10 bg-white/5 text-[10px] text-white/30">
-                        FOTO
-                      </div>
                     )}
                     <div className="min-w-0 flex-1 space-y-1">
                       <p className="font-[family-name:var(--font-display)] text-[16px] font-700 text-white">
