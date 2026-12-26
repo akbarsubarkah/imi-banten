@@ -648,62 +648,6 @@ export function KisScanner({
           </div>
         </div>
       </div>
-
-      {/* Tabel Riwayat Scan */}
-      <div className="admin-card overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 px-5 py-4">
-          <div>
-            <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-white/55">
-              Riwayat Scan · {selectedEventTitle || "Semua Event"} (Hari ke-{dayNumber})
-            </p>
-            <p className="mt-0.5 text-[11px] text-white/35">
-              Menampilkan {eventLogs.length} aktivitas pemindaian.
-            </p>
-          </div>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] text-left">
-            <thead>
-              <tr className="border-b border-white/8 bg-white/[0.02]">
-                {["No.", "Nama Peserta", "No. KIS", "Hari", "Jam Scan", "Petugas", "Status"].map((h) => (
-                  <th key={h} className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/6">
-              {eventLogs.slice(0, 50).map((row, idx) => {
-                const b = RESULT_BADGE[row.result] ?? { label: row.result, cls: "border-white/20 text-white/60" };
-                return (
-                  <tr key={`${row.source}-${row.id}`} className="hover:bg-white/[0.015]">
-                    <td className="px-4 py-3 text-[11.5px] text-white/45">{idx + 1}</td>
-                    <td className="px-4 py-3 text-[12px] font-600 text-white/90">{row.participantName}</td>
-                    <td className="px-4 py-3 font-mono text-[11.5px] text-sky-300">{row.kisNumber}</td>
-                    <td className="px-4 py-3 text-[11.5px] text-white/70">
-                      {row.source === "oneday" ? `Hari ke-${row.dayNumber ?? 1}` : "Tahunan"}
-                    </td>
-                    <td className="px-4 py-3 text-[11.5px] text-white/55">{fmtTime(row.scannedAt)}</td>
-                    <td className="px-4 py-3 text-[12px] text-white/75">{row.officerName}</td>
-                    <td className="px-4 py-3">
-                      <span className={cn("inline-flex border px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9.5px] font-700 uppercase tracking-[0.12em]", b.cls)}>
-                        {b.label}
-                      </span>
-                    </td>
-                  </tr>
-                );
-              })}
-              {eventLogs.length === 0 && (
-                <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-[12px] text-white/40">
-                    Belum ada riwayat scan untuk event dan hari ini.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
     </div>
   );
 }
