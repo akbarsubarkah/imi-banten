@@ -103,18 +103,24 @@ export function SiteHeader({ officeHours, phone, email, socials }: Props) {
               ))}
             </nav>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2 sm:gap-2.5">
               <button
                 onClick={() => setSearchOpen(true)}
                 aria-label="Cari di situs"
-                className="grid h-10 w-10 place-items-center border border-white/12 text-white/70 transition hover:border-white/35 hover:text-white"
+                className="grid h-10 w-10 shrink-0 place-items-center border border-white/12 text-white/70 transition hover:border-white/35 hover:text-white"
               >
                 <Search className="h-[17px] w-[17px]" strokeWidth={1.7} />
               </button>
+              <Link
+                href="/kis"
+                className="btn shrink-0 whitespace-nowrap !px-3 !py-2.5 text-[10px] sm:!px-4 sm:text-[11px]"
+              >
+                Daftar KIS <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
               <button
                 onClick={() => setOpen(true)}
                 aria-label="Buka menu"
-                className="grid h-10 w-10 place-items-center border border-white/12 text-white xl:hidden"
+                className="grid h-10 w-10 shrink-0 place-items-center border border-white/12 text-white xl:hidden"
               >
                 <Menu className="h-[19px] w-[19px]" strokeWidth={1.7} />
               </button>
