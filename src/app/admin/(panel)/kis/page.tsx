@@ -146,56 +146,48 @@ export default async function AdminKisPage({
         <div className="border border-emerald-400/25 bg-emerald-400/[0.07] px-4 py-3 text-[12px] text-emerald-200">{notice}</div>
       )}
 
-      <div className="admin-card flex flex-wrap items-center justify-between gap-4 p-4">
-        <div className="flex flex-col gap-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] text-white/35">
-              Status:
-            </span>
-            {FILTERS.map((f) => {
-              const p = new URLSearchParams({
-                ...(f.key ? { status: f.key } : {}),
-                ...(group ? { group } : {}),
-                ...(q ? { q } : {}),
-              }).toString();
-              return (
-                <Link
-                  key={f.label}
-                  href={`/admin/kis${p ? `?${p}` : ""}`}
-                  className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
-                    status === f.key ? "border-red bg-red text-ink font-700" : "border-white/10 text-white/50 hover:border-white/30 hover:text-white"
-                  }`}
-                >
-                  {f.label}
-                </Link>
-              );
-            })}
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] text-white/35">
-              Jenis KIS:
-            </span>
-            {GROUP_FILTERS.map((g) => {
-              const p = new URLSearchParams({
-                ...(status ? { status } : {}),
-                ...(g.key ? { group: g.key } : {}),
-                ...(q ? { q } : {}),
-              }).toString();
-              return (
-                <Link
-                  key={g.label}
-                  href={`/admin/kis${p ? `?${p}` : ""}`}
-                  className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
-                    group === g.key ? "border-red bg-red text-ink font-700" : "border-white/10 text-white/50 hover:border-white/30 hover:text-white"
-                  }`}
-                >
-                  {g.label}
-                </Link>
-              );
-            })}
-          </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          {FILTERS.map((f) => {
+            const p = new URLSearchParams({
+              ...(f.key ? { status: f.key } : {}),
+              ...(group ? { group } : {}),
+              ...(q ? { q } : {}),
+            }).toString();
+            return (
+              <Link
+                key={f.label}
+                href={`/admin/kis${p ? `?${p}` : ""}`}
+                className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
+                  status === f.key ? "border-red bg-red text-ink" : "border-white/10 text-white/45 hover:border-white/30"
+                }`}
+              >
+                {f.label}
+              </Link>
+            );
+          })}
         </div>
-        <form action="/admin/kis" className="flex items-center gap-2 border border-white/10 bg-black/25 px-3 lg:ml-auto">
+        <div className="flex flex-wrap gap-1.5 border-l border-white/10 pl-3">
+          {GROUP_FILTERS.map((g) => {
+            const p = new URLSearchParams({
+              ...(status ? { status } : {}),
+              ...(g.key ? { group: g.key } : {}),
+              ...(q ? { q } : {}),
+            }).toString();
+            return (
+              <Link
+                key={g.label}
+                href={`/admin/kis${p ? `?${p}` : ""}`}
+                className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
+                  group === g.key ? "border-amber-400 bg-amber-400 text-ink" : "border-white/10 text-white/45 hover:border-white/30"
+                }`}
+              >
+                {g.label}
+              </Link>
+            );
+          })}
+        </div>
+        <form action="/admin/kis" className="flex items-center gap-2 border border-white/10 bg-black/25 px-3">
           <Search className="h-3.5 w-3.5 shrink-0 text-white/25" />
           <SmartAutocomplete
             scope="kis"
