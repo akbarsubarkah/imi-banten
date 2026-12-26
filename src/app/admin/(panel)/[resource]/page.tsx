@@ -8,6 +8,7 @@ import { getResource } from "@/lib/resources";
 import { deleteResource, quickStatusAction, syncOfficialStaffAction } from "@/app/admin/actions";
 import { StatusPill } from "@/components/ui/badge";
 import { formatDate } from "@/lib/utils";
+import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 
 export const dynamic = "force-dynamic";
 
@@ -123,8 +124,17 @@ export default async function ResourceListPage({
 
       <div className="flex flex-wrap items-center gap-3">
         <form action={`/admin/${resource.key}`} className="flex items-center gap-2 border border-white/10 bg-black/25 px-3">
-          <Search className="h-3.5 w-3.5 text-white/25" />
-          <input name="q" defaultValue={q} placeholder={`Cari ${resource.label.toLowerCase()}…`} className="w-[220px] bg-transparent py-2 text-[12px] text-white outline-none placeholder:text-white/25" />
+          <Search className="h-3.5 w-3.5 shrink-0 text-white/25" />
+          <SmartAutocomplete
+            scope={`resource:${resource.key}`}
+            name="q"
+            defaultValue={q}
+            submitOnSelect
+            placeholder={`Cari ${resource.label.toLowerCase()}…`}
+            className="w-[220px]"
+            inputClassName="w-full bg-transparent py-2 text-[12px] text-white outline-none placeholder:text-white/25"
+            dropdownClassName="min-w-[300px]"
+          />
           {status && <input type="hidden" name="status" value={status} />}
         </form>
         {resource.quickStatus && (

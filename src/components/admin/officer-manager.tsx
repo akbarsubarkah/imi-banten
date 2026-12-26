@@ -10,6 +10,7 @@ import {
 } from "@/app/admin/actions-officers";
 import type { ActionState } from "@/app/admin/actions";
 import { cn } from "@/lib/utils";
+import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 
 export type OfficerItem = {
   id: string;
@@ -345,13 +346,15 @@ export function OfficerManager({
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/30" />
-              <input
-                type="text"
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-white/30" />
+              <SmartAutocomplete
+                scope="petugas"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onValueChange={setQuery}
                 placeholder="Cari kartu, peserta, event…"
-                className="admin-input w-[210px] !py-1.5 pl-8 text-[11.5px]"
+                className="w-[210px]"
+                inputClassName="admin-input w-full !py-1.5 pl-8 text-[11.5px]"
+                dropdownClassName="min-w-[300px]"
               />
             </div>
             <select

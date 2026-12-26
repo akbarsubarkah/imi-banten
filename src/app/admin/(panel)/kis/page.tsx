@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/utils";
 import { getKisActiveYear, kisGroupWhere, kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
 import { issueKisNumber, rejectKisPayment, verifyKisPayment } from "@/app/admin/actions";
 import { DeleteKisButton } from "@/components/admin/delete-kis-button";
+import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 
 export const dynamic = "force-dynamic";
 
@@ -187,8 +188,17 @@ export default async function AdminKisPage({
           })}
         </div>
         <form action="/admin/kis" className="flex items-center gap-2 border border-white/10 bg-black/25 px-3">
-          <Search className="h-3.5 w-3.5 text-white/25" />
-          <input name="q" defaultValue={q} placeholder="Cari kode / nama / email…" className="w-[220px] bg-transparent py-2 text-[12px] text-white outline-none placeholder:text-white/25" />
+          <Search className="h-3.5 w-3.5 shrink-0 text-white/25" />
+          <SmartAutocomplete
+            scope="kis"
+            name="q"
+            defaultValue={q}
+            submitOnSelect
+            placeholder="Cari kode / nama / no. KIS…"
+            className="w-[220px]"
+            inputClassName="w-full bg-transparent py-2 text-[12px] text-white outline-none placeholder:text-white/25"
+            dropdownClassName="min-w-[300px]"
+          />
           {status && <input type="hidden" name="status" value={status} />}
           {group && <input type="hidden" name="group" value={group} />}
         </form>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
+import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 import { prisma } from "@/lib/db";
 import { NEWS_CATEGORIES } from "@/lib/site";
 import { PageHero } from "@/components/ui/page-hero";
@@ -67,11 +68,14 @@ export default async function BeritaPage({
             <FilterChips options={NEWS_CATEGORIES} current={kategori || undefined} basePath="/berita" extra={{ q: q || undefined }} />
             <form action="/berita" className="flex w-full max-w-sm items-center gap-2 border border-white/12 px-3">
               <Search className="h-4 w-4 shrink-0 text-white/35" />
-              <input
+              <SmartAutocomplete
+                scope="berita"
                 name="q"
                 defaultValue={q}
+                navigateOnSelect
                 placeholder="Cari berita…"
-                className="w-full bg-transparent py-2.5 text-[13px] text-white outline-none placeholder:text-white/30"
+                className="flex-1"
+                inputClassName="w-full bg-transparent py-2.5 text-[13px] text-white outline-none placeholder:text-white/30"
               />
               {kategori && <input type="hidden" name="kategori" value={kategori} />}
               <button type="submit" className="shrink-0 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.16em] text-white/50 hover:text-white">Cari</button>

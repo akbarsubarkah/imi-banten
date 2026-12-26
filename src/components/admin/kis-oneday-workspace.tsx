@@ -27,6 +27,7 @@ import {
   type OneDayActionState,
 } from "@/app/admin/actions-kis-oneday";
 import { cn } from "@/lib/utils";
+import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 import { BLOOD_TYPES, GENDERS, KIS_CATEGORIES } from "@/lib/kis";
 import { CITIES } from "@/lib/site";
 
@@ -660,13 +661,15 @@ export function KisOneDayWorkspace({
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/30" />
-              <input
-                type="text"
+              <Search className="pointer-events-none absolute left-3 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-white/30" />
+              <SmartAutocomplete
+                scope="kis_oneday"
                 value={q}
-                onChange={(e) => setQ(e.target.value)}
+                onValueChange={setQ}
                 placeholder="Cari no. reg, nama, NIK, event…"
-                className="admin-input w-[240px] pl-9 text-[12px]"
+                className="w-[240px]"
+                inputClassName="admin-input w-full pl-9 text-[12px]"
+                dropdownClassName="min-w-[300px]"
               />
             </div>
             {tab === "data" && (

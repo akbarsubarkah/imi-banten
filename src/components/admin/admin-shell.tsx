@@ -7,6 +7,7 @@ import { Menu, X, LogOut, ExternalLink, ChevronDown, Bell, CheckCircle2, ArrowUp
 import { ADMIN_NAV } from "@/lib/resources";
 import { ROLE_LABEL, can, canView } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
+import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 import type { OperationalCounts, OperationalNotifications } from "@/lib/admin-notifications";
 
 const ICONS: Record<string, string> = {
@@ -238,10 +239,17 @@ export function AdminShell({
               <Menu className="h-5 w-5" />
             </button>
             <div className="hidden items-center gap-2 border border-white/10 bg-black/30 px-3 py-2 sm:flex">
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-white/30" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-white/30" fill="none" stroke="currentColor" strokeWidth="1.6">
                 <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
               </svg>
-              <input placeholder="Cari data…" className="w-[180px] bg-transparent text-[12px] text-white outline-none placeholder:text-white/25" disabled />
+              <SmartAutocomplete
+                scope="admin_global"
+                navigateOnSelect
+                placeholder="Cari data…"
+                className="w-[200px] lg:w-[240px]"
+                inputClassName="w-full bg-transparent text-[12px] text-white outline-none placeholder:text-white/25"
+                dropdownClassName="min-w-[320px]"
+              />
             </div>
           </div>
 

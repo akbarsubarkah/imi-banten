@@ -6,6 +6,7 @@ import { ArrowLeft, Printer, FileDown, CheckSquare, Square, Search, Grid2x2, Cre
 import { recordKisOneDayBatchPrintAction } from "@/app/admin/actions-kis-oneday";
 import { KisOneDayCard, type OneDayCardProps } from "./kis-oneday-card";
 import { cn } from "@/lib/utils";
+import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 
 type PrintMode = "batch" | "single";
 
@@ -211,13 +212,15 @@ export function KisOneDayA4Studio({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/30" />
-                <input
-                  type="text"
+                <Search className="pointer-events-none absolute left-3 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-white/30" />
+                <SmartAutocomplete
+                  scope="kis_oneday"
                   value={q}
-                  onChange={(e) => setQ(e.target.value)}
+                  onValueChange={setQ}
                   placeholder="Cari nama, no. reg, NIK…"
-                  className="admin-input w-[210px] !py-1.5 pl-9 text-[12px]"
+                  className="w-[210px]"
+                  inputClassName="admin-input w-full !py-1.5 pl-9 text-[12px]"
+                  dropdownClassName="min-w-[300px]"
                 />
               </div>
               <select

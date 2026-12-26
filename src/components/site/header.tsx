@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Search, X, ArrowUpRight } from "lucide-react";
+import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 import { Logo, SocialIcon } from "./logo";
 import { NAV } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -185,14 +186,18 @@ export function SiteHeader({ officeHours, phone, email, socials }: Props) {
               </button>
             </div>
             <div className="mt-5 flex items-center gap-4 border-b border-white/20 pb-3">
-              <Search className="h-5 w-5 text-white/40" />
-              <input
-                autoFocus={searchOpen}
+              <Search className="h-5 w-5 shrink-0 text-white/40" />
+              <SmartAutocomplete
+                scope="site_global"
                 name="q"
-                placeholder="Cari berita, klub, atlet, agenda…"
-                className="w-full bg-transparent text-lg text-white outline-none placeholder:text-white/30"
+                autoFocus={searchOpen}
+                navigateOnSelect
+                onAfterNavigate={() => setSearchOpen(false)}
+                placeholder="Cari berita, klub, pengurus, agenda…"
+                className="flex-1"
+                inputClassName="w-full bg-transparent text-lg text-white outline-none placeholder:text-white/30"
               />
-              <button type="submit" className="btn !px-4 !py-2.5 text-[11px]">Cari</button>
+              <button type="submit" className="btn shrink-0 !px-4 !py-2.5 text-[11px]">Cari</button>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {["Kejuaraan daerah", "Lisensi", "Motocross", "Hasil"].map((s) => (
