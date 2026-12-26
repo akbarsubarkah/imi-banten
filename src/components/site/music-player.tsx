@@ -310,7 +310,7 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
             </h1>
 
             <p className="mt-4 max-w-md text-[13px] leading-relaxed text-white/60 sm:text-[14px]">
-              Informasi kejuaraan daerah, pendaftaran event balap, pembuatan &amp; cetak KIS, serta kolaborasi sponsor &amp; UMKM.
+              Informasi kejuaraan daerah, pembuatan &amp; cetak KIS, serta kolaborasi sponsor &amp; UMKM.
             </p>
 
             <button
