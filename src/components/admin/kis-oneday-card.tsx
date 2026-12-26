@@ -1,8 +1,16 @@
+import { formatTtl } from "@/lib/kis";
+
 export type OneDayCardProps = {
   id: string;
   registrationNumber: string;
   fullName: string;
   nik: string;
+  birthPlace?: string | null;
+  birthDate?: string | null;
+  gender?: string | null;
+  bloodType?: string | null;
+  address?: string | null;
+  city?: string | null;
   institution: string;
   purpose: string;
   eventName: string;
@@ -41,6 +49,7 @@ export function KisOneDayCard({
 }) {
   const issuedDate = new Date(card.issuedAt);
   const year = Number.isNaN(issuedDate.getTime()) ? new Date().getFullYear() : issuedDate.getFullYear();
+  const fullAddress = [card.address?.trim(), card.city?.trim()].filter(Boolean).join(", ") || "—";
 
   return (
     <div
@@ -93,41 +102,61 @@ export function KisOneDayCard({
       </div>
 
       {/* Isi utama gaya KIS Tahunan: data kiri + QR & berlaku kanan */}
-      <div className="relative z-10 flex min-h-0 flex-1 items-start gap-[7mm] px-[8mm] pt-[6mm] pb-[5mm]">
+      <div className="relative z-10 flex min-h-0 flex-1 items-start gap-[6mm] px-[8mm] pt-[4.5mm] pb-[4mm]">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[6.8mm] font-black uppercase tracking-[0.01em] text-[#0c1b52]">
+          <p className="truncate text-[6.2mm] font-black uppercase tracking-[0.01em] text-[#0c1b52]">
             {card.fullName}
           </p>
-          <dl className="mt-[3.8mm] space-y-[2.3mm] text-[4.2mm] leading-[1.32]">
-            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">NIK</dt>
+          <dl className="mt-[2.5mm] space-y-[1.35mm] text-[3.75mm] leading-[1.25]">
+            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">NIK</dt>
               <span className="font-bold text-[#52628e]">:</span>
               <dd className="font-mono font-bold text-[#0c1b52]">{card.nik}</dd>
             </div>
-            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">Klub</dt>
+            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Tempat/Tgl Lahir</dt>
+              <span className="font-bold text-[#52628e]">:</span>
+              <dd className="truncate font-semibold text-[#1b2954]">{formatTtl(card.birthPlace, card.birthDate)}</dd>
+            </div>
+            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Jenis Kelamin</dt>
+              <span className="font-bold text-[#52628e]">:</span>
+              <dd className="font-semibold text-[#1b2954]">{card.gender || "—"}</dd>
+            </div>
+            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Golongan Darah</dt>
+              <span className="font-bold text-[#52628e]">:</span>
+              <dd className="font-semibold text-[#1b2954]">{card.bloodType || "—"}</dd>
+            </div>
+            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Alamat</dt>
+              <span className="font-bold text-[#52628e]">:</span>
+              <dd className="line-clamp-2 font-semibold text-[#1b2954]">{fullAddress}</dd>
+            </div>
+            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Klub</dt>
               <span className="font-bold text-[#52628e]">:</span>
               <dd className="truncate font-semibold text-[#1b2954]">{card.institution}</dd>
             </div>
-            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">Event</dt>
+            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Event</dt>
               <span className="font-bold text-[#52628e]">:</span>
               <dd className="truncate font-bold text-[#10246a]">{card.eventName}</dd>
             </div>
-            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">Tanggal Event</dt>
+            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Tanggal Event</dt>
               <span className="font-bold text-[#52628e]">:</span>
               <dd className="font-semibold text-[#1b2954]">{fmtDate(card.dayDate ?? card.eventDate)}</dd>
             </div>
-            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">Lokasi Event</dt>
+            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Lokasi Event</dt>
               <span className="font-bold text-[#52628e]">:</span>
               <dd className="truncate font-semibold text-[#1b2954]">{card.eventLocation}</dd>
             </div>
-            <div className="grid grid-cols-[38mm_3mm_1fr] items-baseline gap-x-[2mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.05em] text-[#52628e]">Keperluan</dt>
+            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Keperluan</dt>
               <span className="font-bold text-[#52628e]">:</span>
-              <dd className="line-clamp-2 font-semibold text-[#1b2954]">{card.purpose}</dd>
+              <dd className="truncate font-semibold text-[#1b2954]">{card.purpose}</dd>
             </div>
           </dl>
         </div>
