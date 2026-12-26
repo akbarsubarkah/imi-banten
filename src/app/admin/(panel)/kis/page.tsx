@@ -167,7 +167,7 @@ export default async function AdminKisPage({
             );
           })}
         </div>
-        <div className="flex flex-wrap gap-1.5 border-l border-white/10 pl-3">
+        <div className="flex flex-wrap gap-1.5 border-l border-white/15 pl-3">
           {GROUP_FILTERS.map((g) => {
             const p = new URLSearchParams({
               ...(status ? { status } : {}),
@@ -179,7 +179,7 @@ export default async function AdminKisPage({
                 key={g.label}
                 href={`/admin/kis${p ? `?${p}` : ""}`}
                 className={`border px-2.5 py-1.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] transition ${
-                  group === g.key ? "border-amber-400 bg-amber-400 text-ink" : "border-white/10 text-white/45 hover:border-white/30"
+                  group === g.key ? "border-red bg-red text-ink" : "border-white/10 text-white/45 hover:border-white/30"
                 }`}
               >
                 {g.label}
@@ -187,7 +187,7 @@ export default async function AdminKisPage({
             );
           })}
         </div>
-        <form action="/admin/kis" className="flex items-center gap-2 border border-white/10 bg-black/25 px-3">
+        <form action="/admin/kis" className="flex items-center gap-2 border border-white/10 bg-black/25 px-3 xl:ml-auto">
           <Search className="h-3.5 w-3.5 shrink-0 text-white/25" />
           <SmartAutocomplete
             scope="kis"
