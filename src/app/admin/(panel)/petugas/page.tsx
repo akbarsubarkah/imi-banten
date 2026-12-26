@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function OfficersPage() {
   const user = await requireUser();
-  if (user.role !== "super_admin" || !can(user.role, "officers.manage")) {
+  if (!can(user.role, "officers.manage")) {
     redirect("/admin?denied=1");
   }
 

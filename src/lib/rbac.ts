@@ -14,7 +14,7 @@ export const ROLE_LABEL: Record<string, string> = {
 
 export const ROLE_DESCRIPTION: Record<string, string> = {
   super_admin: "Akses penuh termasuk pengguna, petugas pemeriksaan, pengaturan, dan audit log.",
-  admin: "Mengelola seluruh konten, pendaftaran, KIS One Day, dan pesan masuk.",
+  admin: "Mengelola seluruh konten, pendaftaran, KIS One Day, persuratan, manajemen petugas, dan pesan masuk.",
   editor: "Mengelola berita, artikel, dan galeri multimedia.",
   pengurus: "Melihat data organisasi, klub, atlet, dan prestasi (baca saja).",
   operator: "Mengelola agenda, event, dan pendaftaran peserta.",
@@ -56,8 +56,8 @@ const MATRIX: Record<Role, Permission[]> = {
   admin: [
     "news.write", "events.write", "clubs.write", "athletes.write", "results.write",
     "gallery.write", "staff.write", "documents.write", "registrations.write",
-    "messages.write", "kis_oneday.serve", "kis_oneday.manage",
-    "kis_oneday.checkin", "kis_oneday.checkin_monitor", "audit.read",
+    "messages.write", "letters.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
+    "kis_oneday.checkin", "kis_oneday.checkin_monitor", "officers.manage", "audit.read",
   ],
   editor: ["news.write", "gallery.write"],
   pengurus: [],

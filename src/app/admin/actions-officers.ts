@@ -9,11 +9,7 @@ import type { ActionState } from "./actions";
 const USERNAME_RE = /^[a-z0-9._-]{3,32}$/;
 
 async function requireAdminUtama() {
-  const user = await requirePermission("officers.manage");
-  if (user.role !== "super_admin") {
-    throw new Error("Akses ditolak: hanya Admin Utama yang dapat mengelola petugas.");
-  }
-  return user;
+  return requirePermission("officers.manage");
 }
 
 export async function createOfficerAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
