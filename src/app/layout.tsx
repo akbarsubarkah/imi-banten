@@ -50,7 +50,11 @@ export const metadata: Metadata = {
     images: ["/img/og-default.jpg?v=2"],
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: "/favicon.png?v=2",
+    shortcut: "/favicon.png?v=2",
+    apple: "/favicon.png?v=2",
+  },
 };
 
 export const viewport: Viewport = {
