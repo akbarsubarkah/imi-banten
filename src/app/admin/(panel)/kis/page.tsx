@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BadgeCheck, Ban, Ticket, ExternalLink, Pencil, Search, Plus, Printer, Download } from "lucide-react";
-import { prisma } from "@/lib/db";
+import { ciContains, prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { formatDate } from "@/lib/utils";
@@ -53,7 +53,7 @@ export default async function AdminKisPage({
       isKis,
       ...(status ? [{ paymentStatus: status }] : []),
       ...(groupFilter ? [groupFilter] : []),
-      ...(q ? [{ OR: [{ code: { contains: q } }, { name: { contains: q } }, { email: { contains: q } }, { nik: { contains: q } }, { kisNumber: { contains: q } }] }] : []),
+      ...(q ? [{ OR: [{ code: ciContains(q) }, { name: ciContains(q) }, { email: ciContains(q) }, { nik: ciContains(q) }, { kisNumber: ciContains(q) }] }] : []),
     ],
   };
 

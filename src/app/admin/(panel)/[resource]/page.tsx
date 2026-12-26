@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Plus, Search, Pencil, Trash2, ArrowLeft, ArrowRight, Download, Printer, RefreshCw } from "lucide-react";
-import { prisma } from "@/lib/db";
+import { ciContains, prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can, canView, isReadOnly } from "@/lib/rbac";
 import { getResource } from "@/lib/resources";
@@ -41,7 +41,7 @@ export default async function ResourceListPage({
   const page = Math.max(1, Number(sp.page ?? 1) || 1);
 
   const where: Record<string, unknown> = { ...(resource.baseWhere ?? {}) };
-  if (q) where.OR = resource.search.map((field) => ({ [field]: { contains: q } }));
+  if (q) where.OR = resource.search.map((field) => ({ [field]: ciContains(q) }));
   if (status && resource.quickStatus?.includes(status)) where.status = status;
 
   const delegate = (prisma as unknown as Record<string, any>)[resource.model];

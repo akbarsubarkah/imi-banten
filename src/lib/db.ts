@@ -15,3 +15,10 @@ export const prisma =
   });
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+
+const isPostgresDb = /^postgres(ql)?:\/\//i.test(resolvedDbUrl ?? "");
+
+/** Pencarian teks case-insensitive yang kompatibel dengan PostgreSQL (produksi) dan SQLite (lokal). */
+export function ciContains(q: string) {
+  return (isPostgresDb ? { contains: q, mode: "insensitive" } : { contains: q }) as { contains: string };
+}

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { prisma } from "@/lib/db";
+import { ciContains, prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { can, canView } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
@@ -172,11 +172,11 @@ export async function GET(
           ? [
               {
                 OR: [
-                  { code: { contains: q } },
-                  { name: { contains: q } },
-                  { email: { contains: q } },
-                  { nik: { contains: q } },
-                  { kisNumber: { contains: q } },
+                  { code: ciContains(q) },
+                  { name: ciContains(q) },
+                  { email: ciContains(q) },
+                  { nik: ciContains(q) },
+                  { kisNumber: ciContains(q) },
                 ],
               },
             ]
@@ -277,11 +277,11 @@ export async function GET(
     if (status) where.status = status;
     if (q) {
       where.OR = [
-        { code: { contains: q } },
-        { businessName: { contains: q } },
-        { contactName: { contains: q } },
-        { category: { contains: q } },
-        { city: { contains: q } },
+        { code: ciContains(q) },
+        { businessName: ciContains(q) },
+        { contactName: ciContains(q) },
+        { category: ciContains(q) },
+        { city: ciContains(q) },
       ];
     }
     const data = await prisma.partnerApplication.findMany({
@@ -358,11 +358,11 @@ export async function GET(
     if (status) where.status = status;
     if (q) {
       where.OR = [
-        { letterNumber: { contains: q } },
-        { subject: { contains: q } },
-        { sender: { contains: q } },
-        { recipient: { contains: q } },
-        { category: { contains: q } },
+        { letterNumber: ciContains(q) },
+        { subject: ciContains(q) },
+        { sender: ciContains(q) },
+        { recipient: ciContains(q) },
+        { category: ciContains(q) },
       ];
     }
     const data = await prisma.letter.findMany({ where, orderBy: { letterDate: "desc" } });
@@ -445,11 +445,11 @@ export async function GET(
     if (q) {
       ands.push({
         OR: [
-          { registrationNumber: { contains: q } },
-          { fullName: { contains: q } },
-          { nik: { contains: q } },
-          { institution: { contains: q } },
-          { eventName: { contains: q } },
+          { registrationNumber: ciContains(q) },
+          { fullName: ciContains(q) },
+          { nik: ciContains(q) },
+          { institution: ciContains(q) },
+          { eventName: ciContains(q) },
         ],
       });
     }
@@ -526,10 +526,10 @@ export async function GET(
     if (eventId) where.eventId = eventId;
     if (q) {
       where.OR = [
-        { registrationNumber: { contains: q } },
-        { participantName: { contains: q } },
-        { eventName: { contains: q } },
-        { scannerName: { contains: q } },
+        { registrationNumber: ciContains(q) },
+        { participantName: ciContains(q) },
+        { eventName: ciContains(q) },
+        { scannerName: ciContains(q) },
       ];
     }
     const data = await prisma.kisCheckin.findMany({
@@ -587,11 +587,11 @@ export async function GET(
     }
     if (q) {
       kisWhere.OR = [
-        { kisNumber: { contains: q } },
-        { participantName: { contains: q } },
-        { eventName: { contains: q } },
-        { officerName: { contains: q } },
-        { officerUsername: { contains: q } },
+        { kisNumber: ciContains(q) },
+        { participantName: ciContains(q) },
+        { eventName: ciContains(q) },
+        { officerName: ciContains(q) },
+        { officerUsername: ciContains(q) },
       ];
     }
 
@@ -603,10 +603,10 @@ export async function GET(
     }
     if (q) {
       oneDayWhere.OR = [
-        { registrationNumber: { contains: q } },
-        { participantName: { contains: q } },
-        { eventName: { contains: q } },
-        { scannerName: { contains: q } },
+        { registrationNumber: ciContains(q) },
+        { participantName: ciContains(q) },
+        { eventName: ciContains(q) },
+        { scannerName: ciContains(q) },
       ];
     }
 
@@ -701,10 +701,10 @@ export async function GET(
     if (status) where.status = status;
     if (q) {
       where.OR = [
-        { name: { contains: q } },
-        { subject: { contains: q } },
-        { email: { contains: q } },
-        { body: { contains: q } },
+        { name: ciContains(q) },
+        { subject: ciContains(q) },
+        { email: ciContains(q) },
+        { body: ciContains(q) },
       ];
     }
     const data = await prisma.message.findMany({ where, orderBy: { createdAt: "desc" } });

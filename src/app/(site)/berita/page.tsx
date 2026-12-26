@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
-import { prisma } from "@/lib/db";
+import { ciContains, prisma } from "@/lib/db";
 import { NEWS_CATEGORIES } from "@/lib/site";
 import { PageHero } from "@/components/ui/page-hero";
 import { NewsCard } from "@/components/site/cards";
@@ -31,9 +31,9 @@ export default async function BeritaPage({
     ...(q
       ? {
           OR: [
-            { title: { contains: q } },
-            { excerpt: { contains: q } },
-            { content: { contains: q } },
+            { title: ciContains(q) },
+            { excerpt: ciContains(q) },
+            { content: ciContains(q) },
           ],
         }
       : {}),

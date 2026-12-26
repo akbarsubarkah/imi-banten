@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { prisma } from "@/lib/db";
+import { ciContains, prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { can, canView } from "@/lib/rbac";
 
@@ -49,7 +49,7 @@ export async function GET(req: NextRequest) {
       const articles = await prisma.article.findMany({
         where: {
           published: true,
-          OR: [{ title: { contains: q } }, { category: { contains: q } }, { excerpt: { contains: q } }],
+          OR: [{ title: ciContains(q) }, { category: ciContains(q) }, { excerpt: ciContains(q) }],
         },
         orderBy: [{ featured: "desc" }, { publishedAt: "desc" }],
         take: scope === "berita" ? 10 : 4,
@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
         prisma.event.findMany({
           where: {
             published: true,
-            OR: [{ title: { contains: q } }, { location: { contains: q } }, { category: { contains: q } }],
+            OR: [{ title: ciContains(q) }, { location: ciContains(q) }, { category: ciContains(q) }],
           },
           orderBy: { startAt: "desc" },
           take: 3,
@@ -82,7 +82,7 @@ export async function GET(req: NextRequest) {
         prisma.championship.findMany({
           where: {
             published: true,
-            OR: [{ title: { contains: q } }, { location: { contains: q } }, { category: { contains: q } }],
+            OR: [{ title: ciContains(q) }, { location: ciContains(q) }, { category: ciContains(q) }],
           },
           orderBy: { date: "desc" },
           take: 2,
@@ -91,7 +91,7 @@ export async function GET(req: NextRequest) {
         prisma.staff.findMany({
           where: {
             published: true,
-            OR: [{ name: { contains: q } }, { position: { contains: q } }, { bidang: { contains: q } }],
+            OR: [{ name: ciContains(q) }, { position: ciContains(q) }, { bidang: ciContains(q) }],
           },
           orderBy: { order: "asc" },
           take: 3,
@@ -100,7 +100,7 @@ export async function GET(req: NextRequest) {
         prisma.club.findMany({
           where: {
             published: true,
-            OR: [{ name: { contains: q } }, { city: { contains: q } }, { chairman: { contains: q } }],
+            OR: [{ name: ciContains(q) }, { city: ciContains(q) }, { chairman: ciContains(q) }],
           },
           orderBy: { name: "asc" },
           take: 2,
@@ -174,13 +174,13 @@ export async function GET(req: NextRequest) {
             { OR: [{ type: "kis" }, { code: { startsWith: "KIS-" } }] },
             {
               OR: [
-                { code: { contains: q } },
-                { kisNumber: { contains: q } },
-                { name: { contains: q } },
-                { nik: { contains: q } },
-                { club: { contains: q } },
-                { category: { contains: q } },
-                { email: { contains: q } },
+                { code: ciContains(q) },
+                { kisNumber: ciContains(q) },
+                { name: ciContains(q) },
+                { nik: ciContains(q) },
+                { club: ciContains(q) },
+                { category: ciContains(q) },
+                { email: ciContains(q) },
               ],
             },
           ],
@@ -211,11 +211,11 @@ export async function GET(req: NextRequest) {
             ...(canManage ? [] : [{ registeredById: user.id }]),
             {
               OR: [
-                { registrationNumber: { contains: q } },
-                { fullName: { contains: q } },
-                { nik: { contains: q } },
-                { eventName: { contains: q } },
-                { institution: { contains: q } },
+                { registrationNumber: ciContains(q) },
+                { fullName: ciContains(q) },
+                { nik: ciContains(q) },
+                { eventName: ciContains(q) },
+                { institution: ciContains(q) },
               ],
             },
           ],
@@ -243,7 +243,7 @@ export async function GET(req: NextRequest) {
         prisma.user.findMany({
           where: {
             role: "petugas_scan_kis",
-            OR: [{ name: { contains: q } }, { username: { contains: q } }, { email: { contains: q } }],
+            OR: [{ name: ciContains(q) }, { username: ciContains(q) }, { email: ciContains(q) }],
           },
           take: 3,
           select: { id: true, name: true, username: true, active: true },
@@ -251,10 +251,10 @@ export async function GET(req: NextRequest) {
         prisma.kisScanLog.findMany({
           where: {
             OR: [
-              { kisNumber: { contains: q } },
-              { participantName: { contains: q } },
-              { eventName: { contains: q } },
-              { officerName: { contains: q } },
+              { kisNumber: ciContains(q) },
+              { participantName: ciContains(q) },
+              { eventName: ciContains(q) },
+              { officerName: ciContains(q) },
             ],
           },
           orderBy: { scannedAt: "desc" },
@@ -264,10 +264,10 @@ export async function GET(req: NextRequest) {
         prisma.kisCheckin.findMany({
           where: {
             OR: [
-              { registrationNumber: { contains: q } },
-              { participantName: { contains: q } },
-              { eventName: { contains: q } },
-              { scannerName: { contains: q } },
+              { registrationNumber: ciContains(q) },
+              { participantName: ciContains(q) },
+              { eventName: ciContains(q) },
+              { scannerName: ciContains(q) },
             ],
           },
           orderBy: { checkinTime: "desc" },
@@ -318,7 +318,7 @@ export async function GET(req: NextRequest) {
 
       if (resKey === "berita") {
         const rows = await prisma.article.findMany({
-          where: { OR: [{ title: { contains: q } }, { category: { contains: q } }] },
+          where: { OR: [{ title: ciContains(q) }, { category: ciContains(q) }] },
           orderBy: { updatedAt: "desc" },
           take: limit,
           select: { id: true, title: true, category: true },
@@ -328,7 +328,7 @@ export async function GET(req: NextRequest) {
         }
       } else if (resKey === "agenda") {
         const rows = await prisma.event.findMany({
-          where: { OR: [{ title: { contains: q } }, { location: { contains: q } }, { category: { contains: q } }] },
+          where: { OR: [{ title: ciContains(q) }, { location: ciContains(q) }, { category: ciContains(q) }] },
           orderBy: { startAt: "desc" },
           take: limit,
           select: { id: true, title: true, location: true, category: true },
@@ -338,7 +338,7 @@ export async function GET(req: NextRequest) {
         }
       } else if (resKey === "galeri") {
         const rows = await prisma.galleryItem.findMany({
-          where: { OR: [{ title: { contains: q } }, { category: { contains: q } }] },
+          where: { OR: [{ title: ciContains(q) }, { category: ciContains(q) }] },
           orderBy: { createdAt: "desc" },
           take: limit,
           select: { id: true, title: true, category: true },
@@ -348,7 +348,7 @@ export async function GET(req: NextRequest) {
         }
       } else if (resKey === "hasil") {
         const rows = await prisma.championship.findMany({
-          where: { OR: [{ title: { contains: q } }, { location: { contains: q } }, { category: { contains: q } }] },
+          where: { OR: [{ title: ciContains(q) }, { location: ciContains(q) }, { category: ciContains(q) }] },
           orderBy: { date: "desc" },
           take: limit,
           select: { id: true, title: true, category: true, location: true },
@@ -358,7 +358,7 @@ export async function GET(req: NextRequest) {
         }
       } else if (resKey === "pengurus") {
         const rows = await prisma.staff.findMany({
-          where: { OR: [{ name: { contains: q } }, { position: { contains: q } }, { bidang: { contains: q } }] },
+          where: { OR: [{ name: ciContains(q) }, { position: ciContains(q) }, { bidang: ciContains(q) }] },
           orderBy: { order: "asc" },
           take: limit,
           select: { id: true, name: true, position: true, bidang: true },
@@ -368,7 +368,7 @@ export async function GET(req: NextRequest) {
         }
       } else if (resKey === "mitra") {
         const rows = await prisma.partnerApplication.findMany({
-          where: { OR: [{ code: { contains: q } }, { businessName: { contains: q } }, { contactName: { contains: q } }, { city: { contains: q } }] },
+          where: { OR: [{ code: ciContains(q) }, { businessName: ciContains(q) }, { contactName: ciContains(q) }, { city: ciContains(q) }] },
           orderBy: { createdAt: "desc" },
           take: limit,
           select: { id: true, code: true, businessName: true, type: true, status: true },
@@ -378,7 +378,7 @@ export async function GET(req: NextRequest) {
         }
       } else if (resKey === "pesan") {
         const rows = await prisma.message.findMany({
-          where: { OR: [{ name: { contains: q } }, { subject: { contains: q } }, { email: { contains: q } }] },
+          where: { OR: [{ name: ciContains(q) }, { subject: ciContains(q) }, { email: ciContains(q) }] },
           orderBy: { createdAt: "desc" },
           take: limit,
           select: { id: true, name: true, subject: true, status: true },
@@ -388,7 +388,7 @@ export async function GET(req: NextRequest) {
         }
       } else if (resKey === "persuratan") {
         const rows = await prisma.letter.findMany({
-          where: { OR: [{ letterNumber: { contains: q } }, { subject: { contains: q } }, { recipient: { contains: q } }, { sender: { contains: q } }] },
+          where: { OR: [{ letterNumber: ciContains(q) }, { subject: ciContains(q) }, { recipient: ciContains(q) }, { sender: ciContains(q) }] },
           orderBy: { letterDate: "desc" },
           take: limit,
           select: { id: true, letterNumber: true, subject: true, type: true },
@@ -398,7 +398,7 @@ export async function GET(req: NextRequest) {
         }
       } else if (resKey === "pengguna") {
         const rows = await prisma.user.findMany({
-          where: { OR: [{ name: { contains: q } }, { email: { contains: q } }, { username: { contains: q } }, { role: { contains: q } }] },
+          where: { OR: [{ name: ciContains(q) }, { email: ciContains(q) }, { username: ciContains(q) }, { role: ciContains(q) }] },
           orderBy: { createdAt: "desc" },
           take: limit,
           select: { id: true, name: true, email: true, role: true },
