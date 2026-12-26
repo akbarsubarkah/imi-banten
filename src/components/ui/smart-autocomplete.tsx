@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Building2,
@@ -101,6 +101,7 @@ export function SmartAutocomplete({
   const [activeIndex, setActiveIndex] = useState(-1);
   const [fetchedQuery, setFetchedQuery] = useState("");
 
+  const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -225,6 +226,8 @@ export function SmartAutocomplete({
           name={name}
           value={query}
           autoComplete="off"
+          role="combobox"
+          aria-controls={listboxId}
           aria-label={ariaLabel ?? placeholder}
           aria-expanded={showDropdown}
           aria-autocomplete="list"
@@ -247,6 +250,7 @@ export function SmartAutocomplete({
 
       {showDropdown && (
         <div
+          id={listboxId}
           role="listbox"
           className={cn(
             "absolute left-0 right-0 top-[calc(100%+6px)] z-[80] max-h-[340px] min-w-[260px] overflow-y-auto border border-white/15 bg-[#0c0e13] shadow-[0_20px_50px_rgba(0,0,0,0.8)]",
