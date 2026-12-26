@@ -16,6 +16,8 @@ export type OneDayCardProps = {
   status: string;
   printCount: number;
   cardSize?: "id1" | "idcard";
+  dayNumber?: number;
+  dayDate?: string;
 };
 
 function fmtDate(iso: string) {
@@ -71,7 +73,7 @@ export function KisOneDayCard({
         </div>
         <div className="flex shrink-0 flex-col items-end justify-center gap-[1.2mm]">
           <span className="inline-flex items-center justify-center rounded-[1.5mm] bg-[#f2d600] px-[4.4mm] py-[1.6mm] text-center text-[3.9mm] font-black uppercase leading-none tracking-[0.08em] text-[#0a1440]">
-            ONE DAY
+            {card.dayNumber ? `ONE DAY · HARI KE-${card.dayNumber}` : "ONE DAY"}
           </span>
           <span className="w-full text-center text-[4.2mm] font-extrabold leading-none tracking-[0.08em] text-white/90">
             {year}
@@ -152,7 +154,7 @@ export function KisOneDayCard({
               BERLAKU EVENT
             </span>
             <strong className="mt-[0.5mm] block text-[3.8mm] font-extrabold uppercase tracking-[0.06em]">
-              {fmtDate(card.eventDate)}
+              {fmtDate(card.dayDate ?? card.eventDate)}
             </strong>
           </div>
         </div>

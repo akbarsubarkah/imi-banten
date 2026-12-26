@@ -3,7 +3,8 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { getSettings } from "@/lib/site";
-import { KisOneDayWorkspace } from "@/components/admin/kis-oneday-workspace";
+import { getEventDays } from "@/lib/kis-oneday";
+import { KisOneDayWorkspace, type OneDayDayReportRow } from "@/components/admin/kis-oneday-workspace";
 
 export const dynamic = "force-dynamic";
 
@@ -36,12 +37,12 @@ export default async function KisOneDayPage({
   }).format(now);
   const startOfToday = new Date(`${todayStr}T00:00:00+07:00`);
 
-  const [settings, events, records, histories] = await Promise.all([
+  const [settings, events, records, histories, checkins] = await Promise.all([
     getSettings(),
     prisma.event.findMany({
       where: { published: true, status: { not: "selesai" } },
       orderBy: { startAt: "asc" },
-      select: { id: true, title: true, location: true, startAt: true, status: true },
+      select: { id: true, title: true, location: true, startAt: true, endAt: true, status: true },
       take: 40,
     }),
     prisma.kisOneDay.findMany({
@@ -51,6 +52,7 @@ export default async function KisOneDayPage({
       include: {
         registeredBy: { select: { name: true } },
         approvedBy: { select: { name: true } },
+        _count: { select: { passes: true } },
       },
     }),
     prisma.kisStatusHistory.findMany({
@@ -61,6 +63,13 @@ export default async function KisOneDayPage({
         kisOneDay: { select: { registrationNumber: true, fullName: true, eventName: true } },
       },
     }),
+    isManager
+      ? prisma.kisCheckin.findMany({
+          orderBy: { checkinTime: "desc" },
+          take: 500,
+          select: { eventId: true, eventName: true, dayNumber: true, checkinStatus: true },
+        })
+      : Promise.resolve([]),
   ]);
 
   const todayCount = records.filter((r) => r.createdAt >= startOfToday).length;
@@ -101,6 +110,35 @@ export default async function KisOneDayPage({
   const officerStats = Array.from(officerMap.values());
   const officers = officerStats.map(({ id, name }) => ({ id, name }));
 
+  const dayReports: OneDayDayReportRow[] = [];
+  if (isManager) {
+    for (const ev of events) {
+      const days = getEventDays(ev.startAt, ev.endAt);
+      const registeredCount = records.filter(
+        (r) =>
+          (r.eventId === ev.id || r.eventName === ev.title) &&
+          (r.status === "disetujui" || r.status === "selesai")
+      ).length;
+      for (const d of days) {
+        const dayCheckins = checkins.filter(
+          (c) => (c.eventId === ev.id || c.eventName === ev.title) && (c.dayNumber ?? 1) === d.dayNumber
+        );
+        const scannedCount = dayCheckins.filter((c) => c.checkinStatus === "valid").length;
+        const rejectedCount = dayCheckins.filter((c) => c.checkinStatus === "ditolak").length;
+        dayReports.push({
+          eventId: ev.id,
+          eventName: ev.title,
+          dayNumber: d.dayNumber,
+          dayLabel: d.label,
+          registeredCount,
+          scannedCount,
+          notScannedCount: Math.max(0, registeredCount - scannedCount),
+          rejectedCount,
+        });
+      }
+    }
+  }
+
   const bannerMsg = sp.saved
     ? "Data KIS One Day berhasil disimpan."
     : sp.updated
@@ -132,12 +170,15 @@ export default async function KisOneDayPage({
           title: e.title,
           location: e.location,
           startAt: e.startAt.toISOString(),
+          endAt: e.endAt ? e.endAt.toISOString() : null,
           status: e.status,
         }))}
         records={records.map((r) => ({
           id: r.id,
           registrationNumber: r.registrationNumber,
           verifyToken: r.verifyToken,
+          active: r.active,
+          passCount: r._count.passes,
           fullName: r.fullName,
           nik: r.nik,
           phone: r.phone,
@@ -186,6 +227,7 @@ export default async function KisOneDayPage({
         monthlySeries={monthlySeries}
         officerStats={officerStats}
         officers={officers}
+        dayReports={dayReports}
         cardSettings={{
           cardSize: settings.kis_oneday_card_size || "id1",
           orgName: settings.kis_oneday_org_name || "IMI Provinsi Banten",

@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { getSettings } from "@/lib/site";
 import { KisOneDayA4Studio } from "@/components/admin/kis-oneday-a4-studio";
+import type { OneDayCardProps } from "@/components/admin/kis-oneday-card";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +51,7 @@ export default async function PrintMassalKisOneDayPage({
       include: {
         registeredBy: { select: { name: true } },
         approvedBy: { select: { name: true } },
+        passes: { orderBy: { dayNumber: "asc" } },
       },
     }),
   ]);
@@ -57,16 +59,41 @@ export default async function PrintMassalKisOneDayPage({
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://imibanten.brfx.my.id";
   const orgName = settings.kis_oneday_org_name || "IMI Provinsi Banten";
 
-  const cards = await Promise.all(
-    records.map(async (r) => {
-      const verifyUrl = `${site}/verifikasi/oneday/${r.verifyToken}`;
-      const qrSvg = await QRCode.toString(verifyUrl, {
-        type: "svg",
-        margin: 1,
-        errorCorrectionLevel: "M",
-        color: { dark: "#0a1440", light: "#ffffff" },
-      });
-      return {
+  const makeQr = (token: string) =>
+    QRCode.toString(`${site}/verifikasi/oneday/${token}`, {
+      type: "svg",
+      margin: 1,
+      errorCorrectionLevel: "M",
+      color: { dark: "#0a1440", light: "#ffffff" },
+    });
+
+  const cards: OneDayCardProps[] = [];
+  for (const r of records) {
+    if (r.passes.length > 0) {
+      for (const p of r.passes) {
+        cards.push({
+          id: `${r.id}-h${p.dayNumber}`,
+          registrationNumber: p.passNumber,
+          fullName: r.fullName,
+          nik: r.nik,
+          institution: r.institution,
+          purpose: r.purpose,
+          eventName: r.eventName,
+          eventDate: r.eventDate.toISOString(),
+          eventLocation: r.eventLocation,
+          issuedAt: (r.issuedAt ?? r.createdAt).toISOString(),
+          officerName: r.approvedBy?.name ?? r.registeredBy.name,
+          orgName,
+          photoUrl: r.photoUrl,
+          qrSvg: await makeQr(p.verifyToken),
+          status: r.status,
+          printCount: r.printCount,
+          dayNumber: p.dayNumber,
+          dayDate: p.passDate.toISOString(),
+        });
+      }
+    } else {
+      cards.push({
         id: r.id,
         registrationNumber: r.registrationNumber!,
         fullName: r.fullName,
@@ -80,18 +107,26 @@ export default async function PrintMassalKisOneDayPage({
         officerName: r.approvedBy?.name ?? r.registeredBy.name,
         orgName,
         photoUrl: r.photoUrl,
-        qrSvg,
+        qrSvg: await makeQr(r.verifyToken),
         status: r.status,
         printCount: r.printCount,
-      };
-    })
-  );
+        dayNumber: 1,
+        dayDate: r.eventDate.toISOString(),
+      });
+    }
+  }
+
+  // Cocokkan initialSelectedIds jika berasal dari id record utama
+  const expandedSelectedIds = initialSelectedIds.flatMap((rawId) => {
+    const matches = cards.filter((c) => c.id === rawId || c.id.startsWith(`${rawId}-h`)).map((c) => c.id);
+    return matches;
+  });
 
   return (
     <KisOneDayA4Studio
       cards={cards}
       events={events}
-      initialSelectedIds={initialSelectedIds}
+      initialSelectedIds={expandedSelectedIds}
     />
   );
 }

@@ -2,7 +2,8 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
-import { KisScanner, type ScanLogRow } from "@/components/admin/kis-scanner";
+import { getEventDays } from "@/lib/kis-oneday";
+import { KisScanner, type ScanEventOption, type ScanLogRow } from "@/components/admin/kis-scanner";
 
 export const dynamic = "force-dynamic";
 
@@ -13,12 +14,17 @@ export default async function ScanKisPage() {
 
   const isSuperAdmin = user.role === "super_admin" || can(user.role, "kis_oneday.checkin_monitor");
 
-  const [events, kisLogs, oneDayLogs] = await Promise.all([
+  const [events, regCounts, kisLogs, oneDayLogs] = await Promise.all([
     prisma.event.findMany({
       where: { published: true },
       orderBy: { startAt: "desc" },
-      select: { id: true, title: true },
+      select: { id: true, title: true, startAt: true, endAt: true },
       take: 25,
+    }),
+    prisma.kisOneDay.groupBy({
+      by: ["eventId"],
+      where: { status: { in: ["disetujui", "selesai"] }, eventId: { not: null } },
+      _count: { _all: true },
     }),
     prisma.kisScanLog.findMany({
       where: isSuperAdmin ? {} : { officerId: user.id },
@@ -28,9 +34,21 @@ export default async function ScanKisPage() {
     prisma.kisCheckin.findMany({
       where: isSuperAdmin ? {} : { scannerUserId: user.id },
       orderBy: { checkinTime: "desc" },
-      take: 50,
+      take: 100,
     }),
   ]);
+
+  const countMap = new Map(regCounts.map((c) => [c.eventId ?? "", c._count._all]));
+
+  const eventOptions: ScanEventOption[] = events.map((ev) => ({
+    id: ev.id,
+    title: ev.title,
+    days: getEventDays(ev.startAt, ev.endAt).map((d) => ({
+      dayNumber: d.dayNumber,
+      label: d.label,
+    })),
+    registeredCount: countMap.get(ev.id) ?? 0,
+  }));
 
   const combinedLogs: ScanLogRow[] = [
     ...kisLogs.map((l) => ({
@@ -40,7 +58,9 @@ export default async function ScanKisPage() {
       officerUsername: l.officerUsername,
       kisNumber: l.kisNumber,
       participantName: l.participantName,
+      eventId: l.eventId,
       eventName: l.eventName,
+      dayNumber: null,
       result: l.result,
       notes: l.notes,
       scannedAt: l.scannedAt.toISOString(),
@@ -52,7 +72,9 @@ export default async function ScanKisPage() {
       officerUsername: "",
       kisNumber: c.registrationNumber,
       participantName: c.participantName,
+      eventId: c.eventId,
       eventName: c.eventName,
+      dayNumber: c.dayNumber ?? 1,
       result: c.checkinStatus,
       notes: c.reason,
       scannedAt: c.checkinTime.toISOString(),
@@ -69,12 +91,12 @@ export default async function ScanKisPage() {
           Scan QR Code KIS
         </h1>
         <p className="mt-2 text-[12.5px] text-white/45">
-          Pindai QR Code KIS Tahunan maupun KIS One Day untuk memvalidasi keaktifan kartu dan mencatat check-in event.
+          Pilih event dan hari pelaksanaan, lalu pindai QR Code KIS Tahunan maupun KIS One Day untuk memvalidasi izin masuk.
         </p>
       </div>
 
       <KisScanner
-        events={events}
+        events={eventOptions}
         isSuperAdmin={isSuperAdmin}
         initialLogs={combinedLogs}
       />

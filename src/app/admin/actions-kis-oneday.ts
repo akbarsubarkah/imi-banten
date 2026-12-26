@@ -10,6 +10,49 @@ import { can } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
 import { saveUpload as saveUploadFile } from "@/lib/upload";
 import { getKisActiveYear, kisTypeCode } from "@/lib/kis";
+import { getEventDays, makeOneDayVerifyToken } from "@/lib/kis-oneday";
+
+async function createPassesInTx(
+  tx: Prisma.TransactionClient,
+  kisOneDayId: string,
+  regNo: string,
+  eventId: string | null,
+  fallbackDate: Date
+) {
+  let startAt = fallbackDate;
+  let endAt: Date | null = null;
+  if (eventId) {
+    const ev = await tx.event.findUnique({
+      where: { id: eventId },
+      select: { startAt: true, endAt: true },
+    });
+    if (ev) {
+      startAt = ev.startAt;
+      endAt = ev.endAt;
+    }
+  }
+  const days = getEventDays(startAt, endAt);
+  const existing = await tx.kisOneDayPass.findMany({
+    where: { kisOneDayId },
+    select: { dayNumber: true },
+  });
+  const existingSet = new Set(existing.map((e) => e.dayNumber));
+
+  for (const d of days) {
+    if (existingSet.has(d.dayNumber)) continue;
+    const passNumber = days.length > 1 ? `${regNo}-H${d.dayNumber}` : regNo;
+    await tx.kisOneDayPass.create({
+      data: {
+        kisOneDayId,
+        dayNumber: d.dayNumber,
+        passDate: d.date,
+        passNumber,
+        verifyToken: makeOneDayVerifyToken(),
+        active: true,
+      },
+    });
+  }
+}
 
 export type OneDayActionState = {
   ok: boolean;
@@ -188,6 +231,10 @@ export async function createOrIssueKisOneDayAction(
           },
         });
 
+        if (approveNow && regNo) {
+          await createPassesInTx(tx, row.id, regNo, eventId, eventDate);
+        }
+
         await tx.kisStatusHistory.create({
           data: {
             kisOneDayId: row.id,
@@ -250,6 +297,7 @@ export async function approveKisOneDayAction(formData: FormData) {
               issuedAt: existing.issuedAt ?? now,
             },
           });
+          await createPassesInTx(tx, id, regNo, existing.eventId, existing.eventDate);
           await tx.kisStatusHistory.create({
             data: {
               kisOneDayId: id,
@@ -504,4 +552,50 @@ export async function saveOneDayCardSettingsAction(
 
   revalidatePath("/admin/kis-oneday");
   return { ok: true, message: "Pengaturan kartu KIS One Day berhasil disimpan." };
+}
+
+export async function toggleKisOneDayActiveAction(formData: FormData) {
+  const user = await requireOneDayManage();
+  const id = String(formData.get("id") ?? "").trim();
+  if (!id) redirect("/admin/kis-oneday?tab=data");
+
+  const existing = await prisma.kisOneDay.findUnique({
+    where: { id },
+    select: { id: true, fullName: true, registrationNumber: true, active: true, status: true },
+  });
+  if (!existing) redirect("/admin/kis-oneday?tab=data");
+
+  const nextActive = !existing.active;
+  await prisma.$transaction([
+    prisma.kisOneDay.update({
+      where: { id },
+      data: { active: nextActive },
+    }),
+    prisma.kisOneDayPass.updateMany({
+      where: { kisOneDayId: id },
+      data: { active: nextActive },
+    }),
+    prisma.kisStatusHistory.create({
+      data: {
+        kisOneDayId: id,
+        fromStatus: existing.status,
+        toStatus: existing.status,
+        changedById: user.id,
+        changedByName: user.name,
+        notes: nextActive ? "Kartu diaktifkan kembali oleh Admin." : "Kartu dinonaktifkan oleh Admin.",
+      },
+    }),
+  ]);
+
+  await logAudit({
+    userId: user.id,
+    userName: user.name,
+    action: "update",
+    entity: "kis-oneday",
+    entityId: id,
+    detail: `${nextActive ? "Mengaktifkan" : "Menonaktifkan"} KIS One Day ${existing.registrationNumber ?? existing.fullName}`,
+  });
+
+  revalidatePath("/admin/kis-oneday");
+  redirect(`/admin/kis-oneday?tab=data&updated=1`);
 }

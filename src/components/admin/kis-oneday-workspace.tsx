@@ -16,6 +16,7 @@ import {
   Trash2,
   XCircle,
   Settings,
+  Power,
 } from "lucide-react";
 import {
   createOrIssueKisOneDayAction,
@@ -23,6 +24,7 @@ import {
   completeKisOneDayAction,
   cancelKisOneDayAction,
   deleteKisOneDayAdminAction,
+  toggleKisOneDayActiveAction,
   saveOneDayCardSettingsAction,
   type OneDayActionState,
 } from "@/app/admin/actions-kis-oneday";
@@ -36,13 +38,27 @@ export type OneDayEventItem = {
   title: string;
   location: string;
   startAt: string;
+  endAt: string | null;
   status: string;
+};
+
+export type OneDayDayReportRow = {
+  eventId: string;
+  eventName: string;
+  dayNumber: number;
+  dayLabel: string;
+  registeredCount: number;
+  scannedCount: number;
+  notScannedCount: number;
+  rejectedCount: number;
 };
 
 export type OneDayRecord = {
   id: string;
   registrationNumber: string | null;
   verifyToken: string;
+  active: boolean;
+  passCount: number;
   fullName: string;
   nik: string;
   phone: string;
@@ -143,6 +159,7 @@ export function KisOneDayWorkspace({
   monthlySeries,
   officerStats,
   officers,
+  dayReports = [],
   cardSettings,
   bannerMsg,
 }: {
@@ -164,6 +181,7 @@ export function KisOneDayWorkspace({
   monthlySeries: OneDayChartPoint[];
   officerStats: OneDayOfficerStat[];
   officers: { id: string; name: string }[];
+  dayReports?: OneDayDayReportRow[];
   cardSettings: { cardSize: string; orgName: string };
   bannerMsg?: string;
 }) {
@@ -726,6 +744,9 @@ export function KisOneDayWorkspace({
                       <tr key={r.id} className="hover:bg-white/[0.015]">
                         <td className="px-4 py-3 font-mono text-[11.5px] text-red">
                           {r.registrationNumber ?? "DRAFT"}
+                          {r.passCount > 1 && (
+                            <p className="mt-0.5 font-sans text-[10px] text-sky-300">{r.passCount} Hari (Multi-Day)</p>
+                          )}
                         </td>
                         <td className="px-4 py-3">
                           <p className="text-[12.5px] font-600 text-white/90">{r.fullName}</p>
@@ -744,9 +765,16 @@ export function KisOneDayWorkspace({
                           <p className="text-[10px] text-white/35">Cetak: {r.printCount}x</p>
                         </td>
                         <td className="px-4 py-3">
-                          <span className={cn("inline-flex border px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9.5px] font-700 uppercase tracking-[0.12em]", st.cls)}>
-                            {st.label}
-                          </span>
+                          <div className="flex flex-wrap gap-1">
+                            <span className={cn("inline-flex border px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9.5px] font-700 uppercase tracking-[0.12em]", st.cls)}>
+                              {st.label}
+                            </span>
+                            {!r.active && (
+                              <span className="inline-flex border border-red/40 bg-red/15 px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9.5px] font-700 uppercase tracking-[0.12em] text-red-2">
+                                NONAKTIF
+                              </span>
+                            )}
+                          </div>
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-1.5">
@@ -771,6 +799,23 @@ export function KisOneDayWorkspace({
                                 <input type="hidden" name="id" value={r.id} />
                                 <button type="submit" className="border border-emerald-400/35 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.1em] text-emerald-300 hover:bg-emerald-400/15">
                                   Selesai
+                                </button>
+                              </form>
+                            )}
+                            {isManager && (
+                              <form action={toggleKisOneDayActiveAction}>
+                                <input type="hidden" name="id" value={r.id} />
+                                <button
+                                  type="submit"
+                                  className={cn(
+                                    "grid h-7 w-7 place-items-center border transition",
+                                    r.active
+                                      ? "border-white/10 text-emerald-300 hover:border-amber-400/50 hover:text-amber-300"
+                                      : "border-red/35 bg-red/10 text-red-2 hover:border-emerald-400/50 hover:text-emerald-300"
+                                  )}
+                                  title={r.active ? "Nonaktifkan KIS" : "Aktifkan KIS"}
+                                >
+                                  <Power className="h-3.5 w-3.5" />
                                 </button>
                               </form>
                             )}
@@ -1022,6 +1067,82 @@ export function KisOneDayWorkspace({
                   </span>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* Laporan Event Per Hari & Ekspor PDF / Excel */}
+          <div className="admin-card overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 px-6 py-4">
+              <div>
+                <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-white/60">
+                  Laporan Kehadiran &amp; Scan Event Per Hari
+                </p>
+                <p className="mt-0.5 text-[11.5px] text-white/40">
+                  Rekap jumlah peserta terdaftar, sudah scan, belum scan, dan scan ditolak untuk setiap hari pelaksanaan event.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={`/admin/export/gate-checkin?format=pdf${eventFilter ? `&eventId=${eventFilter}` : ""}`}
+                  className="btn btn-outline !px-3.5 !py-2 text-[10.5px]"
+                >
+                  <Download className="h-3.5 w-3.5" /> PDF Scan
+                </a>
+                <a
+                  href={`/admin/export/gate-checkin?format=excel${eventFilter ? `&eventId=${eventFilter}` : ""}`}
+                  className="btn btn-outline !px-3.5 !py-2 text-[10.5px]"
+                >
+                  <Download className="h-3.5 w-3.5" /> Excel Scan
+                </a>
+              </div>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[780px] text-left">
+                <thead>
+                  <tr className="border-b border-white/8 bg-white/[0.02]">
+                    {["Event", "Hari Pelaksanaan", "Terdaftar", "Sudah Scan", "Belum Scan", "Scan Ditolak", "Ekspor"].map((h) => (
+                      <th key={h} className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/6">
+                  {dayReports.map((dr) => (
+                    <tr key={`${dr.eventId}-${dr.dayNumber}`} className="hover:bg-white/[0.015]">
+                      <td className="px-4 py-3 text-[12px] font-600 text-white/85">{dr.eventName}</td>
+                      <td className="px-4 py-3 text-[12px] text-sky-300">{dr.dayLabel}</td>
+                      <td className="px-4 py-3 text-[12px] font-600 text-white">{dr.registeredCount}</td>
+                      <td className="px-4 py-3 text-[12px] font-600 text-emerald-300">{dr.scannedCount}</td>
+                      <td className="px-4 py-3 text-[12px] font-600 text-amber-300">{dr.notScannedCount}</td>
+                      <td className="px-4 py-3 text-[12px] font-600 text-red-2">{dr.rejectedCount}</td>
+                      <td className="px-4 py-3">
+                        <div className="flex gap-1.5">
+                          <a
+                            href={`/admin/export/gate-checkin?format=pdf&eventId=${dr.eventId}&dayNumber=${dr.dayNumber}`}
+                            className="border border-white/12 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70 hover:border-white/30 hover:text-white"
+                          >
+                            PDF
+                          </a>
+                          <a
+                            href={`/admin/export/gate-checkin?format=excel&eventId=${dr.eventId}&dayNumber=${dr.dayNumber}`}
+                            className="border border-white/12 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70 hover:border-white/30 hover:text-white"
+                          >
+                            Excel
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  {dayReports.length === 0 && (
+                    <tr>
+                      <td colSpan={7} className="px-4 py-8 text-center text-[12px] text-white/40">
+                        Belum ada data event aktif.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
           </div>
 

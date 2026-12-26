@@ -29,15 +29,17 @@ export default async function PrintKisOneDayPage({
 
   const { id } = await params;
   const sp = await searchParams;
-  const [record, settings] = await Promise.all([
+
+  const [settings, record] = await Promise.all([
+    getSettings(),
     prisma.kisOneDay.findUnique({
       where: { id },
       include: {
         registeredBy: { select: { name: true } },
         approvedBy: { select: { name: true } },
+        passes: { orderBy: { dayNumber: "asc" } },
       },
     }),
-    getSettings(),
   ]);
 
   if (!record || !record.registrationNumber) notFound();
@@ -46,39 +48,71 @@ export default async function PrintKisOneDayPage({
   }
 
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://imibanten.brfx.my.id";
-  const verifyUrl = `${site}/verifikasi/oneday/${record.verifyToken}`;
-  const qrSvg = await QRCode.toString(verifyUrl, {
-    type: "svg",
-    margin: 1,
-    errorCorrectionLevel: "M",
-    color: { dark: "#0a1440", light: "#ffffff" },
-  });
-
-  const cardSize = settings.kis_oneday_card_size === "idcard" ? "idcard" : "id1";
+  const cardSize: "idcard" | "id1" = settings.kis_oneday_card_size === "idcard" ? "idcard" : "id1";
   const orgName = settings.kis_oneday_org_name || "IMI Provinsi Banten";
+
+  const makeQr = (token: string) =>
+    QRCode.toString(`${site}/verifikasi/oneday/${token}`, {
+      type: "svg",
+      margin: 1,
+      errorCorrectionLevel: "M",
+      color: { dark: "#0a1440", light: "#ffffff" },
+    });
+
+  const cards =
+    record.passes.length > 0
+      ? await Promise.all(
+          record.passes.map(async (p) => ({
+            id: `${record.id}-h${p.dayNumber}`,
+            registrationNumber: p.passNumber,
+            fullName: record.fullName,
+            nik: record.nik,
+            institution: record.institution,
+            purpose: record.purpose,
+            eventName: record.eventName,
+            eventDate: record.eventDate.toISOString(),
+            eventLocation: record.eventLocation,
+            issuedAt: (record.issuedAt ?? record.createdAt).toISOString(),
+            officerName: record.approvedBy?.name ?? record.registeredBy.name,
+            orgName,
+            photoUrl: record.photoUrl,
+            qrSvg: await makeQr(p.verifyToken),
+            status: record.status,
+            printCount: record.printCount,
+            cardSize,
+            dayNumber: p.dayNumber,
+            dayDate: p.passDate.toISOString(),
+          }))
+        )
+      : [
+          {
+            id: record.id,
+            registrationNumber: record.registrationNumber,
+            fullName: record.fullName,
+            nik: record.nik,
+            institution: record.institution,
+            purpose: record.purpose,
+            eventName: record.eventName,
+            eventDate: record.eventDate.toISOString(),
+            eventLocation: record.eventLocation,
+            issuedAt: (record.issuedAt ?? record.createdAt).toISOString(),
+            officerName: record.approvedBy?.name ?? record.registeredBy.name,
+            orgName,
+            photoUrl: record.photoUrl,
+            qrSvg: await makeQr(record.verifyToken),
+            status: record.status,
+            printCount: record.printCount,
+            cardSize,
+            dayNumber: 1,
+            dayDate: record.eventDate.toISOString(),
+          },
+        ];
 
   return (
     <KisOneDayPrintStudio
+      recordId={record.id}
       justIssued={sp.issued === "1"}
-      card={{
-        id: record.id,
-        registrationNumber: record.registrationNumber,
-        fullName: record.fullName,
-        nik: record.nik,
-        institution: record.institution,
-        purpose: record.purpose,
-        eventName: record.eventName,
-        eventDate: record.eventDate.toISOString(),
-        eventLocation: record.eventLocation,
-        issuedAt: (record.issuedAt ?? record.createdAt).toISOString(),
-        officerName: record.approvedBy?.name ?? record.registeredBy.name,
-        orgName,
-        photoUrl: record.photoUrl,
-        qrSvg,
-        status: record.status,
-        printCount: record.printCount,
-        cardSize,
-      }}
+      cards={cards}
     />
   );
 }

@@ -17,22 +17,53 @@ export default async function VerifyOneDayPage({
   params: Promise<{ token: string }>;
 }) {
   const { token } = await params;
-  const record = await prisma.kisOneDay.findUnique({
+  const pass = await prisma.kisOneDayPass.findUnique({
     where: { verifyToken: token },
-    select: {
-      registrationNumber: true,
-      fullName: true,
-      institution: true,
-      purpose: true,
-      eventName: true,
-      eventDate: true,
-      eventLocation: true,
-      status: true,
-      issuedAt: true,
+    include: {
+      kisOneDay: {
+        select: {
+          registrationNumber: true,
+          fullName: true,
+          institution: true,
+          purpose: true,
+          eventName: true,
+          eventDate: true,
+          eventLocation: true,
+          status: true,
+          active: true,
+          issuedAt: true,
+        },
+      },
     },
   });
 
-  const valid = Boolean(record && record.registrationNumber && (record.status === "disetujui" || record.status === "selesai"));
+  const record =
+    pass?.kisOneDay ??
+    (await prisma.kisOneDay.findUnique({
+      where: { verifyToken: token },
+      select: {
+        registrationNumber: true,
+        fullName: true,
+        institution: true,
+        purpose: true,
+        eventName: true,
+        eventDate: true,
+        eventLocation: true,
+        status: true,
+        active: true,
+        issuedAt: true,
+      },
+    }));
+
+  const valid = Boolean(
+    record &&
+      record.active &&
+      (pass ? pass.active : true) &&
+      record.registrationNumber &&
+      (record.status === "disetujui" || record.status === "selesai")
+  );
+  const displayRegNo = pass?.passNumber ?? record?.registrationNumber;
+  const displayDay = pass ? `Hari ke-${pass.dayNumber}` : null;
 
   return (
     <section className="min-h-[70vh] bg-ink py-16 text-white">
@@ -58,8 +89,14 @@ export default async function VerifyOneDayPage({
             <dl className="mt-6 space-y-3 border-t border-white/10 pt-5 text-[13px]">
               <div className="flex justify-between gap-4">
                 <dt className="text-white/45">No. Registrasi</dt>
-                <dd className="font-mono font-700 text-sky-300">{record.registrationNumber ?? "—"}</dd>
+                <dd className="font-mono font-700 text-sky-300">{displayRegNo ?? "—"}</dd>
               </div>
+              {displayDay && (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-white/45">Hari Pelaksanaan</dt>
+                  <dd className="font-700 text-amber-300">{displayDay}</dd>
+                </div>
+              )}
               <div className="flex justify-between gap-4">
                 <dt className="text-white/45">Nama Pemegang</dt>
                 <dd className="font-600 text-white">{record.fullName}</dd>

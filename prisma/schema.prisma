@@ -381,6 +381,7 @@ model KisOneDay {
   notes              String?
   photoUrl           String?
   status             String             @default("draft") // draft | disetujui | selesai | dibatalkan
+  active             Boolean            @default(true)
   registeredById     String
   approvedById       String?
   approvedAt         DateTime?
@@ -395,12 +396,33 @@ model KisOneDay {
   statusHistories    KisStatusHistory[]
   printHistories     KisPrintHistory[]
   checkins           KisCheckin[]
+  passes             KisOneDayPass[]
 
   @@index([nik])
   @@index([status])
   @@index([eventId])
   @@index([registeredById])
   @@index([createdAt])
+}
+
+model KisOneDayPass {
+  id           String       @id @default(cuid())
+  kisOneDayId  String
+  dayNumber    Int
+  passDate     DateTime
+  passNumber   String       @unique
+  verifyToken  String       @unique
+  active       Boolean      @default(true)
+  printedAt    DateTime?
+  printCount   Int          @default(0)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  kisOneDay    KisOneDay    @relation(fields: [kisOneDayId], references: [id], onDelete: Cascade)
+  checkins     KisCheckin[]
+
+  @@unique([kisOneDayId, dayNumber])
+  @@index([kisOneDayId])
+  @@index([dayNumber])
 }
 
 model KisStatusHistory {
@@ -434,26 +456,31 @@ model KisPrintHistory {
 }
 
 model KisCheckin {
-  id                 String     @id @default(cuid())
+  id                 String         @id @default(cuid())
   kisOneDayId        String?
+  passId             String?
+  dayNumber          Int?
   eventId            String?
   eventName          String
   scannerUserId      String
   scannerName        String
   registrationNumber String
   participantName    String
-  checkinTime        DateTime   @default(now())
-  checkinStatus      String     // valid | ditolak | sudah-checkin
+  checkinTime        DateTime       @default(now())
+  checkinStatus      String         // valid | ditolak | sudah-checkin
   reason             String?
-  uniqueCheckinKey   String?    @unique
-  createdAt          DateTime   @default(now())
-  updatedAt          DateTime   @updatedAt
-  kisOneDay          KisOneDay? @relation(fields: [kisOneDayId], references: [id], onDelete: Cascade)
-  event              Event?     @relation(fields: [eventId], references: [id], onDelete: SetNull)
-  scannerUser        User       @relation(fields: [scannerUserId], references: [id])
+  uniqueCheckinKey   String?        @unique
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  kisOneDay          KisOneDay?     @relation(fields: [kisOneDayId], references: [id], onDelete: Cascade)
+  pass               KisOneDayPass? @relation(fields: [passId], references: [id], onDelete: SetNull)
+  event              Event?         @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  scannerUser        User           @relation(fields: [scannerUserId], references: [id])
 
   @@index([kisOneDayId])
+  @@index([passId])
   @@index([eventId])
+  @@index([dayNumber])
   @@index([scannerUserId])
   @@index([checkinStatus])
   @@index([checkinTime])

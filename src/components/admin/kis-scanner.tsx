@@ -15,7 +15,12 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type ScanEventOption = { id: string; title: string };
+export type ScanEventOption = {
+  id: string;
+  title: string;
+  days: { dayNumber: number; label: string }[];
+  registeredCount: number;
+};
 
 export type ScanLogRow = {
   id: string;
@@ -24,7 +29,9 @@ export type ScanLogRow = {
   officerUsername: string;
   kisNumber: string;
   participantName: string;
+  eventId?: string | null;
   eventName: string;
+  dayNumber?: number | null;
   result: string; // valid | sudah-diperiksa | sudah-checkin | ditolak
   notes: string | null;
   scannedAt: string;
@@ -99,25 +106,27 @@ function fmtTime(iso: string) {
 }
 
 const RESULT_BADGE: Record<string, { label: string; cls: string }> = {
-  valid: { label: "VALID - DIIZINKAN MASUK", cls: "border-emerald-400/40 bg-emerald-400/15 text-emerald-300" },
+  valid: { label: "IZIN MASUK VALID", cls: "border-emerald-400/40 bg-emerald-400/15 text-emerald-300" },
   "sudah-diperiksa": { label: "SUDAH DIPERIKSA", cls: "border-amber-400/40 bg-amber-400/15 text-amber-300" },
-  "sudah-checkin": { label: "SUDAH CHECK-IN", cls: "border-amber-400/40 bg-amber-400/15 text-amber-300" },
+  "sudah-checkin": { label: "KARTU SUDAH DIGUNAKAN", cls: "border-amber-400/40 bg-amber-400/15 text-amber-300" },
   ditolak: { label: "DITOLAK", cls: "border-red/40 bg-red/15 text-red-2" },
 };
 
 function isOneDayQr(raw: string): boolean {
   const t = raw.trim();
-  return /\/verifikasi\/oneday\//i.test(t) || /^KIS-BTN-\d{4}-OD-/i.test(t) || /^KIS-\d{8}-\d+$/i.test(t);
+  return /\/verifikasi\/oneday\//i.test(t) || /^KIS-BTN-\d{4}-OD-/i.test(t) || /^KIS-\d{8}-\d+/i.test(t);
 }
 
 export function KisScanner({
   events,
+  initialLogs = [],
 }: {
   events: ScanEventOption[];
   initialLogs?: ScanLogRow[];
   isSuperAdmin?: boolean;
 }) {
   const [eventId, setEventId] = useState<string>(events[0]?.id ?? "");
+  const [dayNumber, setDayNumber] = useState<number>(1);
   const [customEvent, setCustomEvent] = useState<string>("");
   const [facing, setFacing] = useState<"environment" | "user">("environment");
   const [manualCode, setManualCode] = useState<string>("");
@@ -125,6 +134,7 @@ export function KisScanner({
   const [busy, setBusy] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<UnifiedResult | null>(null);
+  const [logs, setLogs] = useState<ScanLogRow[]>(initialLogs);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -133,10 +143,16 @@ export function KisScanner({
   const lastScannedRef = useRef<{ value: string; at: number }>({ value: "", at: 0 });
   const busyRef = useRef(false);
 
-  const selectedEventTitle =
-    eventId === "__custom__"
-      ? customEvent.trim()
-      : events.find((e) => e.id === eventId)?.title ?? "";
+  const activeEvent = events.find((e) => e.id === eventId);
+  const selectedEventTitle = eventId === "__custom__" ? customEvent.trim() : activeEvent?.title ?? "";
+  const availableDays =
+    eventId === "__custom__" || !activeEvent || activeEvent.days.length === 0
+      ? [
+          { dayNumber: 1, label: "Hari ke-1" },
+          { dayNumber: 2, label: "Hari ke-2" },
+          { dayNumber: 3, label: "Hari ke-3" },
+        ]
+      : activeEvent.days;
 
   const stopCamera = useCallback(() => {
     if (rafRef.current != null) {
@@ -175,6 +191,7 @@ export function KisScanner({
               qrValue: value,
               eventId: eventId === "__custom__" ? "" : eventId,
               eventName: selectedEventTitle,
+              dayNumber,
             }),
           });
           const data = await res.json();
@@ -193,7 +210,7 @@ export function KisScanner({
             participant: p
               ? {
                   name: p.fullName,
-                  number: p.registrationNumber ?? c.registrationNumber,
+                  number: c.registrationNumber ?? p.registrationNumber,
                   subtitle: p.purpose,
                   extra: p.institution,
                   photo: p.photoUrl,
@@ -201,6 +218,23 @@ export function KisScanner({
               : null,
           };
           setLastResult(unified);
+          setLogs((prev) => [
+            {
+              id: c.id,
+              source: "oneday",
+              officerName: c.scannerName,
+              officerUsername: "",
+              kisNumber: c.registrationNumber,
+              participantName: c.participantName,
+              eventId: c.eventId,
+              eventName: c.eventName,
+              dayNumber: c.dayNumber ?? dayNumber,
+              result: c.checkinStatus,
+              notes: c.reason,
+              scannedAt: c.checkinTime,
+            },
+            ...prev,
+          ]);
           playTone(c.checkinStatus);
         } else {
           const res = await fetch("/api/kis/scan", {
@@ -248,7 +282,7 @@ export function KisScanner({
         setBusy(false);
       }
     },
-    [eventId, customEvent, selectedEventTitle, stopCamera]
+    [eventId, customEvent, selectedEventTitle, dayNumber, stopCamera]
   );
 
   const tick = useCallback(() => {
@@ -309,33 +343,109 @@ export function KisScanner({
     [facing, stopCamera, tick]
   );
 
+  const eventLogs = logs.filter((l) => {
+    const matchEv = eventId && eventId !== "__custom__" ? l.eventId === eventId || l.eventName === selectedEventTitle : true;
+    const matchDay = l.source === "oneday" ? (l.dayNumber ?? 1) === dayNumber : true;
+    return matchEv && matchDay;
+  });
+  const registeredTotal = activeEvent?.registeredCount ?? 0;
+  const enteredCount = eventLogs.filter((l) => l.source === "oneday" && l.result === "valid").length;
+  const notEnteredCount = Math.max(0, registeredTotal - enteredCount);
+  const validScanCount = eventLogs.filter((l) => l.result === "valid").length;
+  const rejectedScanCount = eventLogs.filter((l) => l.result === "ditolak").length;
+
   return (
     <div className="space-y-6">
+      {/* Ringkasan Statistik Event & Hari Aktif */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="admin-card p-4">
+          <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/40">
+            Hari Pelaksanaan
+          </p>
+          <p className="mt-1.5 font-[family-name:var(--font-display)] text-[22px] font-800 leading-none text-red">
+            Hari ke-{dayNumber}
+          </p>
+          <p className="mt-1 truncate text-[11px] text-white/55">{selectedEventTitle || "Pilih event"}</p>
+        </div>
+        <div className="admin-card p-4">
+          <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/40">
+            Peserta Terdaftar
+          </p>
+          <p className="mt-1.5 font-[family-name:var(--font-display)] text-[24px] font-800 leading-none text-white">
+            {registeredTotal}
+          </p>
+        </div>
+        <div className="admin-card p-4">
+          <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-emerald-300/75">
+            Sudah Masuk
+          </p>
+          <p className="mt-1.5 font-[family-name:var(--font-display)] text-[24px] font-800 leading-none text-emerald-300">
+            {enteredCount}
+          </p>
+        </div>
+        <div className="admin-card p-4">
+          <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-amber-300/75">
+            Belum Masuk
+          </p>
+          <p className="mt-1.5 font-[family-name:var(--font-display)] text-[24px] font-800 leading-none text-amber-300">
+            {notEnteredCount}
+          </p>
+        </div>
+        <div className="admin-card p-4">
+          <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-red-2/80">
+            Scan Valid / Ditolak
+          </p>
+          <p className="mt-1.5 font-[family-name:var(--font-display)] text-[24px] font-800 leading-none text-white">
+            <span className="text-emerald-300">{validScanCount}</span>
+            <span className="mx-1.5 text-white/25">/</span>
+            <span className="text-red-2">{rejectedScanCount}</span>
+          </p>
+        </div>
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="admin-card space-y-5 p-6">
-          <div>
-            <label htmlFor="eventSelect" className="admin-label">Event / Kejuaraan Aktif</label>
-            <select
-              id="eventSelect"
-              value={eventId}
-              onChange={(e) => setEventId(e.target.value)}
-              className="admin-input mt-1.5"
-            >
-              {events.map((ev) => (
-                <option key={ev.id} value={ev.id}>{ev.title}</option>
-              ))}
-              <option value="__custom__">+ Tulis nama event secara manual…</option>
-            </select>
-            {eventId === "__custom__" && (
-              <input
-                type="text"
-                value={customEvent}
-                onChange={(e) => setCustomEvent(e.target.value)}
-                placeholder="Contoh: Kejurda Balap Motor Banten Seri 1"
-                className="admin-input mt-2"
-              />
-            )}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="eventSelect" className="admin-label">Event / Kejuaraan Aktif</label>
+              <select
+                id="eventSelect"
+                value={eventId}
+                onChange={(e) => {
+                  setEventId(e.target.value);
+                  setDayNumber(1);
+                }}
+                className="admin-input mt-1.5"
+              >
+                {events.map((ev) => (
+                  <option key={ev.id} value={ev.id}>{ev.title}</option>
+                ))}
+                <option value="__custom__">+ Tulis nama event secara manual…</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="daySelect" className="admin-label">Hari Pelaksanaan</label>
+              <select
+                id="daySelect"
+                value={dayNumber}
+                onChange={(e) => setDayNumber(Number(e.target.value) || 1)}
+                className="admin-input mt-1.5"
+              >
+                {availableDays.map((d) => (
+                  <option key={d.dayNumber} value={d.dayNumber}>{d.label}</option>
+                ))}
+              </select>
+            </div>
           </div>
+          {eventId === "__custom__" && (
+            <input
+              type="text"
+              value={customEvent}
+              onChange={(e) => setCustomEvent(e.target.value)}
+              placeholder="Contoh: Kejurda Balap Motor Banten Seri 1"
+              className="admin-input"
+            />
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             {scanning ? (
@@ -509,6 +619,62 @@ export function KisScanner({
               </div>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Tabel Riwayat Scan */}
+      <div className="admin-card overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 px-5 py-4">
+          <div>
+            <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-white/55">
+              Riwayat Scan · {selectedEventTitle || "Semua Event"} (Hari ke-{dayNumber})
+            </p>
+            <p className="mt-0.5 text-[11px] text-white/35">
+              Menampilkan {eventLogs.length} aktivitas pemindaian.
+            </p>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[780px] text-left">
+            <thead>
+              <tr className="border-b border-white/8 bg-white/[0.02]">
+                {["No.", "Nama Peserta", "No. KIS", "Hari", "Jam Scan", "Petugas", "Status"].map((h) => (
+                  <th key={h} className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/6">
+              {eventLogs.slice(0, 50).map((row, idx) => {
+                const b = RESULT_BADGE[row.result] ?? { label: row.result, cls: "border-white/20 text-white/60" };
+                return (
+                  <tr key={`${row.source}-${row.id}`} className="hover:bg-white/[0.015]">
+                    <td className="px-4 py-3 text-[11.5px] text-white/45">{idx + 1}</td>
+                    <td className="px-4 py-3 text-[12px] font-600 text-white/90">{row.participantName}</td>
+                    <td className="px-4 py-3 font-mono text-[11.5px] text-sky-300">{row.kisNumber}</td>
+                    <td className="px-4 py-3 text-[11.5px] text-white/70">
+                      {row.source === "oneday" ? `Hari ke-${row.dayNumber ?? 1}` : "Tahunan"}
+                    </td>
+                    <td className="px-4 py-3 text-[11.5px] text-white/55">{fmtTime(row.scannedAt)}</td>
+                    <td className="px-4 py-3 text-[12px] text-white/75">{row.officerName}</td>
+                    <td className="px-4 py-3">
+                      <span className={cn("inline-flex border px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9.5px] font-700 uppercase tracking-[0.12em]", b.cls)}>
+                        {b.label}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+              {eventLogs.length === 0 && (
+                <tr>
+                  <td colSpan={7} className="px-4 py-8 text-center text-[12px] text-white/40">
+                    Belum ada riwayat scan untuk event dan hari ini.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
