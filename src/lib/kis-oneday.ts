@@ -1,5 +1,3 @@
-import crypto from "node:crypto";
-
 export type EventDayInfo = {
   dayNumber: number;
   date: Date;
@@ -60,8 +58,4 @@ export function getEventDays(startAt: Date | string, endAt?: Date | string | nul
     });
   }
   return days;
-}
-
-export function makeOneDayVerifyToken(): string {
-  return crypto.randomBytes(18).toString("base64url");
 }

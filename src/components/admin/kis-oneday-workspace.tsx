@@ -31,6 +31,7 @@ import {
 import { cn } from "@/lib/utils";
 import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 import { BLOOD_TYPES, GENDERS, KIS_CATEGORIES } from "@/lib/kis";
+import { getEventDays } from "@/lib/kis-oneday";
 import { CITIES } from "@/lib/site";
 
 export type OneDayEventItem = {
@@ -194,6 +195,10 @@ export function KisOneDayWorkspace({
   const [eventName, setEventName] = useState<string>(events[0]?.title ?? "");
   const [eventLocation, setEventLocation] = useState<string>(events[0]?.location ?? "");
   const [eventDate, setEventDate] = useState<string>(events[0] ? toInputDate(events[0].startAt) : toInputDate(new Date().toISOString()));
+  const [selectedDay, setSelectedDay] = useState<string>(() => {
+    if (!events[0]) return "1";
+    return getEventDays(events[0].startAt, events[0].endAt).length > 1 ? "all" : "1";
+  });
   const [nikValue, setNikValue] = useState<string>("");
   const [nikMatches, setNikMatches] = useState<{ id: string; registrationNumber: string | null; fullName: string; eventName: string; status: string }[]>([]);
   const [confirmDup, setConfirmDup] = useState(false);
@@ -228,6 +233,7 @@ export function KisOneDayWorkspace({
     if (id === "__manual__") {
       setEventName("");
       setEventLocation("");
+      setSelectedDay("1");
       return;
     }
     const found = events.find((e) => e.id === id);
@@ -235,8 +241,16 @@ export function KisOneDayWorkspace({
       setEventName(found.title);
       setEventLocation(found.location);
       setEventDate(toInputDate(found.startAt));
+      const days = getEventDays(found.startAt, found.endAt);
+      setSelectedDay(days.length > 1 ? "all" : "1");
     }
   };
+
+  const selectedEventObj = events.find((e) => e.id === selectedEventId);
+  const selectedEventDays =
+    selectedEventId !== "__manual__" && selectedEventObj
+      ? getEventDays(selectedEventObj.startAt, selectedEventObj.endAt)
+      : [];
 
   const filteredRecords = useMemo(() => {
     return records.filter((r) => {
@@ -631,6 +645,38 @@ export function KisOneDayWorkspace({
                 className="admin-input mt-1"
                 placeholder="Sirkuit / Kota"
               />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label htmlFor="selectedDay" className="admin-label">Hari Pelaksanaan (Hari ke-berapa) *</label>
+              <select
+                id="selectedDay"
+                name="selectedDay"
+                value={selectedDay}
+                onChange={(e) => setSelectedDay(e.target.value)}
+                className="admin-input mt-1"
+              >
+                {selectedEventDays.length > 1 ? (
+                  <>
+                    <option value="all">Semua Hari (Hari ke-1 s.d. Hari ke-{selectedEventDays.length})</option>
+                    {selectedEventDays.map((d) => (
+                      <option key={d.dayNumber} value={String(d.dayNumber)}>
+                        {d.label}
+                      </option>
+                    ))}
+                  </>
+                ) : selectedEventDays.length === 1 ? (
+                  <option value="1">{selectedEventDays[0].label}</option>
+                ) : (
+                  <>
+                    <option value="1">Hari ke-1</option>
+                    <option value="2">Hari ke-2</option>
+                    <option value="3">Hari ke-3</option>
+                    <option value="4">Hari ke-4</option>
+                    <option value="5">Hari ke-5</option>
+                  </>
+                )}
+              </select>
             </div>
 
             <div>

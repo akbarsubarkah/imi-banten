@@ -10,14 +10,15 @@ import { can } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
 import { saveUpload as saveUploadFile } from "@/lib/upload";
 import { getKisActiveYear, kisTypeCode } from "@/lib/kis";
-import { getEventDays, makeOneDayVerifyToken } from "@/lib/kis-oneday";
+import { getEventDays } from "@/lib/kis-oneday";
 
 async function createPassesInTx(
   tx: Prisma.TransactionClient,
   kisOneDayId: string,
   regNo: string,
   eventId: string | null,
-  fallbackDate: Date
+  fallbackDate: Date,
+  selectedDay = "all"
 ) {
   let startAt = fallbackDate;
   let endAt: Date | null = null;
@@ -31,23 +32,43 @@ async function createPassesInTx(
       endAt = ev.endAt;
     }
   }
-  const days = getEventDays(startAt, endAt);
+  const eventDays = getEventDays(startAt, endAt);
+  let targetDays = eventDays;
+
+  if (selectedDay !== "all") {
+    const dayNum = Math.max(1, Number(selectedDay) || 1);
+    const found = eventDays.find((d) => d.dayNumber === dayNum);
+    if (found) {
+      targetDays = [found];
+    } else {
+      const base = eventDays[0]?.date ?? fallbackDate;
+      targetDays = [
+        {
+          dayNumber: dayNum,
+          date: new Date(base.getTime() + (dayNum - 1) * 24 * 60 * 60 * 1000),
+          ymd: "",
+          label: `Hari ke-${dayNum}`,
+        },
+      ];
+    }
+  }
+
   const existing = await tx.kisOneDayPass.findMany({
     where: { kisOneDayId },
     select: { dayNumber: true },
   });
   const existingSet = new Set(existing.map((e) => e.dayNumber));
 
-  for (const d of days) {
+  for (const d of targetDays) {
     if (existingSet.has(d.dayNumber)) continue;
-    const passNumber = days.length > 1 ? `${regNo}-H${d.dayNumber}` : regNo;
+    const passNumber = eventDays.length > 1 || d.dayNumber > 1 ? `${regNo}-H${d.dayNumber}` : regNo;
     await tx.kisOneDayPass.create({
       data: {
         kisOneDayId,
         dayNumber: d.dayNumber,
         passDate: d.date,
         passNumber,
-        verifyToken: makeOneDayVerifyToken(),
+        verifyToken: randomBytes(18).toString("base64url"),
         active: true,
       },
     });
@@ -122,6 +143,7 @@ export async function createOrIssueKisOneDayAction(
   const eventNameRaw = String(formData.get("eventName") ?? "").trim();
   const eventLocationRaw = String(formData.get("eventLocation") ?? "").trim();
   const notes = String(formData.get("notes") ?? "").trim() || null;
+  const selectedDay = String(formData.get("selectedDay") ?? "all").trim() || "all";
 
   const errors: Record<string, string> = {};
   if (fullName.length < 2) errors.fullName = "Nama lengkap wajib diisi.";
@@ -232,7 +254,7 @@ export async function createOrIssueKisOneDayAction(
         });
 
         if (approveNow && regNo) {
-          await createPassesInTx(tx, row.id, regNo, eventId, eventDate);
+          await createPassesInTx(tx, row.id, regNo, eventId, eventDate, selectedDay);
         }
 
         await tx.kisStatusHistory.create({
