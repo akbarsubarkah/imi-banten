@@ -5,7 +5,7 @@ export function Logo({ className, compact = false }: { className?: string; compa
   return (
     <Link href="/" aria-label="IMI Banten — beranda" className={cn("group flex items-center gap-3", className)}>
       <img
-        src="/brand/imi-banten-badak.png"
+        src="/brand/imi-banten.png"
         alt="Logo IMI Banten"
         className="h-11 w-11 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
       />

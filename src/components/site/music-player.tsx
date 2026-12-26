@@ -292,7 +292,7 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
 
           <div className="relative z-10 flex max-w-lg flex-col items-center">
             <img
-              src="/brand/imi-banten-badak.png"
+              src="/brand/imi-banten.png"
               alt="Logo IMI Provinsi Banten"
               className="h-24 w-auto object-contain drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)] sm:h-28"
             />
