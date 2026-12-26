@@ -161,7 +161,7 @@ export function StaffStructure({ staff }: { staff: StaffMemberItem[] }) {
         {/* I. Badan Pembina */}
         {(active === "semua" || active === "pembina") && pembina.length > 0 && (
           <div>
-            {renderSectionHeader("I. Badan Pembina", `${pembina.length} Unsur`)}
+            {renderSectionHeader("Badan Pembina", `${pembina.length} Unsur`)}
             {renderGrid(pembina)}
           </div>
         )}
@@ -169,7 +169,7 @@ export function StaffStructure({ staff }: { staff: StaffMemberItem[] }) {
         {/* II. Badan Penasehat */}
         {(active === "semua" || active === "penasihat") && penasehat.length > 0 && (
           <div>
-            {renderSectionHeader("II. Badan Penasehat", `${penasehat.length} Anggota`)}
+            {renderSectionHeader("Badan Penasehat", `${penasehat.length} Anggota`)}
             {renderGrid(penasehat)}
           </div>
         )}
@@ -177,7 +177,7 @@ export function StaffStructure({ staff }: { staff: StaffMemberItem[] }) {
         {/* III. Pengurus Provinsi */}
         {(active === "semua" || active === "pengurus") && totalProvinsi > 0 && (
           <div>
-            {renderSectionHeader("III. Pengurus Provinsi", `${totalProvinsi} Posisi`)}
+            {renderSectionHeader("Pengurus Provinsi", `${totalProvinsi} Posisi`)}
 
             <div className="mt-6 space-y-10">
               {pimpinan.length > 0 && (
@@ -234,7 +234,7 @@ export function StaffStructure({ staff }: { staff: StaffMemberItem[] }) {
         {/* IV. Pengurus 8 Kota / Kabupaten */}
         {(active === "semua" || active === "pengcab") && (
           <div>
-            {renderSectionHeader("IV. Pengurus 8 Kota / Kabupaten", `${pengcab.length} Pengcab`)}
+            {renderSectionHeader("Pengurus 8 Kota / Kabupaten", `${pengcab.length} Pengcab`)}
             {pengcab.length > 0 ? (
               renderGrid(pengcab, "sm:grid-cols-2 lg:grid-cols-4")
             ) : (
