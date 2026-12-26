@@ -59,8 +59,8 @@ export default async function PrintMassalKisOneDayPage({
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://imibanten.brfx.my.id";
   const orgName = settings.kis_oneday_org_name || "IMI Provinsi Banten";
 
-  const makeQr = (token: string) =>
-    QRCode.toString(`${site}/verifikasi/oneday/${token}`, {
+  const makeQr = (token: string, dayNumber: number) =>
+    QRCode.toString(`${site}/verifikasi/oneday/${token}?day=${dayNumber}`, {
       type: "svg",
       margin: 1,
       errorCorrectionLevel: "M",
@@ -91,7 +91,7 @@ export default async function PrintMassalKisOneDayPage({
           officerName: r.approvedBy?.name ?? r.registeredBy.name,
           orgName,
           photoUrl: r.photoUrl,
-          qrSvg: await makeQr(p.verifyToken),
+          qrSvg: await makeQr(p.verifyToken, p.dayNumber),
           status: r.status,
           printCount: r.printCount,
           dayNumber: p.dayNumber,
@@ -119,7 +119,7 @@ export default async function PrintMassalKisOneDayPage({
         officerName: r.approvedBy?.name ?? r.registeredBy.name,
         orgName,
         photoUrl: r.photoUrl,
-        qrSvg: await makeQr(r.verifyToken),
+        qrSvg: await makeQr(r.verifyToken, 1),
         status: r.status,
         printCount: r.printCount,
         dayNumber: 1,

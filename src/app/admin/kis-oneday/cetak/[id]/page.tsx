@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import QRCode from "qrcode";
@@ -5,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { getSettings } from "@/lib/site";
+import { getEventDays } from "@/lib/kis-oneday";
 import { KisOneDayPrintStudio } from "@/components/admin/kis-oneday-print";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +32,7 @@ export default async function PrintKisOneDayPage({
   const { id } = await params;
   const sp = await searchParams;
 
-  const [settings, record] = await Promise.all([
+  const [settings, initialRecord] = await Promise.all([
     getSettings(),
     prisma.kisOneDay.findUnique({
       where: { id },
@@ -38,21 +40,56 @@ export default async function PrintKisOneDayPage({
         registeredBy: { select: { name: true } },
         approvedBy: { select: { name: true } },
         passes: { orderBy: { dayNumber: "asc" } },
+        event: { select: { startAt: true, endAt: true } },
       },
     }),
   ]);
 
+  let record = initialRecord;
   if (!record || !record.registrationNumber) notFound();
   if (!isManager && record.registeredById !== user.id) {
     redirect("/admin/kis-oneday?denied=1");
+  }
+
+  // Jika peserta lama belum punya pass per-hari padahal event multi-hari, buatkan otomatis
+  if (record.passes.length === 0) {
+    const startAt = record.event?.startAt ?? record.eventDate;
+    const endAt = record.event?.endAt ?? null;
+    const eventDays = getEventDays(startAt, endAt);
+    if (eventDays.length > 0) {
+      for (const d of eventDays) {
+        const passNumber = eventDays.length > 1 ? `${record.registrationNumber}-H${d.dayNumber}` : record.registrationNumber;
+        await prisma.kisOneDayPass.upsert({
+          where: { kisOneDayId_dayNumber: { kisOneDayId: record.id, dayNumber: d.dayNumber } },
+          update: {},
+          create: {
+            kisOneDayId: record.id,
+            dayNumber: d.dayNumber,
+            passDate: d.date,
+            passNumber,
+            verifyToken: randomBytes(18).toString("base64url"),
+            active: record.active,
+          },
+        });
+      }
+      record = (await prisma.kisOneDay.findUnique({
+        where: { id },
+        include: {
+          registeredBy: { select: { name: true } },
+          approvedBy: { select: { name: true } },
+          passes: { orderBy: { dayNumber: "asc" } },
+          event: { select: { startAt: true, endAt: true } },
+        },
+      }))!;
+    }
   }
 
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://imibanten.brfx.my.id";
   const cardSize: "idcard" | "id1" = settings.kis_oneday_card_size === "idcard" ? "idcard" : "id1";
   const orgName = settings.kis_oneday_org_name || "IMI Provinsi Banten";
 
-  const makeQr = (token: string) =>
-    QRCode.toString(`${site}/verifikasi/oneday/${token}`, {
+  const makeQr = (token: string, dayNumber: number) =>
+    QRCode.toString(`${site}/verifikasi/oneday/${token}?day=${dayNumber}`, {
       type: "svg",
       margin: 1,
       errorCorrectionLevel: "M",
@@ -82,7 +119,7 @@ export default async function PrintKisOneDayPage({
             officerName: record.approvedBy?.name ?? record.registeredBy.name,
             orgName,
             photoUrl: record.photoUrl,
-            qrSvg: await makeQr(p.verifyToken),
+            qrSvg: await makeQr(p.verifyToken, p.dayNumber),
             status: record.status,
             printCount: record.printCount,
             cardSize,
@@ -93,7 +130,7 @@ export default async function PrintKisOneDayPage({
       : [
           {
             id: record.id,
-            registrationNumber: record.registrationNumber,
+            registrationNumber: record.registrationNumber!,
             fullName: record.fullName,
             nik: record.nik,
             birthPlace: record.birthPlace,
@@ -111,7 +148,7 @@ export default async function PrintKisOneDayPage({
             officerName: record.approvedBy?.name ?? record.registeredBy.name,
             orgName,
             photoUrl: record.photoUrl,
-            qrSvg: await makeQr(record.verifyToken),
+            qrSvg: await makeQr(record.verifyToken, 1),
             status: record.status,
             printCount: record.printCount,
             cardSize,

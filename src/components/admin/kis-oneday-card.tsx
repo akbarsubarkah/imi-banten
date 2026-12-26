@@ -182,6 +182,11 @@ export function KisOneDayCard({
             <span className="mt-[1.4mm] text-[2.9mm] font-extrabold uppercase tracking-[0.14em] text-[#52628e]">
               SCAN VERIFIKASI
             </span>
+            {card.dayNumber && (
+              <span className="mt-[0.6mm] rounded-[0.8mm] bg-[#e4ebf8] px-[2.4mm] py-[0.5mm] text-[2.6mm] font-black uppercase tracking-[0.12em] text-[#0c1b52]">
+                HARI KE-{card.dayNumber}
+              </span>
+            )}
           </div>
 
           <div className="w-full rounded-[1.8mm] border border-[#0c1b52] bg-[#0c1b52] px-[3mm] py-[2mm] text-center text-white">
