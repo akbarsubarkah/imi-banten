@@ -167,7 +167,7 @@ export default async function AdminKisPage({
             );
           })}
         </div>
-        <div className="flex flex-wrap gap-1.5 border-l border-white/15 pl-3">
+        <div className="flex flex-wrap gap-1.5">
           {GROUP_FILTERS.map((g) => {
             const p = new URLSearchParams({
               ...(status ? { status } : {}),
