@@ -69,63 +69,31 @@ export default async function PrintMassalKisOneDayPage({
 
   const cards: OneDayCardProps[] = [];
   for (const r of records) {
-    if (r.passes.length > 0) {
-      for (const p of r.passes) {
-        cards.push({
-          id: `${r.id}-h${p.dayNumber}`,
-          registrationNumber: p.passNumber,
-          fullName: r.fullName,
-          nik: r.nik,
-          birthPlace: r.birthPlace,
-          birthDate: r.birthDate,
-          gender: r.gender,
-          bloodType: r.bloodType,
-          address: r.address,
-          city: r.city,
-          institution: r.institution,
-          purpose: r.purpose,
-          eventName: r.eventName,
-          eventDate: r.eventDate.toISOString(),
-          eventLocation: r.eventLocation,
-          issuedAt: (r.issuedAt ?? r.createdAt).toISOString(),
-          officerName: r.approvedBy?.name ?? r.registeredBy.name,
-          orgName,
-          photoUrl: r.photoUrl,
-          qrSvg: await makeQr(p.verifyToken, p.dayNumber),
-          status: r.status,
-          printCount: r.printCount,
-          dayNumber: p.dayNumber,
-          dayDate: p.passDate.toISOString(),
-        });
-      }
-    } else {
-      cards.push({
-        id: r.id,
-        registrationNumber: r.registrationNumber!,
-        fullName: r.fullName,
-        nik: r.nik,
-        birthPlace: r.birthPlace,
-        birthDate: r.birthDate,
-        gender: r.gender,
-        bloodType: r.bloodType,
-        address: r.address,
-        city: r.city,
-        institution: r.institution,
-        purpose: r.purpose,
-        eventName: r.eventName,
-        eventDate: r.eventDate.toISOString(),
-        eventLocation: r.eventLocation,
-        issuedAt: (r.issuedAt ?? r.createdAt).toISOString(),
-        officerName: r.approvedBy?.name ?? r.registeredBy.name,
-        orgName,
-        photoUrl: r.photoUrl,
-        qrSvg: await makeQr(r.verifyToken, 1),
-        status: r.status,
-        printCount: r.printCount,
-        dayNumber: 1,
-        dayDate: r.eventDate.toISOString(),
-      });
-    }
+    cards.push({
+      id: r.id,
+      registrationNumber: r.registrationNumber!,
+      fullName: r.fullName,
+      nik: r.nik,
+      birthPlace: r.birthPlace,
+      birthDate: r.birthDate,
+      gender: r.gender,
+      bloodType: r.bloodType,
+      address: r.address,
+      city: r.city,
+      institution: r.institution,
+      purpose: r.purpose,
+      eventName: r.eventName,
+      eventDate: r.eventDate.toISOString(),
+      eventLocation: r.eventLocation,
+      issuedAt: (r.issuedAt ?? r.createdAt).toISOString(),
+      officerName: r.approvedBy?.name ?? r.registeredBy.name,
+      orgName,
+      photoUrl: r.photoUrl,
+      qrSvg: await makeQr(r.verifyToken, 1),
+      status: r.status,
+      printCount: r.printCount,
+      dayDate: r.eventDate.toISOString(),
+    });
   }
 
   // Cocokkan initialSelectedIds jika berasal dari id record utama

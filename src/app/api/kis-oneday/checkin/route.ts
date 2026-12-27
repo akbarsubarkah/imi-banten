@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
+import { getEventDays } from "@/lib/kis-oneday";
 
 export const dynamic = "force-dynamic";
 
@@ -64,25 +65,33 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "QR Code atau nomor registrasi wajib diisi." }, { status: 400 });
   }
 
-  const selectedDayNumber = Math.max(1, Number(body.dayNumber ?? 1) || 1);
-
   let activeEventId: string | null = null;
   let activeEventName = (body.eventName ?? "").trim();
+  let activeEventStartAt: Date | null = null;
   let activeEventEndAt: Date | null = null;
   if (body.eventId) {
     const ev = await prisma.event.findUnique({
       where: { id: body.eventId },
-      select: { id: true, title: true, endAt: true },
+      select: { id: true, title: true, startAt: true, endAt: true },
     });
     if (ev) {
       activeEventId = ev.id;
       activeEventName = ev.title;
+      activeEventStartAt = ev.startAt;
       activeEventEndAt = ev.endAt ?? null;
     }
   }
   if (!activeEventName) {
     return NextResponse.json({ error: "Pilih event yang sedang berlangsung terlebih dahulu." }, { status: 400 });
   }
+
+  // Deteksi hari pelaksanaan otomatis berdasarkan tanggal event (Jakarta)
+  const todayYmd = jakartaYmd(new Date());
+  const eventDays = activeEventStartAt ? getEventDays(activeEventStartAt, activeEventEndAt) : [];
+  const matchedDay = eventDays.find((d) => d.ymd === todayYmd);
+  const selectedDayNumber = matchedDay
+    ? matchedDay.dayNumber
+    : Math.max(1, Number(body.dayNumber ?? 1) || 1);
 
   // 1. Cari pada KisOneDayPass (per-hari) terlebih dahulu, lalu fallback ke KisOneDay (kartu lama/single-day)
   const pass = await prisma.kisOneDayPass.findFirst({

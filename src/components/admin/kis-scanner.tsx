@@ -455,17 +455,13 @@ export function KisScanner({
               </select>
             </div>
             <div>
-              <label htmlFor="daySelect" className="admin-label">Hari Pelaksanaan</label>
-              <select
-                id="daySelect"
-                value={dayNumber}
-                onChange={(e) => setDayNumber(Number(e.target.value) || 1)}
-                className="admin-input mt-1.5"
-              >
-                {availableDays.map((d) => (
-                  <option key={d.dayNumber} value={d.dayNumber}>{d.label}</option>
-                ))}
-              </select>
+              <p className="admin-label">Hari Pelaksanaan (Otomatis)</p>
+              <div className="admin-input mt-1.5 flex items-center justify-between text-white/85">
+                <span>Hari ke-{dayNumber}</span>
+                <span className="text-[10.5px] text-white/45">
+                  {selectedDayInfo?.ymd || "Mengikuti tanggal event"}
+                </span>
+              </div>
             </div>
           </div>
           {eventId === "__custom__" && (

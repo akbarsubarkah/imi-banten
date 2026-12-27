@@ -13,66 +13,15 @@ import { getKisActiveYear, kisTypeCode } from "@/lib/kis";
 import { getEventDays } from "@/lib/kis-oneday";
 
 async function createPassesInTx(
-  tx: Prisma.TransactionClient,
-  kisOneDayId: string,
-  regNo: string,
-  eventId: string | null,
-  fallbackDate: Date,
-  selectedDay = "all"
+  _tx: Prisma.TransactionClient,
+  _kisOneDayId: string,
+  _regNo: string,
+  _eventId: string | null,
+  _fallbackDate: Date,
+  _selectedDay = "all"
 ) {
-  let startAt = fallbackDate;
-  let endAt: Date | null = null;
-  if (eventId) {
-    const ev = await tx.event.findUnique({
-      where: { id: eventId },
-      select: { startAt: true, endAt: true },
-    });
-    if (ev) {
-      startAt = ev.startAt;
-      endAt = ev.endAt;
-    }
-  }
-  const eventDays = getEventDays(startAt, endAt);
-  let targetDays = eventDays;
-
-  if (selectedDay !== "all") {
-    const dayNum = Math.max(1, Number(selectedDay) || 1);
-    const found = eventDays.find((d) => d.dayNumber === dayNum);
-    if (found) {
-      targetDays = [found];
-    } else {
-      const base = eventDays[0]?.date ?? fallbackDate;
-      targetDays = [
-        {
-          dayNumber: dayNum,
-          date: new Date(base.getTime() + (dayNum - 1) * 24 * 60 * 60 * 1000),
-          ymd: "",
-          label: `Hari ke-${dayNum}`,
-        },
-      ];
-    }
-  }
-
-  const existing = await tx.kisOneDayPass.findMany({
-    where: { kisOneDayId },
-    select: { dayNumber: true },
-  });
-  const existingSet = new Set(existing.map((e) => e.dayNumber));
-
-  for (const d of targetDays) {
-    if (existingSet.has(d.dayNumber)) continue;
-    const passNumber = eventDays.length > 1 || d.dayNumber > 1 ? `${regNo}-H${d.dayNumber}` : regNo;
-    await tx.kisOneDayPass.create({
-      data: {
-        kisOneDayId,
-        dayNumber: d.dayNumber,
-        passDate: d.date,
-        passNumber,
-        verifyToken: randomBytes(18).toString("base64url"),
-        active: true,
-      },
-    });
-  }
+  // Satu peserta = satu kartu KIS & satu QR Code untuk seluruh hari event.
+  return;
 }
 
 export type OneDayActionState = {
