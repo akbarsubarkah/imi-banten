@@ -74,6 +74,7 @@ export default async function PrintKisOneDayPage({
       purpose: record.purpose,
       eventName: record.eventName,
       eventDate: record.eventDate.toISOString(),
+      eventEndDate: record.event?.endAt?.toISOString() ?? null,
       eventLocation: record.eventLocation,
       issuedAt: (record.issuedAt ?? record.createdAt).toISOString(),
       officerName: record.approvedBy?.name ?? record.registeredBy.name,

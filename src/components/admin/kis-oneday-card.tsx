@@ -15,6 +15,7 @@ export type OneDayCardProps = {
   purpose: string;
   eventName: string;
   eventDate: string;
+  eventEndDate?: string | null;
   eventLocation: string;
   issuedAt: string;
   officerName: string;
@@ -32,10 +33,59 @@ function fmtDate(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
   return new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
     day: "2-digit",
     month: "short",
     year: "numeric",
   }).format(d);
+}
+
+function fmtDateRange(startIso: string, endIso?: string | null) {
+  const start = new Date(startIso);
+  if (Number.isNaN(start.getTime())) return startIso;
+  if (!endIso) return fmtDate(startIso);
+  const end = new Date(endIso);
+  if (Number.isNaN(end.getTime())) return fmtDate(startIso);
+
+  const parts = (d: Date) => {
+    const p = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Jakarta",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(d);
+    return {
+      y: p.find((x) => x.type === "year")?.value ?? "",
+      m: p.find((x) => x.type === "month")?.value ?? "",
+      d: p.find((x) => x.type === "day")?.value ?? "",
+    };
+  };
+
+  const s = parts(start);
+  const e = parts(end);
+  const sYmd = `${s.y}-${s.m}-${s.d}`;
+  const eYmd = `${e.y}-${e.m}-${e.d}`;
+  if (eYmd <= sYmd) return fmtDate(startIso);
+
+  if (s.y === e.y && s.m === e.m) {
+    const monthYear = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      month: "short",
+      year: "numeric",
+    }).format(start);
+    return `${s.d}–${e.d} ${monthYear}`;
+  }
+
+  if (s.y === e.y) {
+    const sDayMonth = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      day: "2-digit",
+      month: "short",
+    }).format(start);
+    return `${sDayMonth}–${fmtDate(endIso)}`;
+  }
+
+  return `${fmtDate(startIso)}–${fmtDate(endIso)}`;
 }
 
 export function KisOneDayCard({
@@ -146,7 +196,7 @@ export function KisOneDayCard({
             <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
               <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Tanggal Event</dt>
               <span className="font-bold text-[#52628e]">:</span>
-              <dd className="font-semibold text-[#1b2954]">{fmtDate(card.dayDate ?? card.eventDate)}</dd>
+              <dd className="font-semibold text-[#1b2954]">{fmtDateRange(card.dayDate ?? card.eventDate, card.eventEndDate)}</dd>
             </div>
             <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
               <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Lokasi Event</dt>
@@ -183,8 +233,8 @@ export function KisOneDayCard({
             <span className="block text-[2.7mm] font-bold uppercase tracking-[0.14em] text-[#f2d600]">
               BERLAKU EVENT
             </span>
-            <strong className="mt-[0.5mm] block text-[3.8mm] font-extrabold uppercase tracking-[0.06em]">
-              {fmtDate(card.dayDate ?? card.eventDate)}
+            <strong className="mt-[0.5mm] block text-[3.6mm] font-extrabold uppercase tracking-[0.04em]">
+              {fmtDateRange(card.dayDate ?? card.eventDate, card.eventEndDate)}
             </strong>
           </div>
         </div>

@@ -51,7 +51,7 @@ export default async function PrintMassalKisOneDayPage({
       include: {
         registeredBy: { select: { name: true } },
         approvedBy: { select: { name: true } },
-        passes: { orderBy: { dayNumber: "asc" } },
+        event: { select: { startAt: true, endAt: true } },
       },
     }),
   ]);
@@ -83,7 +83,8 @@ export default async function PrintMassalKisOneDayPage({
       institution: r.institution,
       purpose: r.purpose,
       eventName: r.eventName,
-      eventDate: r.eventDate.toISOString(),
+      eventDate: (r.event?.startAt ?? r.eventDate).toISOString(),
+      eventEndDate: r.event?.endAt?.toISOString() ?? null,
       eventLocation: r.eventLocation,
       issuedAt: (r.issuedAt ?? r.createdAt).toISOString(),
       officerName: r.approvedBy?.name ?? r.registeredBy.name,
