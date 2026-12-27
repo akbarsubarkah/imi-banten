@@ -80,6 +80,7 @@ export const NAV = [
   { href: "/agenda", label: "Agenda" },
   { href: "/hasil", label: "Hasil" },
   { href: "/kis", label: "KIS" },
+  { href: "/lisensi", label: "Lisensi" },
   { href: "/mitra", label: "Sponsor & UMKM" },
   { href: "/galeri", label: "Galeri" },
   { href: "/kontak", label: "Kontak" },

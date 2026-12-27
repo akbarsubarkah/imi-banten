@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const staticRoutes = [
-    "", "/profil", "/berita", "/agenda", "/hasil", "/kis", "/mitra", "/galeri",
+    "", "/profil", "/berita", "/agenda", "/hasil", "/kis", "/lisensi", "/mitra", "/galeri",
     "/lacak", "/kontak", "/kebijakan-privasi", "/kredit-gambar",
   ].map((path) => ({
     url: `${BASE}${path}`,
