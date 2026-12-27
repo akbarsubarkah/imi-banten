@@ -242,7 +242,10 @@ body {
   text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 7px; font-weight: 600;
 }
 select.field option, select.admin-input option { background: #101214; color: #fff; }
-select.field, select.admin-input {
+select.field,
+select.admin-input,
+input[type="date"].field,
+input[type="date"].admin-input {
   appearance: none;
   -webkit-appearance: none;
   padding-right: 34px;
@@ -250,6 +253,15 @@ select.field, select.admin-input {
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 12px 12px;
+}
+input[type="date"].field::-webkit-calendar-picker-indicator,
+input[type="date"].admin-input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  cursor: pointer;
+  position: relative;
+  right: -22px;
+  width: 28px;
+  height: 24px;
 }
 
 .field-light {
