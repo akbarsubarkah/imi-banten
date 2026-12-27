@@ -83,8 +83,9 @@ export function AdminShell({
     }
   }, []);
 
-  // Tutup dropdown saat berpindah halaman; hindari fetch ganda pada mount awal
+  // Tutup sidebar mobile & dropdown saat berpindah halaman; hindari fetch ganda pada mount awal
   useEffect(() => {
+    setOpen(false);
     setNotifOpen(false);
     setUserMenu(false);
     if (!mountedRef.current) {
@@ -162,6 +163,7 @@ export function AdminShell({
           {user.role !== "petugas_oneday" && user.role !== "petugas_scan_kis" && (
             <Link
               href="/admin"
+              onClick={() => setOpen(false)}
               className={cn(
                 "mb-4 flex items-center gap-2.5 px-3 py-2.5 text-[12.5px] transition",
                 pathname === "/admin" ? "bg-white/[0.07] text-white" : "text-white/50 hover:bg-white/[0.03] hover:text-white"
@@ -198,6 +200,7 @@ export function AdminShell({
                       <Link
                         key={item.key}
                         href={`/admin/${item.key}`}
+                        onClick={() => setOpen(false)}
                         className={cn(
                           "group flex items-center gap-2.5 border-l-2 px-3 py-2 text-[12.5px] transition",
                           active
@@ -224,7 +227,7 @@ export function AdminShell({
         </nav>
 
         <div className="border-t border-white/8 p-3">
-          <Link href="/" target="_blank" className="flex items-center gap-2 px-3 py-2 text-[11.5px] text-white/40 transition hover:text-white">
+          <Link href="/" target="_blank" onClick={() => setOpen(false)} className="flex items-center gap-2 px-3 py-2 text-[11.5px] text-white/40 transition hover:text-white">
             <ExternalLink className="h-3.5 w-3.5" /> Lihat situs publik
           </Link>
         </div>
