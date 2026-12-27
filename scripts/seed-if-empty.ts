@@ -133,6 +133,27 @@ async function main() {
     }
   }
 
+  // Pastikan 9 foto galeri pilihan Rakernas & Seminar IMI 2026 tersedia di production
+  const rakernasGallery = [
+    ["Foto Bersama Peserta Seminar IMI 2026", "/img/rakernas-01.jpg", "Kegiatan", "Seminar & Rakernas IMI 2026"],
+    ["Pemaparan GP Mandalika 2026 pada Rakernas IMI", "/img/rakernas-02.jpg", "Kegiatan", "Rakernas IMI 2026 — Pekanbaru"],
+    ["Pelantikan Pengurus pada Rakernas IMI 2026", "/img/rakernas-03.jpg", "Kegiatan", "Rakernas IMI 2026 — Pekanbaru"],
+    ["Sidang Bidang Organisasi IMI Pusat — Rakernas 2026", "/img/rakernas-04.jpg", "Kegiatan", "Rakernas IMI 2026 — Pekanbaru"],
+    ["Deretan Pataka IMI Provinsi Termasuk IMI Banten", "/img/rakernas-05.jpg", "Dokumentasi", "Rakernas IMI 2026 — Pekanbaru"],
+    ["Suasana Sidang Pleno Rakernas IMI 2026", "/img/rakernas-06.jpg", "Kegiatan", "Rakernas IMI 2026 — Pekanbaru"],
+    ["Pengurus & Peserta di Backdrop Rakernas IMI 2026", "/img/rakernas-07.jpg", "Kegiatan", "Rakernas IMI 2026 — Pekanbaru"],
+    ["Meja Delegasi IMI Banten pada Rakernas IMI 2026", "/img/rakernas-08.jpg", "Dokumentasi", "Rakernas IMI 2026 — Pekanbaru"],
+    ["Delegasi IMI Banten di Rakernas IMI 2026 Pekanbaru", "/img/rakernas-09.jpg", "Kegiatan", "Rakernas IMI 2026 — Pekanbaru"],
+  ] as const;
+
+  for (const [title, url, category, eventName] of rakernasGallery) {
+    if (!existingGalleryUrls.has(url)) {
+      await prisma.galleryItem.create({
+        data: { title, url, type: "photo", category, thumbnail: url, eventName },
+      });
+    }
+  }
+
   // Perbarui nomor WhatsApp resmi KIS, Sekretariat, serta Sponsor & UMKM
   const whatsappSettings: Record<string, string> = {
     phone: "+62 878-1118-8012",

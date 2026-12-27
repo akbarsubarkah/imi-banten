@@ -521,9 +521,19 @@ Peserta wajib memakai perlengkapan keselamatan lengkap dan membawa lisensi yang 
     ["Persiapan Pembalap Kelas Matic di Paddock", "/img/xfile-drag-17.jpg", "Kegiatan"],
     ["Dua Pembalap Juara di Panggung Podium", "/img/xfile-drag-18.jpg", "Prestasi"],
     ["Koordinasi Akhir Pembalap & Panitia Start", "/img/xfile-drag-19.jpg", "Kegiatan"],
+    ["Foto Bersama Peserta Seminar IMI 2026", "/img/rakernas-01.jpg", "Kegiatan"],
+    ["Pemaparan GP Mandalika 2026 pada Rakernas IMI", "/img/rakernas-02.jpg", "Kegiatan"],
+    ["Pelantikan Pengurus pada Rakernas IMI 2026", "/img/rakernas-03.jpg", "Kegiatan"],
+    ["Sidang Bidang Organisasi IMI Pusat — Rakernas 2026", "/img/rakernas-04.jpg", "Kegiatan"],
+    ["Deretan Pataka IMI Provinsi Termasuk IMI Banten", "/img/rakernas-05.jpg", "Dokumentasi"],
+    ["Suasana Sidang Pleno Rakernas IMI 2026", "/img/rakernas-06.jpg", "Kegiatan"],
+    ["Pengurus & Peserta di Backdrop Rakernas IMI 2026", "/img/rakernas-07.jpg", "Kegiatan"],
+    ["Meja Delegasi IMI Banten pada Rakernas IMI 2026", "/img/rakernas-08.jpg", "Dokumentasi"],
+    ["Delegasi IMI Banten di Rakernas IMI 2026 Pekanbaru", "/img/rakernas-09.jpg", "Kegiatan"],
   ];
   for (const [title, url, category] of gallery) {
     const isXfile = url.includes("xfile-drag-");
+    const isRakernas = url.includes("rakernas-");
     await prisma.galleryItem.create({
       data: {
         title,
@@ -531,7 +541,11 @@ Peserta wajib memakai perlengkapan keselamatan lengkap dan membawa lisensi yang 
         type: "photo",
         category,
         thumbnail: url,
-        eventName: isXfile ? "Aspira Premio Drag Series — X-File Auto Sport" : "Dokumentasi contoh",
+        eventName: isXfile
+          ? "Aspira Premio Drag Series — X-File Auto Sport"
+          : isRakernas
+            ? "Rakernas IMI 2026 — Pekanbaru"
+            : "Dokumentasi contoh",
       },
     });
   }
