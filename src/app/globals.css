@@ -227,42 +227,25 @@ body {
 /* ---------- forms ---------- */
 .field {
   width: 100%;
-  box-sizing: border-box;
   background: rgba(255,255,255,.04);
   border: 1px solid rgba(255,255,255,.14);
   color: #fff;
-  padding: 12px 15px;
+  padding: 13px 15px;
   font-size: 14px;
-  line-height: 1.4;
   outline: none;
   transition: border-color .2s, background .2s;
 }
-input.field, select.field { min-height: 46px; }
 .field::placeholder { color: rgba(255,255,255,.42); }
 .field:focus { border-color: var(--color-red); background: rgba(255,255,255,.06); }
 .field-label {
   display: block; font-family: var(--font-cond); font-size: 11px; letter-spacing: .16em;
   text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 7px; font-weight: 600;
 }
-select.field option, select.admin-input option { background: #101214; color: #fff; }
-select.field, select.admin-input {
-  appearance: none;
-  -webkit-appearance: none;
-  padding-right: 36px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.55)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 14px 14px;
-}
-input[type="date"].field, input[type="date"].admin-input { color-scheme: dark; }
+select.field option { background: #101214; color: #fff; }
 
 .field-light {
   background: #fff; border-color: rgba(8,9,10,.16); color: #08090a;
 }
-select.field.field-light {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='rgba(8,9,10,0.55)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-}
-input[type="date"].field-light { color-scheme: light; }
 .field-light::placeholder { color: rgba(8,9,10,.35); }
 .field-light:focus { border-color: #08090a; background: #fff; }
 
@@ -273,18 +256,9 @@ input[type="date"].field-light { color-scheme: light; }
   border: 1px solid rgba(255,255,255,.09);
 }
 .admin-input {
-  width: 100%;
-  box-sizing: border-box;
-  background: rgba(0,0,0,.35);
-  border: 1px solid rgba(255,255,255,.12);
-  color: #fff;
-  padding: 10px 12px;
-  font-size: 13.5px;
-  line-height: 1.4;
-  outline: none;
+  width: 100%; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.12);
+  color: #fff; padding: 10px 12px; font-size: 13.5px; outline: none;
 }
-input.admin-input, select.admin-input { min-height: 42px; }
-.admin-input.w-auto { width: auto; min-height: 36px; }
 .admin-input:focus { border-color: var(--color-red); }
 .admin-label {
   display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;

@@ -484,7 +484,7 @@ export function KisOneDayWorkspace({
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="fullName" className="admin-label">Nama lengkap (sesuai KTP) *</label>
-              <input id="fullName" name="fullName" type="text" required className="admin-input" placeholder="Nama lengkap pembalap" />
+              <input id="fullName" name="fullName" type="text" required className="admin-input mt-1" placeholder="Nama lengkap pembalap" />
               {formState.errors?.fullName && <p className="mt-1 text-[11px] text-red-2">{formState.errors.fullName}</p>}
             </div>
 
@@ -499,7 +499,7 @@ export function KisOneDayWorkspace({
                 required
                 value={nikValue}
                 onChange={(e) => setNikValue(e.target.value.replace(/\D/g, ""))}
-                className="admin-input font-mono tracking-[0.06em]"
+                className="admin-input mt-1 font-mono tracking-[0.06em]"
                 placeholder="367301xxxxxxxxxx"
               />
               {formState.errors?.nik && <p className="mt-1 text-[11px] text-red-2">{formState.errors.nik}</p>}
@@ -507,51 +507,51 @@ export function KisOneDayWorkspace({
 
             <div>
               <label htmlFor="birthPlace" className="admin-label">Tempat lahir *</label>
-              <input id="birthPlace" name="birthPlace" type="text" required defaultValue="Serang" className="admin-input" />
+              <input id="birthPlace" name="birthPlace" type="text" required defaultValue="Serang" className="admin-input mt-1" />
               {formState.errors?.birthPlace && <p className="mt-1 text-[11px] text-red-2">{formState.errors.birthPlace}</p>}
             </div>
 
             <div>
               <label htmlFor="birthDate" className="admin-label">Tanggal lahir *</label>
-              <input id="birthDate" name="birthDate" type="date" required className="admin-input" />
+              <input id="birthDate" name="birthDate" type="date" required className="admin-input mt-1" />
               {formState.errors?.birthDate && <p className="mt-1 text-[11px] text-red-2">{formState.errors.birthDate}</p>}
             </div>
 
             <div>
               <label htmlFor="gender" className="admin-label">Jenis kelamin *</label>
-              <select id="gender" name="gender" required className="admin-input">
+              <select id="gender" name="gender" required className="admin-input mt-1">
                 {GENDERS.map((g) => <option key={g} value={g}>{g}</option>)}
               </select>
             </div>
 
             <div>
               <label htmlFor="bloodType" className="admin-label">Golongan darah</label>
-              <select id="bloodType" name="bloodType" defaultValue="O" className="admin-input">
+              <select id="bloodType" name="bloodType" defaultValue="O" className="admin-input mt-1">
                 {BLOOD_TYPES.map((b) => <option key={b} value={b}>{b === "-" ? "- (Tidak tahu)" : b}</option>)}
               </select>
             </div>
 
             <div className="sm:col-span-2">
               <label htmlFor="address" className="admin-label">Alamat sesuai KTP *</label>
-              <input id="address" name="address" type="text" required className="admin-input" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan" />
+              <input id="address" name="address" type="text" required className="admin-input mt-1" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan" />
               {formState.errors?.address && <p className="mt-1 text-[11px] text-red-2">{formState.errors.address}</p>}
             </div>
 
             <div>
               <label htmlFor="city" className="admin-label">Kabupaten / Kota</label>
-              <select id="city" name="city" className="admin-input">
+              <select id="city" name="city" className="admin-input mt-1">
                 {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
 
             <div>
               <label htmlFor="institution" className="admin-label">Klub / Tim / Instansi (opsional)</label>
-              <input id="institution" name="institution" type="text" className="admin-input" placeholder="Nama klub / instansi (opsional)" />
+              <input id="institution" name="institution" type="text" className="admin-input mt-1" placeholder="Nama klub / instansi (opsional)" />
             </div>
 
             <div className="sm:col-span-2">
               <label htmlFor="category" className="admin-label">Jenis KIS *</label>
-              <select id="category" name="category" required className="admin-input">
+              <select id="category" name="category" required className="admin-input mt-1">
                 <optgroup label="Mobil">
                   {KIS_CATEGORIES.filter((c) => c.group === "Mobil").map((c) => (
                     <option key={c.code} value={c.code}>{c.label}</option>
@@ -568,12 +568,12 @@ export function KisOneDayWorkspace({
 
             <div>
               <label htmlFor="email" className="admin-label">Email pemohon</label>
-              <input id="email" name="email" type="email" className="admin-input" placeholder="opsional" />
+              <input id="email" name="email" type="email" className="admin-input mt-1" placeholder="opsional" />
             </div>
 
             <div>
               <label htmlFor="phone" className="admin-label">Nomor WhatsApp *</label>
-              <input id="phone" name="phone" type="tel" required className="admin-input" placeholder="08xxxxxxxxxx" />
+              <input id="phone" name="phone" type="tel" required className="admin-input mt-1" placeholder="08xxxxxxxxxx" />
               {formState.errors?.phone && <p className="mt-1 text-[11px] text-red-2">{formState.errors.phone}</p>}
             </div>
 
@@ -584,7 +584,7 @@ export function KisOneDayWorkspace({
                 name="eventId"
                 value={selectedEventId}
                 onChange={(e) => onEventChange(e.target.value)}
-                className="admin-input"
+                className="admin-input mt-1"
               >
                 {events.map((ev) => (
                   <option key={ev.id} value={ev.id}>{ev.title}</option>
@@ -602,7 +602,7 @@ export function KisOneDayWorkspace({
                 required
                 value={eventName}
                 onChange={(e) => setEventName(e.target.value)}
-                className="admin-input"
+                className="admin-input mt-1"
                 placeholder="Nama kegiatan / kejuaraan"
               />
             </div>
@@ -616,7 +616,7 @@ export function KisOneDayWorkspace({
                 required
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="admin-input"
+                className="admin-input mt-1"
               />
             </div>
 
@@ -629,7 +629,7 @@ export function KisOneDayWorkspace({
                 required
                 value={eventLocation}
                 onChange={(e) => setEventLocation(e.target.value)}
-                className="admin-input"
+                className="admin-input mt-1"
                 placeholder="Sirkuit / Kota"
               />
             </div>
@@ -993,7 +993,7 @@ export function KisOneDayWorkspace({
                   type="date"
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
-                  className="admin-input text-[12px]"
+                  className="admin-input mt-1 text-[12px]"
                 />
               </div>
               <div>
@@ -1002,7 +1002,7 @@ export function KisOneDayWorkspace({
                   id="rep-event"
                   value={eventFilter}
                   onChange={(e) => setEventFilter(e.target.value)}
-                  className="admin-input text-[12px]"
+                  className="admin-input mt-1 text-[12px]"
                 >
                   <option value="">Semua Event</option>
                   {events.map((ev) => (
@@ -1016,7 +1016,7 @@ export function KisOneDayWorkspace({
                   id="rep-officer"
                   value={officerFilter}
                   onChange={(e) => setOfficerFilter(e.target.value)}
-                  className="admin-input text-[12px]"
+                  className="admin-input mt-1 text-[12px]"
                 >
                   <option value="">Semua Petugas</option>
                   {officers.map((o) => (
@@ -1030,7 +1030,7 @@ export function KisOneDayWorkspace({
                   id="rep-status"
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="admin-input text-[12px]"
+                  className="admin-input mt-1 text-[12px]"
                 >
                   <option value="">Semua Status</option>
                   <option value="draft">Draft</option>
@@ -1155,7 +1155,7 @@ export function KisOneDayWorkspace({
               </div>
               <div>
                 <label htmlFor="kis_oneday_org_name" className="admin-label">Nama Instansi pada Kartu</label>
-                <input id="kis_oneday_org_name" name="kis_oneday_org_name" defaultValue={cardSettings.orgName} className="admin-input" />
+                <input id="kis_oneday_org_name" name="kis_oneday_org_name" defaultValue={cardSettings.orgName} className="admin-input mt-1" />
               </div>
             </div>
             <div className="flex justify-end">
