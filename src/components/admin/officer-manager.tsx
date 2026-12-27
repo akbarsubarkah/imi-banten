@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { UserPlus, Pencil, KeyRound, Power, Search, X, Download, Printer } from "lucide-react";
+import { UserPlus, Pencil, KeyRound, Power, Search, X, Download } from "lucide-react";
 import {
   createOfficerAction,
   updateOfficerAction,
@@ -398,13 +398,6 @@ export function OfficerManager({
             >
               <Download className="h-3.5 w-3.5" /> Excel
             </a>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="btn btn-outline !px-3 !py-1.5 text-[10.5px]"
-            >
-              <Printer className="h-3.5 w-3.5" /> Cetak
-            </button>
           </div>
         </div>
 
