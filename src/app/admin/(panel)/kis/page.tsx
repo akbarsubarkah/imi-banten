@@ -8,7 +8,6 @@ import { formatDate } from "@/lib/utils";
 import { getKisActiveYear, kisGroupWhere, kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
 import { issueKisNumber, rejectKisPayment, verifyKisPayment } from "@/app/admin/actions";
 import { DeleteKisButton } from "@/components/admin/delete-kis-button";
-import { DirectPrintButton } from "@/components/admin/direct-print-button";
 import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 
 export const dynamic = "force-dynamic";
@@ -101,7 +100,6 @@ export default async function AdminKisPage({
           </p>
         </div>
         <div className="no-print flex flex-wrap items-center gap-2">
-          <DirectPrintButton label="Cetak" className="btn btn-outline !px-3.5 !py-2.5 text-[10.5px]" />
           <a
             href={`/admin/export/kis?format=pdf${exportParams ? `&${exportParams}` : ""}`}
             className="btn btn-outline !px-3.5 !py-2.5 text-[10.5px]"

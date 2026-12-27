@@ -8,7 +8,6 @@ import { getResource } from "@/lib/resources";
 import { deleteResource, quickStatusAction, syncOfficialStaffAction } from "@/app/admin/actions";
 import { StatusPill } from "@/components/ui/badge";
 import { formatDate } from "@/lib/utils";
-import { DirectPrintButton } from "@/components/admin/direct-print-button";
 import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 
 export const dynamic = "force-dynamic";
@@ -80,7 +79,6 @@ export default async function ResourceListPage({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="border border-white/10 px-3 py-2 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] text-white/40">{total} data</span>
-          <DirectPrintButton label="Cetak" className="btn btn-outline !px-3.5 !py-2.5 text-[10.5px]" />
           {exportable && (
             <>
               <a

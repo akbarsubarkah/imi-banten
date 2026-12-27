@@ -9,7 +9,6 @@ import {
   updateLicenseAction,
   type LicenseActionState,
 } from "@/app/admin/actions-lisensi";
-import { DirectPrintButton } from "@/components/admin/direct-print-button";
 
 export type LicenseRow = {
   id: string;
@@ -154,7 +153,6 @@ export function LicenseManager({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <DirectPrintButton label="Cetak" className="btn btn-outline btn-sm" />
           {canWrite && (
             <button type="button" onClick={openCreate} className="btn btn-sm">
               <Plus className="h-3.5 w-3.5" /> Tambah Lisensi
