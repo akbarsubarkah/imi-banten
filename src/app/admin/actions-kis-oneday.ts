@@ -187,7 +187,7 @@ export async function createOrIssueKisOneDayAction(
     return { ok: false, message: "Periksa kembali kolom yang ditandai.", errors };
   }
 
-  // Deteksi NIK ganda
+  // Deteksi & cegah pendaftaran ganda NIK pada event yang sama
   const existingNik = await prisma.kisOneDay.findFirst({
     where: {
       nik,
@@ -197,11 +197,11 @@ export async function createOrIssueKisOneDayAction(
     select: { id: true, registrationNumber: true, fullName: true, status: true, eventName: true },
   });
 
-  if (existingNik && !confirmDuplicate) {
+  if (existingNik) {
     return {
       ok: false,
-      message: "Terdeteksi NIK sudah terdaftar pada event ini.",
-      duplicateWarning: `NIK ${nik} sudah terdaftar atas nama ${existingNik.fullName} (${existingNik.registrationNumber ?? "Draft"} · ${existingNik.status}) pada ${existingNik.eventName}. Centang konfirmasi di bawah jika tetap ingin mendaftarkan.`,
+      message: "NIK sudah terdaftar pada event ini. Pendaftaran hanya dilakukan satu kali per event.",
+      duplicateWarning: `NIK ${nik} sudah terdaftar atas nama ${existingNik.fullName} (${existingNik.registrationNumber ?? "Draft"} · ${existingNik.status}) pada ${existingNik.eventName}. Kartu yang sama berlaku untuk seluruh hari event.`,
     };
   }
 

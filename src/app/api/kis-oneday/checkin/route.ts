@@ -68,14 +68,16 @@ export async function POST(req: NextRequest) {
 
   let activeEventId: string | null = null;
   let activeEventName = (body.eventName ?? "").trim();
+  let activeEventEndAt: Date | null = null;
   if (body.eventId) {
     const ev = await prisma.event.findUnique({
       where: { id: body.eventId },
-      select: { id: true, title: true },
+      select: { id: true, title: true, endAt: true },
     });
     if (ev) {
       activeEventId = ev.id;
       activeEventName = ev.title;
+      activeEventEndAt = ev.endAt ?? null;
     }
   }
   if (!activeEventName) {
@@ -99,6 +101,7 @@ export async function POST(req: NextRequest) {
           eventId: true,
           eventName: true,
           eventDate: true,
+          event: { select: { endAt: true } },
         },
       },
     },
@@ -120,6 +123,7 @@ export async function POST(req: NextRequest) {
         eventId: true,
         eventName: true,
         eventDate: true,
+        event: { select: { endAt: true } },
       },
     }));
 
@@ -144,9 +148,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ checkin: rejected, participant: null });
   }
 
-  const regNo = pass?.passNumber ?? card.registrationNumber ?? "DRAFT";
-  const passDayNumber = pass?.dayNumber ?? 1;
-  const passDate = pass?.passDate ?? card.eventDate;
+  const regNo = card.registrationNumber ?? pass?.passNumber ?? "DRAFT";
+  const effectiveEndDate = card.event?.endAt ?? activeEventEndAt ?? card.eventDate;
   const eventKey = activeEventId || activeEventName;
   const uniqueKey = `${card.id}::H${selectedDayNumber}::${eventKey}`;
 
@@ -220,8 +223,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ checkin: rejected, participant: card });
   }
 
-  // Aturan C & D: QR Hari ke-X dipindai pada scanner Hari ke-Y
-  if (passDayNumber !== selectedDayNumber) {
+  // Cek tanggal berlaku event (kartu yang sama berlaku selama seluruh hari pelaksanaan event)
+  if (jakartaYmd(effectiveEndDate) < jakartaYmd(new Date())) {
     const rejected = await prisma.kisCheckin.create({
       data: {
         kisOneDayId: card.id,
@@ -234,28 +237,7 @@ export async function POST(req: NextRequest) {
         registrationNumber: regNo,
         participantName: card.fullName,
         checkinStatus: "ditolak",
-        reason: `DITOLAK – KARTU BUKAN UNTUK HARI INI (Kartu Hari ke-${passDayNumber}, scanner aktif Hari ke-${selectedDayNumber}).`,
-        uniqueCheckinKey: null,
-      },
-    });
-    return NextResponse.json({ checkin: rejected, participant: card });
-  }
-
-  // Cek tanggal berlaku kartu
-  if (jakartaYmd(passDate) < jakartaYmd(new Date())) {
-    const rejected = await prisma.kisCheckin.create({
-      data: {
-        kisOneDayId: card.id,
-        passId: pass?.id ?? null,
-        dayNumber: selectedDayNumber,
-        eventId: activeEventId,
-        eventName: activeEventName,
-        scannerUserId: user.id,
-        scannerName: user.name,
-        registrationNumber: regNo,
-        participantName: card.fullName,
-        checkinStatus: "ditolak",
-        reason: `KARTU KEDALUWARSA — Masa berlaku Hari ke-${passDayNumber} (${jakartaYmd(passDate)}) telah berakhir.`,
+        reason: `KARTU KEDALUWARSA — Masa berlaku event (s.d. ${jakartaYmd(effectiveEndDate)}) telah berakhir.`,
         uniqueCheckinKey: null,
       },
     });
@@ -303,7 +285,7 @@ export async function POST(req: NextRequest) {
           registrationNumber: regNo,
           participantName: card.fullName,
           checkinStatus: "sudah-checkin",
-          reason: `KARTU SUDAH DIGUNAKAN — Dipindai sebelumnya pada ${fmtDateTime(validCheckin.duplicate.checkinTime)} (${validCheckin.duplicate.scannerName}).`,
+          reason: `KARTU SUDAH DIGUNAKAN — Sudah check-in Hari ke-${selectedDayNumber} pada ${fmtDateTime(validCheckin.duplicate.checkinTime)} (${validCheckin.duplicate.scannerName}).`,
           uniqueCheckinKey: null,
         },
       });
