@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Menu, Search, X, ArrowUpRight } from "lucide-react";
 import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 import { Logo, SocialIcon } from "./logo";
-import { NAV } from "@/lib/site";
+import { NAV, buildWhatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -166,7 +166,14 @@ export function SiteHeader({ officeHours, phone, email, socials }: Props) {
           <div className="mt-8 space-y-2">
             <p className="eyebrow text-white/40">Sekretariat</p>
             <p className="text-sm text-white/70">{officeHours}</p>
-            <a href={`tel:${phone.replace(/\s/g, "")}`} className="block text-sm text-white/70">{phone}</a>
+            <a
+              href={buildWhatsappUrl(phone, "Halo Sekretariat IMI Provinsi Banten, saya ingin bertanya.")}
+              target="_blank"
+              rel="noreferrer"
+              className="block text-sm text-white/70 hover:text-white"
+            >
+              {phone}
+            </a>
             <a href={`mailto:${email}`} className="block text-sm text-white/70">{email}</a>
             <Link href="/admin/login" className="mt-4 inline-flex items-center gap-2 font-[family-name:var(--font-cond)] text-[11px] uppercase tracking-[0.18em] text-white/40 hover:text-white">
               Dashboard pengurus <ArrowUpRight className="h-3 w-3" />

@@ -49,6 +49,14 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
 
 export type SiteSettings = Record<string, string>;
 
+export function buildWhatsappUrl(rawPhone?: string, text?: string): string {
+  const digits = (rawPhone ?? "").replace(/\D/g, "");
+  if (!digits) return "/kontak";
+  const normalized = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
+  const query = text ? `?text=${encodeURIComponent(text)}` : "";
+  return `https://wa.me/${normalized}${query}`;
+}
+
 const loadSettingsCached = unstable_cache(
   async (): Promise<SiteSettings> => {
     try {

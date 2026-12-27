@@ -12,7 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { prisma } from "@/lib/db";
-import { getSettings } from "@/lib/site";
+import { getSettings, buildWhatsappUrl } from "@/lib/site";
 import { buildWaLink, formatWaDisplay, SPONSOR_TIERS, UMKM_BOOTHS, type PartnerType } from "@/lib/partners";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -326,7 +326,12 @@ export default async function MitraPage({
               <p className="mt-3 text-[13px] text-white/75">{settings.address}</p>
               <p className="mt-1.5 text-[12px] text-white/45">{settings.office_hours}</p>
               <div className="mt-4 space-y-1.5 border-t border-white/8 pt-3 text-[12.5px] text-white/65">
-                <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="block hover:text-white">
+                <a
+                  href={buildWhatsappUrl(settings.whatsapp || settings.phone, "Halo Sekretariat IMI Provinsi Banten, saya ingin bertanya.")}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block hover:text-white"
+                >
                   {settings.phone}
                 </a>
                 <a href={`mailto:${settings.email}`} className="block hover:text-white">

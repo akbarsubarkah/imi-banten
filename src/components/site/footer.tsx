@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo, SocialIcon } from "./logo";
-import { NAV } from "@/lib/site";
+import { NAV, buildWhatsappUrl } from "@/lib/site";
 import type { SiteSettings } from "@/lib/site";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
@@ -72,7 +72,14 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <div className="mt-5 space-y-3 text-[13.5px] leading-relaxed text-white/65">
               <p>{settings.address}</p>
               <p className="text-white/45">{settings.office_hours}</p>
-              <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="block transition hover:text-white">{settings.phone}</a>
+              <a
+                href={buildWhatsappUrl(settings.whatsapp || settings.phone, "Halo Sekretariat IMI Provinsi Banten, saya ingin bertanya.")}
+                target="_blank"
+                rel="noreferrer"
+                className="block transition hover:text-white"
+              >
+                {settings.phone}
+              </a>
               <a href={`mailto:${settings.email}`} className="block transition hover:text-white">{settings.email}</a>
             </div>
             <a

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, ArrowUpRight } from "lucide-react";
-import { getSettings } from "@/lib/site";
+import { getSettings, buildWhatsappUrl } from "@/lib/site";
 import { PageHero } from "@/components/ui/page-hero";
 import { ContactForm } from "@/components/forms/forms";
 
@@ -29,14 +29,30 @@ export default async function KontakPage() {
               {[
                 { icon: MapPin, label: "Sekretariat", value: s.address },
                 { icon: Clock, label: "Jam layanan", value: s.office_hours },
-                { icon: Phone, label: "Telepon / WhatsApp", value: s.phone },
-                { icon: Mail, label: "Email", value: s.email },
-              ].map(({ icon: Icon, label, value }) => (
+                {
+                  icon: Phone,
+                  label: "WhatsApp Sekretariat",
+                  value: s.phone,
+                  href: buildWhatsappUrl(s.whatsapp || s.phone, "Halo Sekretariat IMI Provinsi Banten, saya ingin bertanya."),
+                },
+                { icon: Mail, label: "Email", value: s.email, href: `mailto:${s.email}` },
+              ].map(({ icon: Icon, label, value, href }) => (
                 <div key={label} className="bg-ink p-5">
                   <p className="flex items-center gap-2 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.18em] text-white/35">
                     <Icon className="h-3.5 w-3.5" /> {label}
                   </p>
-                  <p className="mt-2 text-[13px] leading-relaxed text-white/75">{value}</p>
+                  {href ? (
+                    <a
+                      href={href}
+                      target={href.startsWith("http") ? "_blank" : undefined}
+                      rel={href.startsWith("http") ? "noreferrer" : undefined}
+                      className="mt-2 block text-[13px] leading-relaxed text-white/75 underline decoration-white/25 underline-offset-4 transition hover:text-white"
+                    >
+                      {value}
+                    </a>
+                  ) : (
+                    <p className="mt-2 text-[13px] leading-relaxed text-white/75">{value}</p>
+                  )}
                 </div>
               ))}
             </div>
