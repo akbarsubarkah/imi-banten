@@ -9,6 +9,7 @@ import {
   updateLicenseAction,
   type LicenseActionState,
 } from "@/app/admin/actions-lisensi";
+import { DirectPrintButton } from "@/components/admin/direct-print-button";
 
 export type LicenseRow = {
   id: string;
@@ -132,8 +133,17 @@ export function LicenseManager({
 
   return (
     <div className="space-y-5">
+      {/* Header cetak resmi */}
+      <div className="print-only border-b-2 border-slate-800 pb-3">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-slate-600">Ikatan Motor Indonesia — Provinsi Banten</p>
+        <h1 className="mt-1 text-lg font-extrabold uppercase text-slate-900">Daftar Lisensi</h1>
+        <p className="mt-0.5 text-[11px] text-slate-600">
+          Total data: {filtered.length} | Dicetak: {new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeStyle: "short" }).format(new Date())}
+        </p>
+      </div>
+
       {/* Header & Tombol Tambah */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
+      <div className="no-print flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <p className="eyebrow text-red">Operasional</p>
           <h1 className="mt-1 font-[family-name:var(--font-display)] text-[26px] font-800 uppercase tracking-tight text-white">
@@ -143,11 +153,14 @@ export function LicenseManager({
             Kelola data lisensi resmi (Nama, No. Lisensi, dan Tanggal Berlaku).
           </p>
         </div>
-        {canWrite && (
-          <button type="button" onClick={openCreate} className="btn btn-sm">
-            <Plus className="h-3.5 w-3.5" /> Tambah Lisensi
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <DirectPrintButton label="Cetak" className="btn btn-outline btn-sm" />
+          {canWrite && (
+            <button type="button" onClick={openCreate} className="btn btn-sm">
+              <Plus className="h-3.5 w-3.5" /> Tambah Lisensi
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Notifikasi */}
@@ -167,7 +180,7 @@ export function LicenseManager({
       )}
 
       {/* Pencarian & Urutkan */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="no-print flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-sm">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/35" />
           <input
@@ -208,7 +221,7 @@ export function LicenseManager({
               <th className="px-4 py-3">Nama</th>
               <th className="px-4 py-3">No. Lisensi</th>
               <th className="px-4 py-3">Tanggal Berlaku</th>
-              <th className="w-36 px-4 py-3 text-right">Aksi</th>
+              <th className="print-hide-col w-36 px-4 py-3 text-right">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/8 text-[13px] text-white/80">
@@ -227,7 +240,7 @@ export function LicenseManager({
                     <td className="px-4 py-3 font-medium text-white">{item.name}</td>
                     <td className="px-4 py-3 font-mono text-[12.5px] text-white/85">{item.licenseNumber}</td>
                     <td className="px-4 py-3 text-white/75">{formatDateId(item.validUntil)}</td>
-                    <td className="px-4 py-3">
+                    <td className="print-hide-col px-4 py-3">
                       {canWrite ? (
                         <div className="flex items-center justify-end gap-1.5">
                           <button
@@ -261,7 +274,7 @@ export function LicenseManager({
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-3 text-[12px] text-white/55">
+        <div className="no-print flex items-center justify-between gap-3 border-t border-white/10 pt-3 text-[12px] text-white/55">
           <span>
             Halaman {currentPage} dari {totalPages}
           </span>

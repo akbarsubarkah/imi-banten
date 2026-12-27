@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/utils";
 import { getKisActiveYear, kisGroupWhere, kisTotal, PAYMENT_STATUS_LABEL, rupiah } from "@/lib/kis";
 import { issueKisNumber, rejectKisPayment, verifyKisPayment } from "@/app/admin/actions";
 import { DeleteKisButton } from "@/components/admin/delete-kis-button";
+import { DirectPrintButton } from "@/components/admin/direct-print-button";
 import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 
 export const dynamic = "force-dynamic";
@@ -99,7 +100,8 @@ export default async function AdminKisPage({
             Buat kartu KIS langsung, verifikasi pembayaran transfer, terbitkan nomor KIS, dan cetak kartu ukuran KTP (85,6 × 54 mm).
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="no-print flex flex-wrap items-center gap-2">
+          <DirectPrintButton label="Cetak" className="btn btn-outline !px-3.5 !py-2.5 text-[10.5px]" />
           <a
             href={`/admin/export/kis?format=pdf${exportParams ? `&${exportParams}` : ""}`}
             className="btn btn-outline !px-3.5 !py-2.5 text-[10.5px]"
@@ -204,13 +206,24 @@ export default async function AdminKisPage({
         </form>
       </div>
 
+      <div className="print-only mb-4 border-b-2 border-slate-800 pb-3">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-slate-600">Ikatan Motor Indonesia — Provinsi Banten</p>
+        <h1 className="mt-1 text-lg font-extrabold uppercase text-slate-900">Laporan Pengajuan Kartu Izin Start (KIS)</h1>
+        <p className="mt-0.5 text-[11px] text-slate-600">Total data: {rows.length}</p>
+      </div>
+
       <div className="admin-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[980px] text-left">
             <thead>
               <tr className="border-b border-white/8 bg-white/[0.02]">
                 {["Kode", "Pemohon", "Jenis KIS", "Total transfer", "Bukti", "Status bayar", "KIS terbit", "Aksi"].map((h) => (
-                  <th key={h} className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">{h}</th>
+                  <th
+                    key={h}
+                    className={`px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45${h === "Aksi" ? " print-hide-col" : ""}`}
+                  >
+                    {h}
+                  </th>
                 ))}
               </tr>
             </thead>
@@ -252,7 +265,7 @@ export default async function AdminKisPage({
                     </span>
                   </td>
                   <td className="px-4 py-3 text-[11px] text-white/60">{r.kisNumber ?? "—"}</td>
-                  <td className="px-4 py-3">
+                  <td className="print-hide-col px-4 py-3">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {r.paymentStatus !== "terverifikasi" && (
                         <form action={verifyKisPayment}>

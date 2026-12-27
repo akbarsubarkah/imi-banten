@@ -8,6 +8,7 @@ import { getResource } from "@/lib/resources";
 import { deleteResource, quickStatusAction, syncOfficialStaffAction } from "@/app/admin/actions";
 import { StatusPill } from "@/components/ui/badge";
 import { formatDate } from "@/lib/utils";
+import { DirectPrintButton } from "@/components/admin/direct-print-button";
 import { SmartAutocomplete } from "@/components/ui/smart-autocomplete";
 
 export const dynamic = "force-dynamic";
@@ -65,7 +66,13 @@ export default async function ResourceListPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="print-only mb-4 border-b-2 border-slate-800 pb-3">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-slate-600">Ikatan Motor Indonesia — Provinsi Banten</p>
+        <h1 className="mt-1 text-lg font-extrabold uppercase text-slate-900">Daftar {resource.label}</h1>
+        <p className="mt-0.5 text-[11px] text-slate-600">Total data: {total}</p>
+      </div>
+
+      <div className="no-print flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.2em] text-red">Manajemen data</p>
           <h1 className="mt-2 font-[family-name:var(--font-display)] text-[26px] font-800 uppercase leading-none tracking-[-0.02em] text-white">{resource.label}</h1>
@@ -73,6 +80,7 @@ export default async function ResourceListPage({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="border border-white/10 px-3 py-2 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] text-white/40">{total} data</span>
+          <DirectPrintButton label="Cetak" className="btn btn-outline !px-3.5 !py-2.5 text-[10.5px]" />
           {exportable && (
             <>
               <a
@@ -160,7 +168,7 @@ export default async function ResourceListPage({
                 {resource.columns.map((c) => (
                   <th key={c.key} className="px-4 py-3 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/45">{c.label}</th>
                 ))}
-                <th className="px-4 py-3 text-right font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/35">Aksi</th>
+                <th className="print-hide-col px-4 py-3 text-right font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/35">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -198,7 +206,7 @@ export default async function ResourceListPage({
                       </td>
                     );
                   })}
-                  <td className="px-4 py-3">
+                  <td className="print-hide-col px-4 py-3">
                     <div className="flex items-center justify-end gap-1.5">
                       {resource.key === "persuratan" && (
                         <Link

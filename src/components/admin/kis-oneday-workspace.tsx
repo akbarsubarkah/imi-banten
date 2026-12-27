@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useMemo, useState } from "react";
+import { DirectPrintButton } from "@/components/admin/direct-print-button";
 import {
   UserPlus,
   LayoutDashboard,
@@ -752,7 +753,8 @@ export function KisOneDayWorkspace({
               ))}
             </select>
             {tab === "data" && (
-              <div className="ml-auto flex flex-wrap gap-2">
+              <div className="no-print ml-auto flex flex-wrap gap-2">
+                <DirectPrintButton label="Cetak" className="btn btn-outline !px-3.5 !py-2 text-[10.5px]" />
                 <a
                   href={`/admin/export/kis-oneday?format=pdf${exportQuery ? `&${exportQuery}` : ""}`}
                   className="btn btn-outline !px-3.5 !py-2 text-[10.5px]"
@@ -1030,6 +1032,7 @@ export function KisOneDayWorkspace({
                     Reset Filter
                   </button>
                 )}
+                <DirectPrintButton label="Cetak Laporan" className="btn btn-outline !px-3.5 !py-2 text-[10.5px]" />
                 <a
                   href={`/admin/export/kis-oneday?format=pdf${exportQuery ? `&${exportQuery}` : ""}`}
                   className="btn btn-outline !px-3.5 !py-2 text-[10.5px]"

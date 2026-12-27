@@ -141,7 +141,7 @@ export function AdminShell({
       {/* sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col border-r border-white/8 bg-[#07080a] transition-transform duration-300 xl:translate-x-0",
+          "no-print fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col border-r border-white/8 bg-[#07080a] transition-transform duration-300 xl:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -233,8 +233,8 @@ export function AdminShell({
       {open && <div className="fixed inset-0 z-40 bg-black/60 xl:hidden" onClick={() => setOpen(false)} />}
 
       {/* main */}
-      <div className="xl:pl-[248px]">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-white/8 bg-[#0a0b0d]/90 px-4 backdrop-blur-xl sm:px-6">
+      <div className="admin-shell-content xl:pl-[248px]">
+        <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-white/8 bg-[#0a0b0d]/90 px-4 backdrop-blur-xl sm:px-6">
           <div className="flex items-center gap-3">
             <button onClick={() => setOpen(true)} className="text-white/60 xl:hidden" aria-label="Buka menu">
               <Menu className="h-5 w-5" />
@@ -420,7 +420,7 @@ export function AdminShell({
           </div>
         </header>
 
-        <div className="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
+        <div className="admin-shell-inner px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
       </div>
     </div>
   );

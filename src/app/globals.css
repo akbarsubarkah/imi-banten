@@ -870,10 +870,39 @@ select.field option { background: #101214; color: #fff; }
   align-items: center;
 }
 
+.print-only {
+  display: none;
+}
+
 @media print {
   :root { color-scheme: light; }
   html, body { background: #fff !important; color: #111 !important; margin: 0 !important; padding: 0 !important; }
-  .no-print { display: none !important; }
+  .no-print, .print-hide-col { display: none !important; }
+  .print-only { display: block !important; }
+  .admin-shell { background: #fff !important; color: #111 !important; min-height: auto !important; }
+  .admin-shell-content { padding-left: 0 !important; }
+  .admin-shell-inner { padding: 0 !important; }
+  .admin-shell table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 11px !important;
+  }
+  .admin-shell table th,
+  .admin-shell table td {
+    background: #fff !important;
+    color: #111 !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 6px 8px !important;
+  }
+  .admin-shell table th {
+    background: #f1f5f9 !important;
+    font-weight: 700 !important;
+  }
+  .admin-shell table thead { display: table-header-group; }
+  .admin-shell table tr { break-inside: avoid; page-break-inside: avoid; }
+  .admin-shell table * { color: #111 !important; }
   .print-sheet {
     background: #fff !important;
     box-shadow: none !important;
