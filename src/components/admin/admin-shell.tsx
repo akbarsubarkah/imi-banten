@@ -23,6 +23,7 @@ const ICONS: Record<string, string> = {
   kis: "M3 6h18v12H3z M7 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3 M5 16c.5-1.4 3.5-1.4 4 0 M13 10h5 M13 13.5h5",
   "kis-oneday": "M3 6h18v12H3z M7 11h4 M7 14h6 M15 10l2 2 3-3",
   "scan-kis": "M4 8V4h4 M16 4h4v4 M4 16v4h4 M16 20h4v-4 M8 8h3v3H8z M13 8h3v3h-3z M8 13h3v3H8z M13 13h3v3h-3z",
+  lisensi: "M4 4h16v12H4z M8 8h8 M8 12h5 M15 16v5l2-1.5 2 1.5v-5",
   mitra: "M3 9l2-5h14l2 5 M4 9h16v11H4z M9 20v-6h6v6",
   pesan: "M3 6h18v12H3z M3 6l9 7 9-7",
   petugas: "M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0 M3 21v-1a7 7 0 0 1 11-5.8 M19 16v6 M16 19h6",

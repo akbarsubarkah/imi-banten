@@ -381,6 +381,7 @@ export const ADMIN_NAV: { group: string; items: { key: string; label: string }[]
       { key: "kis", label: "Pengajuan KIS" },
       { key: "kis-oneday", label: "KIS One Day" },
       { key: "scan-kis", label: "Scan QR KIS" },
+      { key: "lisensi", label: "Lisensi" },
       { key: "mitra", label: "Sponsor & UMKM" },
       { key: "pesan", label: "Pesan masuk" },
     ],

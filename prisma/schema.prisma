@@ -485,3 +485,16 @@ model KisCheckin {
   @@index([checkinStatus])
   @@index([checkinTime])
 }
+
+model License {
+  id            String   @id @default(cuid())
+  name          String
+  licenseNumber String
+  validUntil    DateTime
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([name])
+  @@index([licenseNumber])
+  @@index([validUntil])
+}

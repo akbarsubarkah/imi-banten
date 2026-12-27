@@ -33,6 +33,7 @@ export type Permission =
   | "registrations.write"
   | "messages.write"
   | "letters.write"
+  | "licenses.write"
   | "kis.scan"
   | "kis_oneday.serve"
   | "kis_oneday.manage"
@@ -47,14 +48,14 @@ const MATRIX: Record<Role, Permission[]> = {
   super_admin: [
     "news.write", "events.write", "clubs.write", "results.write",
     "gallery.write", "staff.write", "registrations.write",
-    "messages.write", "letters.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
+    "messages.write", "letters.write", "licenses.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
     "kis_oneday.checkin", "kis_oneday.checkin_monitor",
     "officers.manage", "users.write", "settings.write", "audit.read",
   ],
   admin: [
     "news.write", "events.write", "clubs.write", "results.write",
     "gallery.write", "staff.write", "registrations.write",
-    "messages.write", "letters.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
+    "messages.write", "letters.write", "licenses.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
     "kis_oneday.checkin", "kis_oneday.checkin_monitor", "officers.manage", "audit.read",
   ],
   editor: ["news.write", "gallery.write"],
