@@ -530,10 +530,22 @@ Peserta wajib memakai perlengkapan keselamatan lengkap dan membawa lisensi yang 
     ["Pengurus & Peserta di Backdrop Rakernas IMI 2026", "/img/rakernas-07.jpg", "Kegiatan"],
     ["Meja Delegasi IMI Banten pada Rakernas IMI 2026", "/img/rakernas-08.jpg", "Dokumentasi"],
     ["Delegasi IMI Banten di Rakernas IMI 2026 Pekanbaru", "/img/rakernas-09.jpg", "Kegiatan"],
+    ["Petugas Lintasan Bertugas di Area Start", "/img/pbs-01.jpg", "Kegiatan"],
+    ["Foto Bersama Panitia di Panggung Utama", "/img/pbs-02.jpg", "Kegiatan"],
+    ["Dokumentasi Ofisial di Area Kejuaraan", "/img/pbs-03.jpg", "Kegiatan"],
+    ["Koordinasi Panitia di Start Line B", "/img/pbs-04.jpg", "Kegiatan"],
+    ["Tim Panitia Penyelenggara Drag Series", "/img/pbs-05.jpg", "Kegiatan"],
+    ["Pimpinan & Panitia di Panggung KP3B Serang", "/img/pbs-06.jpg", "Kegiatan"],
+    ["Pembalap & Kru di Area Persiapan Start", "/img/pbs-07.jpg", "Kejuaraan"],
+    ["Pengawasan Area Grid Start oleh Panitia", "/img/pbs-08.jpg", "Kegiatan"],
+    ["Koordinasi Panitia & Keamanan Lintasan", "/img/pbs-09.jpg", "Kegiatan"],
+    ["Petugas & Ofisial di Area Paddock", "/img/pbs-10.jpg", "Kegiatan"],
+    ["Petugas Lintasan di Jalur Drag Bike", "/img/pbs-11.jpg", "Kegiatan"],
   ];
   for (const [title, url, category] of gallery) {
     const isXfile = url.includes("xfile-drag-");
     const isRakernas = url.includes("rakernas-");
+    const isPbs = url.includes("pbs-");
     await prisma.galleryItem.create({
       data: {
         title,
@@ -545,7 +557,9 @@ Peserta wajib memakai perlengkapan keselamatan lengkap dan membawa lisensi yang 
           ? "Aspira Premio Drag Series — X-File Auto Sport"
           : isRakernas
             ? "Rakernas IMI 2026 — Pekanbaru"
-            : "Dokumentasi contoh",
+            : isPbs
+              ? "PBS — Aspira Premio Drag Series"
+              : "Dokumentasi contoh",
       },
     });
   }

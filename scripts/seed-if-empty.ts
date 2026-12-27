@@ -154,6 +154,29 @@ async function main() {
     }
   }
 
+  // Pastikan 11 foto galeri pilihan PBS tersedia di production
+  const pbsGallery = [
+    ["Petugas Lintasan Bertugas di Area Start", "/img/pbs-01.jpg", "Kegiatan"],
+    ["Foto Bersama Panitia di Panggung Utama", "/img/pbs-02.jpg", "Kegiatan"],
+    ["Dokumentasi Ofisial di Area Kejuaraan", "/img/pbs-03.jpg", "Kegiatan"],
+    ["Koordinasi Panitia di Start Line B", "/img/pbs-04.jpg", "Kegiatan"],
+    ["Tim Panitia Penyelenggara Drag Series", "/img/pbs-05.jpg", "Kegiatan"],
+    ["Pimpinan & Panitia di Panggung KP3B Serang", "/img/pbs-06.jpg", "Kegiatan"],
+    ["Pembalap & Kru di Area Persiapan Start", "/img/pbs-07.jpg", "Kejuaraan"],
+    ["Pengawasan Area Grid Start oleh Panitia", "/img/pbs-08.jpg", "Kegiatan"],
+    ["Koordinasi Panitia & Keamanan Lintasan", "/img/pbs-09.jpg", "Kegiatan"],
+    ["Petugas & Ofisial di Area Paddock", "/img/pbs-10.jpg", "Kegiatan"],
+    ["Petugas Lintasan di Jalur Drag Bike", "/img/pbs-11.jpg", "Kegiatan"],
+  ] as const;
+
+  for (const [title, url, category] of pbsGallery) {
+    if (!existingGalleryUrls.has(url)) {
+      await prisma.galleryItem.create({
+        data: { title, url, type: "photo", category, thumbnail: url, eventName: "PBS — Aspira Premio Drag Series" },
+      });
+    }
+  }
+
   // Perbarui nomor WhatsApp resmi KIS, Sekretariat, serta Sponsor & UMKM
   const whatsappSettings: Record<string, string> = {
     phone: "+62 878-1118-8012",
