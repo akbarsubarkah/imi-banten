@@ -82,7 +82,7 @@ export function KisOneDayCard({
         </div>
         <div className="flex w-[48mm] shrink-0 flex-col items-center justify-center gap-[2.2mm]">
           <span className="inline-flex items-center justify-center whitespace-nowrap rounded-[1.5mm] bg-[#f2d600] px-[3.8mm] py-[1.5mm] text-center text-[3.4mm] font-black uppercase leading-none tracking-[0.07em] text-[#0a1440]">
-            {card.dayNumber ? `ONE DAY · HARI KE-${card.dayNumber}` : "ONE DAY"}
+            ONE DAY
           </span>
           <span className="w-full text-center text-[4mm] font-extrabold leading-none tracking-[0.08em] text-white/90">
             {year}
@@ -153,11 +153,6 @@ export function KisOneDayCard({
               <span className="font-bold text-[#52628e]">:</span>
               <dd className="truncate font-semibold text-[#1b2954]">{card.eventLocation}</dd>
             </div>
-            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Keperluan</dt>
-              <span className="font-bold text-[#52628e]">:</span>
-              <dd className="truncate font-semibold text-[#1b2954]">{card.purpose}</dd>
-            </div>
           </dl>
         </div>
 
@@ -182,11 +177,6 @@ export function KisOneDayCard({
             <span className="mt-[1.4mm] text-[2.9mm] font-extrabold uppercase tracking-[0.14em] text-[#52628e]">
               SCAN VERIFIKASI
             </span>
-            {card.dayNumber && (
-              <span className="mt-[0.6mm] rounded-[0.8mm] bg-[#e4ebf8] px-[2.4mm] py-[0.5mm] text-[2.6mm] font-black uppercase tracking-[0.12em] text-[#0c1b52]">
-                HARI KE-{card.dayNumber}
-              </span>
-            )}
           </div>
 
           <div className="w-full rounded-[1.8mm] border border-[#0c1b52] bg-[#0c1b52] px-[3mm] py-[2mm] text-center text-white">
