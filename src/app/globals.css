@@ -241,10 +241,22 @@ body {
   display: block; font-family: var(--font-cond); font-size: 11px; letter-spacing: .16em;
   text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 7px; font-weight: 600;
 }
-select.field option { background: #101214; color: #fff; }
+select.field option, select.admin-input option { background: #101214; color: #fff; }
+select.field, select.admin-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 12px;
+}
 
 .field-light {
   background: #fff; border-color: rgba(8,9,10,.16); color: #08090a;
+}
+select.field.field-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2308090a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
 }
 .field-light::placeholder { color: rgba(8,9,10,.35); }
 .field-light:focus { border-color: #08090a; background: #fff; }
