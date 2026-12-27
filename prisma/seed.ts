@@ -514,6 +514,13 @@ Peserta wajib memakai perlengkapan keselamatan lengkap dan membawa lisensi yang 
     ["Foto Bersama Juara & Ofisial Podium", "/img/xfile-drag-10.jpg", "Prestasi"],
     ["Start Drag Bike di Bawah Lampu Start", "/img/xfile-drag-11.jpg", "Kejuaraan"],
     ["Koordinasi Pembalap & Petugas Start", "/img/xfile-drag-12.jpg", "Kegiatan"],
+    ["Briefing & Penyerahan Penghargaan di Panggung Utama", "/img/xfile-drag-13.jpg", "Kegiatan"],
+    ["Pembalap Matic Bersiap di Grid Start", "/img/xfile-drag-14.jpg", "Kejuaraan"],
+    ["Close-Up Pembalap Motor Sport di Area Start", "/img/xfile-drag-15.jpg", "Kejuaraan"],
+    ["Pembalap Kelas Bebek Siap Meluncur di Lintasan", "/img/xfile-drag-16.jpg", "Kejuaraan"],
+    ["Persiapan Pembalap Kelas Matic di Paddock", "/img/xfile-drag-17.jpg", "Kegiatan"],
+    ["Dua Pembalap Juara di Panggung Podium", "/img/xfile-drag-18.jpg", "Prestasi"],
+    ["Koordinasi Akhir Pembalap & Panitia Start", "/img/xfile-drag-19.jpg", "Kegiatan"],
   ];
   for (const [title, url, category] of gallery) {
     const isXfile = url.includes("xfile-drag-");
