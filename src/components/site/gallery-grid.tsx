@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { X, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Play, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type GalleryEntry = {
@@ -48,11 +48,19 @@ export function GalleryGrid({ items }: { items: GalleryEntry[] }) {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
         {visible.map((item, i) => (
-          <button
+          <div
             key={item.id}
+            role="button"
+            tabIndex={0}
             onClick={() => setActive(i)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setActive(i);
+              }
+            }}
             className={cn(
-              "group relative overflow-hidden border border-white/8 bg-ink-3 text-left",
+              "group relative cursor-pointer overflow-hidden border border-white/8 bg-ink-3 text-left",
               i % 7 === 0 ? "col-span-2 row-span-2 aspect-[4/3]" : "aspect-square"
             )}
           >
@@ -64,6 +72,18 @@ export function GalleryGrid({ items }: { items: GalleryEntry[] }) {
               className="zoom object-cover opacity-90 transition group-hover:opacity-100"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+            {item.type !== "video" && (
+              <a
+                href={`/api/galeri/download/${item.id}`}
+                download
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`Unduh ${item.title}`}
+                title="Unduh foto"
+                className="absolute right-2.5 top-2.5 z-10 grid h-8 w-8 place-items-center border border-white/20 bg-black/60 text-white/85 backdrop-blur-sm transition hover:border-red hover:bg-red hover:text-ink"
+              >
+                <Download className="h-3.5 w-3.5" />
+              </a>
+            )}
             {item.type === "video" && (
               <span className="absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-black/40 backdrop-blur">
                 <Play className="h-4 w-4 fill-white text-white" />
@@ -73,7 +93,7 @@ export function GalleryGrid({ items }: { items: GalleryEntry[] }) {
               <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-red">{item.category}</p>
               <p className="mt-0.5 line-clamp-2 text-[12.5px] font-500 text-white">{item.title}</p>
             </div>
-          </button>
+          </div>
         ))}
       </div>
 
@@ -102,12 +122,23 @@ export function GalleryGrid({ items }: { items: GalleryEntry[] }) {
                 <Image src={current.url} alt={current.title} fill sizes="90vw" className="object-contain" />
               </div>
             )}
-            <div className="mt-4 flex items-center justify-between gap-4">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-red">{current.category}</p>
                 <p className="mt-1 text-sm text-white">{current.title}</p>
               </div>
-              <p className="text-[11px] text-white/40">{active! + 1} / {visible.length}</p>
+              <div className="flex items-center gap-4">
+                {current.type !== "video" && (
+                  <a
+                    href={`/api/galeri/download/${current.id}`}
+                    download
+                    className="btn !px-4 !py-2 text-[11px]"
+                  >
+                    <Download className="h-3.5 w-3.5" /> Unduh Foto
+                  </a>
+                )}
+                <p className="text-[11px] text-white/40">{active! + 1} / {visible.length}</p>
+              </div>
             </div>
           </div>
         </div>
