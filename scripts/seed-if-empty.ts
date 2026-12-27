@@ -92,6 +92,40 @@ async function main() {
     data: { value: "Pengurus Provinsi Ikatan Motor Indonesia (IMI) Banten — Masa Bakti 2022–2027 (SK 065/IMI/KEP/IV/2024)." },
   });
 
+  // Pastikan 12 foto galeri pilihan X-File Drag tersedia di database production
+  const xfileGallery = [
+    ["Pembalap & Mekanik di Grid Start", "/img/xfile-drag-01.jpg", "Kegiatan"],
+    ["Selebrasi Podium Juara 1–5", "/img/xfile-drag-02.jpg", "Prestasi"],
+    ["Persiapan Helm Pembalap Sebelum Start", "/img/xfile-drag-03.jpg", "Kejuaraan"],
+    ["Pembalap di Garis Start Kelas Bebek", "/img/xfile-drag-04.jpg", "Kejuaraan"],
+    ["Konsentrasi Pembalap di Grid Drag", "/img/xfile-drag-05.jpg", "Kejuaraan"],
+    ["Persiapan Start Kelas Sport / Bebek", "/img/xfile-drag-06.jpg", "Kejuaraan"],
+    ["Aksi Lepas Start di Lintasan Lurus", "/img/xfile-drag-07.jpg", "Kejuaraan"],
+    ["Persiapan Tim di Area Paddock", "/img/xfile-drag-08.jpg", "Kegiatan"],
+    ["Penyerahan Trofi Juara Drag Series", "/img/xfile-drag-09.jpg", "Prestasi"],
+    ["Foto Bersama Juara & Ofisial Podium", "/img/xfile-drag-10.jpg", "Prestasi"],
+    ["Start Drag Bike di Bawah Lampu Start", "/img/xfile-drag-11.jpg", "Kejuaraan"],
+    ["Koordinasi Pembalap & Petugas Start", "/img/xfile-drag-12.jpg", "Kegiatan"],
+  ] as const;
+
+  const existingGalleryUrls = new Set(
+    (await prisma.galleryItem.findMany({ select: { url: true } })).map((g) => g.url)
+  );
+  for (const [title, url, category] of xfileGallery) {
+    if (!existingGalleryUrls.has(url)) {
+      await prisma.galleryItem.create({
+        data: {
+          title,
+          url,
+          type: "photo",
+          category,
+          thumbnail: url,
+          eventName: "Aspira Premio Drag Series — X-File Auto Sport",
+        },
+      });
+    }
+  }
+
   // Perbarui nomor WhatsApp resmi KIS, Sekretariat, serta Sponsor & UMKM
   const whatsappSettings: Record<string, string> = {
     phone: "+62 878-1118-8012",
