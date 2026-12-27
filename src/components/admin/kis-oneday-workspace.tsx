@@ -634,21 +634,6 @@ export function KisOneDayWorkspace({
               />
             </div>
 
-            <div>
-              <label htmlFor="purpose" className="admin-label">Keperluan Pendaftaran (opsional)</label>
-              <input
-                id="purpose"
-                name="purpose"
-                type="text"
-                className="admin-input mt-1"
-                placeholder="Contoh: Kelas MP1 (opsional, otomatis dari Jenis KIS)"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="notes" className="admin-label">Catatan Internal</label>
-              <input id="notes" name="notes" type="text" className="admin-input mt-1" placeholder="Catatan petugas (opsional)" />
-            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/8 pt-4">
