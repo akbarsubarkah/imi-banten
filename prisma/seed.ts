@@ -502,10 +502,30 @@ Peserta wajib memakai perlengkapan keselamatan lengkap dan membawa lisensi yang 
     ["Sirkuit dari udara", "/img/gallery-10.jpg", "Lokasi"],
     ["Aksi tikungan cepat", "/img/gallery-11.jpg", "Kejuaraan"],
     ["Drag car di lintasan", "/img/gallery-12.jpg", "Kejuaraan"],
+    ["Pembalap & Mekanik di Grid Start", "/img/xfile-drag-01.jpg", "Kegiatan"],
+    ["Selebrasi Podium Juara 1–5", "/img/xfile-drag-02.jpg", "Prestasi"],
+    ["Persiapan Helm Pembalap Sebelum Start", "/img/xfile-drag-03.jpg", "Kejuaraan"],
+    ["Pembalap di Garis Start Kelas Bebek", "/img/xfile-drag-04.jpg", "Kejuaraan"],
+    ["Konsentrasi Pembalap di Grid Drag", "/img/xfile-drag-05.jpg", "Kejuaraan"],
+    ["Persiapan Start Kelas Sport / Bebek", "/img/xfile-drag-06.jpg", "Kejuaraan"],
+    ["Aksi Lepas Start di Lintasan Lurus", "/img/xfile-drag-07.jpg", "Kejuaraan"],
+    ["Persiapan Tim di Area Paddock", "/img/xfile-drag-08.jpg", "Kegiatan"],
+    ["Penyerahan Trofi Juara Drag Series", "/img/xfile-drag-09.jpg", "Prestasi"],
+    ["Foto Bersama Juara & Ofisial Podium", "/img/xfile-drag-10.jpg", "Prestasi"],
+    ["Start Drag Bike di Bawah Lampu Start", "/img/xfile-drag-11.jpg", "Kejuaraan"],
+    ["Koordinasi Pembalap & Petugas Start", "/img/xfile-drag-12.jpg", "Kegiatan"],
   ];
   for (const [title, url, category] of gallery) {
+    const isXfile = url.includes("xfile-drag-");
     await prisma.galleryItem.create({
-      data: { title, url, type: "photo", category, thumbnail: url, eventName: "Dokumentasi contoh" },
+      data: {
+        title,
+        url,
+        type: "photo",
+        category,
+        thumbnail: url,
+        eventName: isXfile ? "Aspira Premio Drag Series — X-File Auto Sport" : "Dokumentasi contoh",
+      },
     });
   }
 

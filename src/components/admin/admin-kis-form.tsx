@@ -219,12 +219,12 @@ export function AdminKisForm({
           <div className="sm:col-span-2">
             <label htmlFor="category" className="admin-label">Jenis KIS *</label>
             <select id="category" name="category" value={category} onChange={(e) => setCategory(e.target.value)} className="admin-input">
-              <optgroup label="Mobil — Rp275.000">
+              <optgroup label="Mobil — Rp300.000">
                 {KIS_CATEGORIES.filter((c) => c.group === "Mobil").map((c) => (
                   <option key={c.code} value={c.code}>{c.label}</option>
                 ))}
               </optgroup>
-              <optgroup label="Motor — Rp175.000">
+              <optgroup label="Motor — Rp200.000">
                 {KIS_CATEGORIES.filter((c) => c.group === "Motor").map((c) => (
                   <option key={c.code} value={c.code}>{c.label}</option>
                 ))}

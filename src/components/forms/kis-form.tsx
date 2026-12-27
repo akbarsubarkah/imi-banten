@@ -313,12 +313,12 @@ export function KisForm({ bank }: { bank: Bank }) {
         <div className="sm:col-span-2">
           <label htmlFor="category" className="field-label">Jenis KIS <span className="text-red">*</span></label>
           <select id="category" name="category" value={selected} onChange={(e) => setSelected(e.target.value)} className="field">
-            <optgroup label="Mobil — Rp275.000">
+            <optgroup label="Mobil — Rp300.000">
               {KIS_CATEGORIES.filter((c) => c.group === "Mobil").map((c) => (
                 <option key={c.code} value={c.code}>{c.label}</option>
               ))}
             </optgroup>
-            <optgroup label="Motor — Rp175.000">
+            <optgroup label="Motor — Rp200.000">
               {KIS_CATEGORIES.filter((c) => c.group === "Motor").map((c) => (
                 <option key={c.code} value={c.code}>{c.label}</option>
               ))}

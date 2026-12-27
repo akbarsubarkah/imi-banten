@@ -15,22 +15,22 @@ export type KisGroup = "Mobil" | "Motor";
 export type KisCategory = { code: string; label: string; group: KisGroup; price: number };
 
 export const KIS_CATEGORIES: KisCategory[] = [
-  { code: "A1 BALAP MOBIL", label: "A1 Balap Mobil", group: "Mobil", price: 275000 },
-  { code: "A1 DRAGRACE", label: "A1 Drag Race", group: "Mobil", price: 275000 },
-  { code: "B1 RALLY", label: "B1 Rally", group: "Mobil", price: 275000 },
-  { code: "B1 SPRINT", label: "B1 Sprint", group: "Mobil", price: 275000 },
-  { code: "B2 ADVENTURE OFF ROAD", label: "B2 Adventure Off Road", group: "Mobil", price: 275000 },
-  { code: "B2 SPEED OFF ROAD", label: "B2 Speed Off Road", group: "Mobil", price: 275000 },
-  { code: "B3 RALLY WISATA", label: "B3 Rally Wisata", group: "Mobil", price: 275000 },
-  { code: "B4 KARTING", label: "B4 Karting", group: "Mobil", price: 275000 },
-  { code: "B5 SLALOM", label: "B5 Slalom", group: "Mobil", price: 275000 },
-  { code: "B6 DRIFTING", label: "B6 Drifting", group: "Mobil", price: 275000 },
-  { code: "C1 BALAP MOTOR", label: "C1 Balap Motor", group: "Motor", price: 175000 },
-  { code: "C1 DRAGBIKE", label: "C1 Drag Bike", group: "Motor", price: 175000 },
-  { code: "C2 MOTOCROSS", label: "C2 Motocross", group: "Motor", price: 175000 },
-  { code: "C2 GRASSTRACK", label: "C2 Grass Track", group: "Motor", price: 175000 },
-  { code: "C2 SUPERMOTO", label: "C2 Supermoto", group: "Motor", price: 175000 },
-  { code: "C3 ADVENTURE TRAIL-ENDURO", label: "C3 Adventure Trail / Enduro", group: "Motor", price: 175000 },
+  { code: "A1 BALAP MOBIL", label: "A1 Balap Mobil", group: "Mobil", price: 300000 },
+  { code: "A1 DRAGRACE", label: "A1 Drag Race", group: "Mobil", price: 300000 },
+  { code: "B1 RALLY", label: "B1 Rally", group: "Mobil", price: 300000 },
+  { code: "B1 SPRINT", label: "B1 Sprint", group: "Mobil", price: 300000 },
+  { code: "B2 ADVENTURE OFF ROAD", label: "B2 Adventure Off Road", group: "Mobil", price: 300000 },
+  { code: "B2 SPEED OFF ROAD", label: "B2 Speed Off Road", group: "Mobil", price: 300000 },
+  { code: "B3 RALLY WISATA", label: "B3 Rally Wisata", group: "Mobil", price: 300000 },
+  { code: "B4 KARTING", label: "B4 Karting", group: "Mobil", price: 300000 },
+  { code: "B5 SLALOM", label: "B5 Slalom", group: "Mobil", price: 300000 },
+  { code: "B6 DRIFTING", label: "B6 Drifting", group: "Mobil", price: 300000 },
+  { code: "C1 BALAP MOTOR", label: "C1 Balap Motor", group: "Motor", price: 200000 },
+  { code: "C1 DRAGBIKE", label: "C1 Drag Bike", group: "Motor", price: 200000 },
+  { code: "C2 MOTOCROSS", label: "C2 Motocross", group: "Motor", price: 200000 },
+  { code: "C2 GRASSTRACK", label: "C2 Grass Track", group: "Motor", price: 200000 },
+  { code: "C2 SUPERMOTO", label: "C2 Supermoto", group: "Motor", price: 200000 },
+  { code: "C3 ADVENTURE TRAIL-ENDURO", label: "C3 Adventure Trail / Enduro", group: "Motor", price: 200000 },
 ];
 
 export function findKisCategory(code: string) {
