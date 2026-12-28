@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { AlertTriangle, Save, Trash2, ArrowLeft, Upload, Check } from "lucide-react";
 import { saveResource, deleteResource, type ActionState } from "@/app/admin/actions";
 import type { Field, Resource } from "@/lib/resources";
@@ -158,25 +158,13 @@ function FieldInput({
     case "image":
     case "file":
       return (
-        <div className="space-y-2">
-          <input id={field.name} name={field.name} defaultValue={value == null ? "" : String(value)} placeholder="/img/namafile.jpg atau https://…" className={className} />
-          <div className="flex items-center gap-3">
-            <label className="flex cursor-pointer items-center gap-2 border border-dashed border-white/15 px-3 py-2 text-[10.5px] text-white/40 transition hover:border-white/30 hover:text-white/70">
-              <Upload className="h-3 w-3" /> Unggah berkas
-              <input
-                type="file"
-                name={`${field.name}__file`}
-                className="hidden"
-                accept={field.type === "image" ? "image/*" : "image/*,.pdf,.doc,.docx,.xls,.xlsx"}
-                onChange={(e) => onFile(field.name, e.target.files?.[0] ?? null)}
-              />
-            </label>
-            <span className="text-[10px] text-white/20">Maks. 8 MB</span>
-          </div>
-          {(preview || (value && String(value).match(/\.(jpg|jpeg|png|webp|svg)$/i))) && (
-            <img src={preview ?? String(value)} alt="" className="mt-2 h-20 w-28 border border-white/10 object-cover" />
-          )}
-        </div>
+        <ImageOrFileField
+          field={field}
+          value={value}
+          preview={preview}
+          className={className}
+          onFile={onFile}
+        />
       );
     default:
       return <input id={field.name} name={field.name} defaultValue={value == null ? "" : String(value)} placeholder={field.placeholder} className={className} />;
@@ -234,6 +222,71 @@ function MultiSelectInput({
           );
         })}
       </div>
+    </div>
+  );
+}
+
+function ImageOrFileField({
+  field,
+  value,
+  preview,
+  className,
+  onFile,
+}: {
+  field: Field;
+  value: unknown;
+  preview?: string;
+  className: string;
+  onFile: (name: string, file: File | null) => void;
+}) {
+  const [textVal, setTextVal] = useState(value == null ? "" : String(value));
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  const displaySrc = preview || (textVal && textVal.match(/\.(jpg|jpeg|png|webp|svg)$/i) ? textVal : "");
+
+  const clearMedia = () => {
+    setTextVal("");
+    if (fileRef.current) fileRef.current.value = "";
+    onFile(field.name, null);
+  };
+
+  return (
+    <div className="space-y-2">
+      <input
+        id={field.name}
+        name={field.name}
+        value={textVal}
+        onChange={(e) => setTextVal(e.target.value)}
+        placeholder="/img/namafile.jpg atau https://…"
+        className={className}
+      />
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="flex cursor-pointer items-center gap-2 border border-dashed border-white/15 px-3 py-2 text-[10.5px] text-white/40 transition hover:border-white/30 hover:text-white/70">
+          <Upload className="h-3 w-3" /> Unggah berkas
+          <input
+            ref={fileRef}
+            type="file"
+            name={`${field.name}__file`}
+            className="hidden"
+            accept={field.type === "image" ? "image/*" : "image/*,.pdf,.doc,.docx,.xls,.xlsx"}
+            onChange={(e) => onFile(field.name, e.target.files?.[0] ?? null)}
+          />
+        </label>
+        {(textVal || preview) && (
+          <button
+            type="button"
+            onClick={clearMedia}
+            className="inline-flex items-center gap-1.5 border border-red/30 px-3 py-2 text-[10.5px] text-red-2 transition hover:bg-red/15"
+          >
+            <Trash2 className="h-3 w-3" /> Hapus {field.type === "image" ? "poster" : "berkas"}
+          </button>
+        )}
+        <span className="text-[10px] text-white/25">Maks. 8 MB</span>
+      </div>
+      {displaySrc && (
+        <div className="mt-2 inline-block border border-white/10 bg-[#050608] p-1.5">
+          <img src={displaySrc} alt="" className="max-h-40 w-auto object-contain" />
+        </div>
+      )}
     </div>
   );
 }

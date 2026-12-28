@@ -156,6 +156,29 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           </div>
 
           <aside className="space-y-4">
+            <div className="border border-white/10 bg-[#050608] p-4">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <p className="eyebrow text-red">Poster Kegiatan</p>
+                {event.cover && (
+                  <a
+                    href={event.cover}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] text-white/55 hover:text-white"
+                  >
+                    Perbesar <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
+              <a href={event.cover ?? "/img/hero-event.jpg"} target="_blank" rel="noreferrer" className="block">
+                <img
+                  src={event.cover ?? "/img/hero-event.jpg"}
+                  alt={`Poster ${event.title}`}
+                  className="max-h-[540px] w-full object-contain"
+                />
+              </a>
+            </div>
+
             <div className="border border-white/10 bg-white/[0.02] p-6">
               <p className="eyebrow text-red">Informasi agenda</p>
               <h2 className="mt-3 font-[family-name:var(--font-display)] text-[22px] font-700 leading-tight text-white">Kontak panitia</h2>

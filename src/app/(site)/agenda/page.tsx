@@ -61,15 +61,17 @@ export default async function AgendaPage({
             </div>
             <div>
               <p className="eyebrow text-white/35">Agenda mendatang</p>
-              <div className="mt-5 space-y-3">
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {upcoming.length > 0 ? (
                   upcoming.map((e) => <EventCard key={e.id} event={e} />)
                 ) : (
-                  <EmptyState
-                    title="Belum ada agenda mendatang"
-                    description="Agenda baru akan dipublikasikan melalui halaman ini. Silakan periksa kembali atau hubungi sekretariat untuk informasi kegiatan terdekat."
-                    action={<Link href="/kontak" className="btn btn-outline">Hubungi sekretariat</Link>}
-                  />
+                  <div className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
+                    <EmptyState
+                      title="Belum ada agenda mendatang"
+                      description="Agenda baru akan dipublikasikan melalui halaman ini. Silakan periksa kembali atau hubungi sekretariat untuk informasi kegiatan terdekat."
+                      action={<Link href="/kontak" className="btn btn-outline">Hubungi sekretariat</Link>}
+                    />
+                  </div>
                 )}
               </div>
             </div>
@@ -81,7 +83,7 @@ export default async function AgendaPage({
         <section className="border-t border-white/10 bg-ink py-14 lg:py-16">
           <div className="wrap">
             <p className="eyebrow text-white/35">Agenda yang telah berlangsung</p>
-            <div className="mt-6 grid gap-3 md:grid-cols-2">
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {past.map((e) => (
                 <EventCard key={e.id} event={e} />
               ))}

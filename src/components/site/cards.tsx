@@ -49,42 +49,61 @@ export function NewsCard({ article, large = false, index }: { article: Article; 
 
 export function EventCard({ event, compact = false }: { event: Event; compact?: boolean }) {
   const start = new Date(event.startAt);
+  const poster = event.cover?.trim() || "/img/hero-event.jpg";
   return (
     <Link
       href={`/agenda/${event.slug}`}
       className={cn(
-        "group relative flex gap-5 border border-white/10 bg-white/[0.02] p-5 transition hover:border-white/25 hover:bg-white/[0.04]",
-        compact ? "items-center" : "items-start"
+        "group relative flex overflow-hidden border border-white/10 bg-white/[0.02] transition hover:border-white/25 hover:bg-white/[0.04]",
+        compact ? "flex-row items-center gap-4 p-4" : "flex-col"
       )}
     >
-      <div className="flex w-[62px] shrink-0 flex-col items-center border border-white/12 py-2.5">
-        <span className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-red">
-          {start.toLocaleDateString("id-ID", { month: "short" })}
-        </span>
-        <span className="font-[family-name:var(--font-display)] text-[26px] font-800 leading-none text-white">
-          {String(start.getDate()).padStart(2, "0")}
-        </span>
-        <span className="mt-1 font-[family-name:var(--font-cond)] text-[9.5px] tracking-[0.1em] text-white/40">
-          {start.getFullYear()}
-        </span>
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.16em] text-red">{event.category}</span>
-          <span className="h-1 w-1 rounded-full bg-white/25" />
-          <span className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] text-white/40">
-            {statusLabel(event.status)}
+      {!compact && (
+        <div className="relative flex w-full items-center justify-center border-b border-white/10 bg-[#050608] p-3">
+          <img
+            src={poster}
+            alt={`Poster ${event.title}`}
+            loading="lazy"
+            className="max-h-[320px] w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+          />
+          {!event.cover?.trim() && (
+            <span className="absolute bottom-2 right-2 border border-white/15 bg-black/70 px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.14em] text-white/60">
+              IMI Banten
+            </span>
+          )}
+        </div>
+      )}
+
+      <div className={cn("flex flex-1 items-start gap-4", compact ? "p-0" : "p-5")}>
+        <div className="flex w-[58px] shrink-0 flex-col items-center border border-white/12 py-2">
+          <span className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-red">
+            {start.toLocaleDateString("id-ID", { month: "short" })}
+          </span>
+          <span className="font-[family-name:var(--font-display)] text-[24px] font-800 leading-none text-white">
+            {String(start.getDate()).padStart(2, "0")}
+          </span>
+          <span className="mt-1 font-[family-name:var(--font-cond)] text-[9.5px] tracking-[0.1em] text-white/40">
+            {start.getFullYear()}
           </span>
         </div>
-        <h3 className="mt-2 font-[family-name:var(--font-display)] text-[19px] font-700 leading-snug tracking-[-0.02em] text-white group-hover:text-white/85">
-          {event.title}
-        </h3>
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-white/40">
-          <span className="inline-flex items-center gap-1.5"><MapPin className="h-3 w-3" />{event.location}</span>
-          <span className="inline-flex items-center gap-1.5"><CalendarDays className="h-3 w-3" />{formatDate(event.startAt)}</span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.16em] text-red">{event.category}</span>
+            <span className="h-1 w-1 rounded-full bg-white/25" />
+            <span className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] text-white/40">
+              {statusLabel(event.status)}
+            </span>
+          </div>
+          <h3 className="mt-2 font-[family-name:var(--font-display)] text-[18px] font-700 leading-snug tracking-[-0.02em] text-white group-hover:text-white/85">
+            {event.title}
+          </h3>
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-white/45">
+            <span className="inline-flex items-center gap-1.5"><MapPin className="h-3 w-3" />{event.location}</span>
+            <span className="inline-flex items-center gap-1.5"><CalendarDays className="h-3 w-3" />{formatDate(event.startAt)}</span>
+          </div>
         </div>
+        <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-white/25 transition group-hover:text-red" />
       </div>
-      <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-white/25 transition group-hover:text-red" />
     </Link>
   );
 }
