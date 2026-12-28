@@ -399,8 +399,8 @@ export function PublicRecommendationList({
               <div className="mt-3 grid gap-4 sm:grid-cols-2">
                 <PublicField label="Nama Klub / Penyelenggara" name="clubName" placeholder="BRAAAPTRACK & OPTIMIZER Event Organizer" />
                 <PublicField label="Nama Ketua OC" name="ocName" placeholder="AHMAD FITRI YADI" />
-                <PublicField label="No. TKT" name="tktNumber" required={false} placeholder="Nomor TKT Klub (opsional)" />
-                <PublicField label="No. Lisensi IO / Penyelenggara" name="ioLicenseNumber" required={false} placeholder="Nomor Lisensi IO/EO (opsional)" />
+                <PublicField label="No. TKT (Tanda Klub Terdaftar)" name="tktNumber" required={false} placeholder="Nomor TKT Klub (opsional)" />
+                <PublicField label="No. Lisensi EO / Penyelenggara" name="ioLicenseNumber" required={false} placeholder="Nomor Lisensi EO/Penyelenggara (opsional)" />
                 <PublicField label="Nomor KTA IMI (OC)" name="ocKta" placeholder="111 154 8830" />
                 <PublicField label="Alamat Ketua OC" name="ocAddress" placeholder="Tangerang Selatan" />
               </div>
@@ -576,10 +576,10 @@ export function PublicRecommendationList({
                   <p className="text-xs text-white/60">{selected.clubName}</p>
                 )}
                 {selected.tktNumber && (
-                  <p className="text-xs text-white/55">No. TKT: {selected.tktNumber}</p>
+                  <p className="text-xs text-white/55">No. TKT (Tanda Klub Terdaftar): {selected.tktNumber}</p>
                 )}
                 {selected.ioLicenseNumber && (
-                  <p className="text-xs text-white/55">No. Lisensi IO: {selected.ioLicenseNumber}</p>
+                  <p className="text-xs text-white/55">No. Lisensi EO / Penyelenggara: {selected.ioLicenseNumber}</p>
                 )}
               </div>
               <div className="border border-white/10 bg-white/[0.02] p-3.5">

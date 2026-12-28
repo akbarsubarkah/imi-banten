@@ -180,20 +180,20 @@ export function RecommendationLetterTemplate({
                   <table className="w-full table-fixed border-collapse">
                     <tbody>
                       <tr>
-                        <td className="w-[46mm] py-[0.5px] align-top font-bold">Klub</td>
+                        <td className="w-[54mm] py-[0.5px] align-top font-bold">Klub</td>
                         <td className="w-[4mm] py-[0.5px] align-top">:</td>
                         <td className="break-words py-[0.5px] align-top font-bold">{rec.clubName}</td>
                       </tr>
                       {rec.tktNumber ? (
                         <tr>
-                          <td className="py-[0.5px] align-top">No. TKT</td>
+                          <td className="py-[0.5px] align-top">No. TKT (Tanda Klub Terdaftar)</td>
                           <td className="py-[0.5px] align-top">:</td>
                           <td className="break-words py-[0.5px] align-top">{rec.tktNumber}</td>
                         </tr>
                       ) : null}
                       {rec.ioLicenseNumber ? (
                         <tr>
-                          <td className="py-[0.5px] align-top">No. Lisensi IO</td>
+                          <td className="py-[0.5px] align-top">No. Lisensi EO / Penyelenggara</td>
                           <td className="py-[0.5px] align-top">:</td>
                           <td className="break-words py-[0.5px] align-top">{rec.ioLicenseNumber}</td>
                         </tr>

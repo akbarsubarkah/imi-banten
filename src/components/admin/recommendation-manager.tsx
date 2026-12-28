@@ -236,11 +236,10 @@ export function RecommendationManager({
 
       {notice && (
         <div
-          className={`flex items-center justify-between gap-3 border px-4 py-2.5 text-[12.5px] ${
-            notice.ok
+          className={`flex items-center justify-between gap-3 border px-4 py-2.5 text-[12.5px] ${notice.ok
               ? "border-emerald-400/35 bg-emerald-400/10 text-emerald-200"
               : "border-red/40 bg-red/10 text-red-2"
-          }`}
+            }`}
         >
           <span>{notice.text}</span>
           <button type="button" onClick={() => setNotice(null)} className="text-white/50 hover:text-white">
@@ -269,11 +268,10 @@ export function RecommendationManager({
                   key={s || "all"}
                   type="button"
                   onClick={() => setStatusFilter(s)}
-                  className={`border px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] transition ${
-                    statusFilter === s
+                  className={`border px-3 py-1.5 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] transition ${statusFilter === s
                       ? "border-red bg-red text-ink"
                       : "border-white/12 text-white/55 hover:border-white/35 hover:text-white"
-                  }`}
+                    }`}
                 >
                   {s === "" ? "Semua" : s === "draft" ? "Draft" : "Final"}
                 </button>
@@ -322,11 +320,10 @@ export function RecommendationManager({
                         </td>
                         <td className="px-4 py-3">
                           <span
-                            className={`inline-flex border px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] ${
-                              row.status === "final"
+                            className={`inline-flex border px-2 py-0.5 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] ${row.status === "final"
                                 ? "border-emerald-400/35 bg-emerald-400/10 text-emerald-300"
                                 : "border-amber-400/35 bg-amber-400/10 text-amber-300"
-                            }`}
+                              }`}
                           >
                             {row.status === "final" ? "Final" : "Draft"}
                           </span>
@@ -541,12 +538,12 @@ export function RecommendationManager({
                   <input id="ocName" name="ocName" required defaultValue={editing?.ocName ?? ""} className="admin-input" />
                 </div>
                 <div>
-                  <label htmlFor="tktNumber" className="admin-label">No. TKT</label>
+                  <label htmlFor="tktNumber" className="admin-label">No. TKT (Tanda Klub Terdaftar)</label>
                   <input id="tktNumber" name="tktNumber" defaultValue={editing?.tktNumber ?? ""} className="admin-input font-mono" placeholder="Nomor TKT Klub (opsional)" />
                 </div>
                 <div>
-                  <label htmlFor="ioLicenseNumber" className="admin-label">No. Lisensi IO / Penyelenggara</label>
-                  <input id="ioLicenseNumber" name="ioLicenseNumber" defaultValue={editing?.ioLicenseNumber ?? ""} className="admin-input font-mono" placeholder="Nomor Lisensi IO/EO (opsional)" />
+                  <label htmlFor="ioLicenseNumber" className="admin-label">No. Lisensi EO / Penyelenggara</label>
+                  <input id="ioLicenseNumber" name="ioLicenseNumber" defaultValue={editing?.ioLicenseNumber ?? ""} className="admin-input font-mono" placeholder="Nomor Lisensi EO/Penyelenggara (opsional)" />
                 </div>
                 <div>
                   <label htmlFor="ocKta" className="admin-label">Nomor KTA IMI (OC)</label>
