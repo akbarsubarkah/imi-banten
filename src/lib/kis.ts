@@ -15,22 +15,26 @@ export type KisGroup = "Mobil" | "Motor";
 export type KisCategory = { code: string; label: string; group: KisGroup; price: number };
 
 export const KIS_CATEGORIES: KisCategory[] = [
-  { code: "A1 BALAP MOBIL", label: "A1 Balap Mobil", group: "Mobil", price: 300000 },
-  { code: "A1 DRAGRACE", label: "A1 Drag Race", group: "Mobil", price: 300000 },
-  { code: "B1 RALLY", label: "B1 Rally", group: "Mobil", price: 300000 },
-  { code: "B1 SPRINT", label: "B1 Sprint", group: "Mobil", price: 300000 },
-  { code: "B2 ADVENTURE OFF ROAD", label: "B2 Adventure Off Road", group: "Mobil", price: 300000 },
-  { code: "B2 SPEED OFF ROAD", label: "B2 Speed Off Road", group: "Mobil", price: 300000 },
-  { code: "B3 RALLY WISATA", label: "B3 Rally Wisata", group: "Mobil", price: 300000 },
-  { code: "B4 KARTING", label: "B4 Karting", group: "Mobil", price: 300000 },
-  { code: "B5 SLALOM", label: "B5 Slalom", group: "Mobil", price: 300000 },
-  { code: "B6 DRIFTING", label: "B6 Drifting", group: "Mobil", price: 300000 },
+  { code: "A1 BALAP MOBIL", label: "A1 Balap Mobil", group: "Mobil", price: 350000 },
+  { code: "A2 DRAGRACE", label: "A2 Drag Race", group: "Mobil", price: 350000 },
+  { code: "B1 RALLY", label: "B1 Rally", group: "Mobil", price: 350000 },
+  { code: "B1 SPRINT RALLY", label: "B1 Sprint Rally", group: "Mobil", price: 350000 },
+  { code: "B2 ADVENTURE OFF ROAD", label: "B2 Adventure Off Road", group: "Mobil", price: 350000 },
+  { code: "B2 SPEED OFF ROAD", label: "B2 Speed Off Road", group: "Mobil", price: 350000 },
+  { code: "B3 TIME RALLY", label: "B3 Time Rally", group: "Mobil", price: 350000 },
+  { code: "B4 KARTING", label: "B4 Karting", group: "Mobil", price: 350000 },
+  { code: "B5 SLALOM", label: "B5 Slalom", group: "Mobil", price: 350000 },
+  { code: "B6 DRIFTING", label: "B6 Drifting", group: "Mobil", price: 350000 },
   { code: "C1 BALAP MOTOR", label: "C1 Balap Motor", group: "Motor", price: 200000 },
   { code: "C1 DRAGBIKE", label: "C1 Drag Bike", group: "Motor", price: 200000 },
-  { code: "C2 MOTOCROSS", label: "C2 Motocross", group: "Motor", price: 200000 },
-  { code: "C2 GRASSTRACK", label: "C2 Grass Track", group: "Motor", price: 200000 },
+  { code: "C1 SLALOM", label: "C1 Slalom", group: "Motor", price: 200000 },
+  { code: "C1 FREESTYLE", label: "C1 Freestyle", group: "Motor", price: 200000 },
+  { code: "C2 MOTOCROSS/SUPERCROSS", label: "C2 Motocross / Supercross", group: "Motor", price: 200000 },
+  { code: "C2 ENDURO", label: "C2 Enduro", group: "Motor", price: 200000 },
   { code: "C2 SUPERMOTO", label: "C2 Supermoto", group: "Motor", price: 200000 },
-  { code: "C3 ADVENTURE TRAIL-ENDURO", label: "C3 Adventure Trail / Enduro", group: "Motor", price: 200000 },
+  { code: "C2 GRASSTRACK", label: "C2 Grass Track", group: "Motor", price: 200000 },
+  { code: "C1/C2 RALLY", label: "C1/C2 Rally", group: "Motor", price: 200000 },
+  { code: "C2 ADVENTURE", label: "C2 Adventure", group: "Motor", price: 200000 },
 ];
 
 export function findKisCategory(code: string) {
@@ -42,10 +46,12 @@ export function getKisGroup(category?: string | null): KisGroup | null {
   if (!raw) return null;
   const matched = KIS_CATEGORIES.find((c) => c.code.toUpperCase() === raw);
   if (matched) return matched.group;
-  if (/^(A\d|B\d)/.test(raw) || raw.includes("MOBIL") || raw.includes("KARTING") || raw.includes("SLALOM") || raw.includes("DRIFT") || raw.includes("RALLY") || raw.includes("DRAGRACE")) {
+  if (/^C\d/.test(raw)) return "Motor";
+  if (/^(A\d|B\d)/.test(raw)) return "Mobil";
+  if (raw.includes("MOBIL") || raw.includes("KARTING") || raw.includes("SLALOM") || raw.includes("DRIFT") || raw.includes("RALLY") || raw.includes("DRAGRACE")) {
     return "Mobil";
   }
-  if (/^C\d/.test(raw) || raw.includes("MOTOR") || raw.includes("MOTOCROSS") || raw.includes("GRASSTRACK") || raw.includes("SUPERMOTO") || raw.includes("DRAGBIKE") || raw.includes("TRAIL")) {
+  if (raw.includes("MOTOR") || raw.includes("MOTOCROSS") || raw.includes("SUPERCROSS") || raw.includes("GRASSTRACK") || raw.includes("SUPERMOTO") || raw.includes("DRAGBIKE") || raw.includes("TRAIL") || raw.includes("ENDURO") || raw.includes("FREESTYLE")) {
     return "Motor";
   }
   return null;
@@ -54,7 +60,7 @@ export function getKisGroup(category?: string | null): KisGroup | null {
 export function kisGroupWhere(group?: string | null) {
   if (group !== "Motor" && group !== "Mobil") return null;
   const codes = KIS_CATEGORIES.filter((c) => c.group === group).map((c) => c.code);
-  const prefixes = group === "Motor" ? ["C1", "C2", "C3"] : ["A1", "B1", "B2", "B3", "B4", "B5", "B6"];
+  const prefixes = group === "Motor" ? ["C1", "C2", "C3"] : ["A1", "A2", "B1", "B2", "B3", "B4", "B5", "B6"];
   return {
     OR: [
       { category: { in: codes } },

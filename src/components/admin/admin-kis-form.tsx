@@ -219,7 +219,7 @@ export function AdminKisForm({
           <div className="sm:col-span-2">
             <label htmlFor="category" className="admin-label">Jenis KIS *</label>
             <select id="category" name="category" value={category} onChange={(e) => setCategory(e.target.value)} className="admin-input">
-              <optgroup label="Mobil — Rp300.000">
+              <optgroup label="Mobil — Rp350.000">
                 {KIS_CATEGORIES.filter((c) => c.group === "Mobil").map((c) => (
                   <option key={c.code} value={c.code}>{c.label}</option>
                 ))}

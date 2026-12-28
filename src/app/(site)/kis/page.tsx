@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 export const metadata = {
   title: "Pembuatan KIS — Kartu Izin Start",
   description:
-    "Ajukan Kartu Izin Start (KIS) IMI Provinsi Banten 2026 secara daring. Biaya mobil Rp300.000, motor Rp200.000, siap cetak ukuran KTP (85,6 × 54 mm).",
+    "Ajukan Kartu Izin Start (KIS) IMI Provinsi Banten 2026 secara daring. Biaya mobil Rp350.000, motor Rp200.000, siap cetak ukuran KTP (85,6 × 54 mm).",
 };
 
 export default async function KisPage() {
@@ -54,7 +54,7 @@ export default async function KisPage() {
           />
 
           <div className="mt-10 grid gap-px border border-white/10 bg-white/8 md:grid-cols-2">
-            {[{ title: "Mobil", rows: mobil, price: 300000 }, { title: "Motor", rows: motor, price: 200000 }].map((group) => (
+            {[{ title: "Mobil", rows: mobil, price: 350000 }, { title: "Motor", rows: motor, price: 200000 }].map((group) => (
               <div key={group.title} className="bg-ink p-6 lg:p-8">
                 <div className="flex items-end justify-between border-b border-white/10 pb-4">
                   <div>
