@@ -606,6 +606,7 @@ export async function deleteKisApplication(formData: FormData) {
 
 /* -------------------------------- settings -------------------------------- */
 export async function saveSettings(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const tStart = performance.now();
   const user = await requireUser();
   if (!can(user.role, "settings.write")) {
     return { ok: false, message: "Anda tidak memiliki izin mengubah pengaturan." };
@@ -616,12 +617,15 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
     entries.push([key, String(value)]);
   }
 
+  let uploadMs = Number(formData.get("__uploadMs") ?? 0) || 0;
   const adVideoFile = formData.get("intro_ad_video__file");
   if (adVideoFile instanceof File && adVideoFile.size > 0) {
     if (adVideoFile.size > 20 * 1024 * 1024) {
       return { ok: false, message: "Ukuran video iklan maksimal 20 MB." };
     }
+    const tUpload = performance.now();
     const uploadedUrl = await saveUploadFile(adVideoFile, "iklan-intro");
+    uploadMs += Math.round(performance.now() - tUpload);
     const idx = entries.findIndex(([k]) => k === "intro_ad_video");
     if (idx >= 0) {
       entries[idx] = ["intro_ad_video", uploadedUrl];
@@ -630,14 +634,28 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
     }
   }
 
-  for (const [key, value] of entries) {
-    await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
-  }
+  const tDbStart = performance.now();
+  await Promise.all(
+    entries.map(([key, value]) =>
+      prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } })
+    )
+  );
+  const dbMs = Math.round(performance.now() - tDbStart);
+
   await logAudit({ userId: user.id, userName: user.name, action: "update", entity: "settings", detail: `Memperbarui ${entries.length} pengaturan situs` });
   revalidateTag("site-settings");
   revalidatePath("/", "layout");
   revalidatePath("/admin/pengaturan");
-  return { ok: true, message: "Pengaturan tersimpan dan langsung diterapkan pada situs." };
+
+  const totalMs = Math.round(performance.now() - tStart);
+  console.info(`[saveSettings] entries=${entries.length} uploadMs=${uploadMs}ms dbMs=${dbMs}ms totalMs=${totalMs}ms`);
+
+  const timingNote =
+    uploadMs > 0
+      ? ` (Upload: ${(uploadMs / 1000).toFixed(2)} dtk · Database: ${(dbMs / 1000).toFixed(2)} dtk)`
+      : ` (Database: ${(dbMs / 1000).toFixed(2)} dtk)`;
+
+  return { ok: true, message: `Pengaturan tersimpan dan langsung diterapkan pada situs.${timingNote}` };
 }
 
 export async function changeOwnPassword(_prev: ActionState, formData: FormData): Promise<ActionState> {
