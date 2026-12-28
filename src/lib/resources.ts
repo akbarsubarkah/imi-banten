@@ -390,6 +390,7 @@ export const ADMIN_NAV: { group: string; items: { key: string; label: string }[]
     group: "Sistem",
     items: [
       { key: "persuratan", label: "Persuratan" },
+      { key: "rekomendasi", label: "Rekomendasi" },
       { key: "petugas", label: "Manajemen Petugas" },
       { key: "pengguna", label: "Pengguna" },
       { key: "pengaturan", label: "Pengaturan" },

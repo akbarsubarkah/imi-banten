@@ -29,6 +29,7 @@ const ICONS: Record<string, string> = {
   petugas: "M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0 M3 21v-1a7 7 0 0 1 11-5.8 M19 16v6 M16 19h6",
   pengguna: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M4 21v-1a8 8 0 0 1 16 0v1",
   persuratan: "M4 5h16v14H4z M4 7l8 6 8-6 M8 15h8",
+  rekomendasi: "M6 3h9l5 5v13H6z M15 3v5h5 M9 13h6 M9 17h4 M9 9h3",
   pengaturan: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.4A1.7 1.7 0 0 0 10.6 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6 1h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1z",
   audit: "M9 11l2 2 4-4 M4 5h16v16H4z",
 };
@@ -126,6 +127,7 @@ export function AdminShell({
       if (item.key === "scan-kis") return can(user.role, "kis.scan") || can(user.role, "kis_oneday.checkin");
       if (item.key === "kis-oneday") return can(user.role, "kis_oneday.serve") || can(user.role, "kis_oneday.manage");
       if (item.key === "persuratan") return can(user.role, "letters.write");
+      if (item.key === "rekomendasi") return can(user.role, "recommendations.write");
       return canView(user.role, item.key);
     }),
   })).filter((g) => g.items.length > 0);

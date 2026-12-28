@@ -498,3 +498,47 @@ model License {
   @@index([licenseNumber])
   @@index([validUntil])
 }
+
+model Recommendation {
+  id               String   @id @default(cuid())
+  letterNumber     String   @unique
+  issuedDate       DateTime
+  issuedPlace      String   @default("Serang")
+  status           String   @default("draft") // draft | final
+  eventName        String
+  eventDaysDate    String
+  eventTime        String
+  eventLocation    String
+  organizerName    String
+  requestLetterNo  String
+  requestSubject   String   @default("Permohonan Rekomendasi Penyelenggaraan Kegiatan")
+  clubName         String
+  ocName           String
+  ocKta            String
+  ocAddress        String
+  rcName           String
+  rcKta            String
+  rcLicense        String
+  rcAddress        String
+  secName          String
+  secKta           String
+  secLicense       String
+  secAddress       String
+  scrutName        String
+  scrutKta         String
+  scrutLicense     String
+  scrutAddress     String
+  juryName         String
+  juryKta          String
+  juryLicense      String
+  juryProvince     String   @default("IMI Banten")
+  notes            String
+  ccList           String
+  createdById      String?
+  createdByName    String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([issuedDate])
+  @@index([status])
+}
