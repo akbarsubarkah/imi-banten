@@ -63,7 +63,6 @@ export async function createLicenseAction(
   });
 
   revalidatePath("/admin/lisensi");
-  revalidatePath("/lisensi");
   return { ok: true, message: "Data lisensi berhasil ditambahkan." };
 }
 
@@ -106,7 +105,6 @@ export async function updateLicenseAction(
   });
 
   revalidatePath("/admin/lisensi");
-  revalidatePath("/lisensi");
   return { ok: true, message: "Data lisensi berhasil diperbarui." };
 }
 
@@ -138,6 +136,5 @@ export async function deleteLicenseAction(id: string): Promise<LicenseActionStat
   });
 
   revalidatePath("/admin/lisensi");
-  revalidatePath("/lisensi");
   return { ok: true, message: "Data lisensi berhasil dihapus." };
 }
