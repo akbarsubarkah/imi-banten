@@ -513,6 +513,8 @@ model Recommendation {
   requestLetterNo  String
   requestSubject   String   @default("Permohonan Rekomendasi Penyelenggaraan Kegiatan")
   clubName         String
+  tktNumber        String   @default("")
+  ioLicenseNumber  String   @default("")
   ocName           String
   ocKta            String
   ocAddress        String

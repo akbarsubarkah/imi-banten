@@ -33,6 +33,8 @@ export default async function PublicRekomendasiPage() {
         eventLocation: true,
         organizerName: true,
         clubName: true,
+        tktNumber: true,
+        ioLicenseNumber: true,
         ocName: true,
         rcName: true,
         secName: true,

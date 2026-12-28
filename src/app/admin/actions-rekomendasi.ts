@@ -30,6 +30,8 @@ function parseRecommendationForm(formData: FormData) {
   const requestSubject = get("requestSubject") || "Permohonan Rekomendasi Penyelenggaraan Kegiatan";
 
   const clubName = get("clubName") || organizerName;
+  const tktNumber = get("tktNumber");
+  const ioLicenseNumber = get("ioLicenseNumber");
   const ocName = get("ocName");
   const ocKta = get("ocKta") || "-";
   const ocAddress = get("ocAddress") || "-";
@@ -89,6 +91,8 @@ function parseRecommendationForm(formData: FormData) {
       requestLetterNo,
       requestSubject,
       clubName,
+      tktNumber,
+      ioLicenseNumber,
       ocName,
       ocKta,
       ocAddress,

@@ -11,6 +11,8 @@ export type RecommendationLetterData = {
   requestLetterNo: string;
   requestSubject: string;
   clubName: string;
+  tktNumber?: string;
+  ioLicenseNumber?: string;
   ocName: string;
   ocKta: string;
   ocAddress: string;
@@ -182,6 +184,20 @@ export function RecommendationLetterTemplate({
                         <td className="w-[4mm] py-[0.5px] align-top">:</td>
                         <td className="break-words py-[0.5px] align-top font-bold">{rec.clubName}</td>
                       </tr>
+                      {rec.tktNumber ? (
+                        <tr>
+                          <td className="py-[0.5px] align-top">No. TKT</td>
+                          <td className="py-[0.5px] align-top">:</td>
+                          <td className="break-words py-[0.5px] align-top">{rec.tktNumber}</td>
+                        </tr>
+                      ) : null}
+                      {rec.ioLicenseNumber ? (
+                        <tr>
+                          <td className="py-[0.5px] align-top">No. Lisensi IO</td>
+                          <td className="py-[0.5px] align-top">:</td>
+                          <td className="break-words py-[0.5px] align-top">{rec.ioLicenseNumber}</td>
+                        </tr>
+                      ) : null}
                       <tr>
                         <td colSpan={3} className="pt-0.5 font-normal">
                           Ketua Panitia Penyelenggara (OC)

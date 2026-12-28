@@ -35,6 +35,8 @@ export type RecommendationRow = {
   requestLetterNo: string;
   requestSubject: string;
   clubName: string;
+  tktNumber: string;
+  ioLicenseNumber: string;
   ocName: string;
   ocKta: string;
   ocAddress: string;
@@ -537,6 +539,14 @@ export function RecommendationManager({
                 <div>
                   <label htmlFor="ocName" className="admin-label">Nama Ketua Panitia (OC) *</label>
                   <input id="ocName" name="ocName" required defaultValue={editing?.ocName ?? ""} className="admin-input" />
+                </div>
+                <div>
+                  <label htmlFor="tktNumber" className="admin-label">No. TKT</label>
+                  <input id="tktNumber" name="tktNumber" defaultValue={editing?.tktNumber ?? ""} className="admin-input font-mono" placeholder="Nomor TKT Klub (opsional)" />
+                </div>
+                <div>
+                  <label htmlFor="ioLicenseNumber" className="admin-label">No. Lisensi IO / Penyelenggara</label>
+                  <input id="ioLicenseNumber" name="ioLicenseNumber" defaultValue={editing?.ioLicenseNumber ?? ""} className="admin-input font-mono" placeholder="Nomor Lisensi IO/EO (opsional)" />
                 </div>
                 <div>
                   <label htmlFor="ocKta" className="admin-label">Nomor KTA IMI (OC)</label>

@@ -38,6 +38,8 @@ export default async function RecommendationsPage() {
     requestLetterNo: r.requestLetterNo,
     requestSubject: r.requestSubject,
     clubName: r.clubName,
+    tktNumber: r.tktNumber,
+    ioLicenseNumber: r.ioLicenseNumber,
     ocName: r.ocName,
     ocKta: r.ocKta,
     ocAddress: r.ocAddress,

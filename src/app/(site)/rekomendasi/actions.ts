@@ -92,6 +92,8 @@ export async function submitPublicRecommendationAction(
         requestLetterNo: str(formData, "requestLetterNo"),
         requestSubject: str(formData, "requestSubject"),
         clubName: str(formData, "clubName"),
+        tktNumber: str(formData, "tktNumber"),
+        ioLicenseNumber: str(formData, "ioLicenseNumber"),
         ocName: str(formData, "ocName"),
         ocKta: str(formData, "ocKta"),
         ocAddress: str(formData, "ocAddress"),
