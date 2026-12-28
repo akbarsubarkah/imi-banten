@@ -1,4 +1,5 @@
 import { Download } from "lucide-react";
+import { CleanupDummyButton } from "@/components/admin/cleanup-dummy-button";
 import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { redirect } from "next/navigation";
@@ -26,13 +27,16 @@ export default async function SettingsPage() {
           </p>
         </div>
         {user.role === "super_admin" && (
-          <a
-            href="/api/admin/backup-db"
-            download
-            className="btn btn-outline !px-4 !py-2.5 text-[10.5px]"
-          >
-            <Download className="h-3.5 w-3.5" /> Backup Database (JSON)
-          </a>
+          <div className="flex flex-wrap items-start gap-2">
+            <a
+              href="/api/admin/backup-db"
+              download
+              className="btn btn-outline !px-4 !py-2.5 text-[10.5px]"
+            >
+              <Download className="h-3.5 w-3.5" /> Backup Database (JSON)
+            </a>
+            <CleanupDummyButton />
+          </div>
         )}
       </div>
 
