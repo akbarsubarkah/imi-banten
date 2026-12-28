@@ -1,3 +1,4 @@
+import { Download } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { redirect } from "next/navigation";
@@ -16,12 +17,23 @@ export default async function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.2em] text-red">Pengaturan</p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-[26px] font-800 uppercase leading-none tracking-[-0.02em] text-white">Identitas &amp; kontak situs</h1>
-        <p className="mt-2 max-w-2xl text-[12px] text-white/40">
-          Perubahan pada halaman ini langsung memengaruhi header, footer, halaman kontak, dan metadata situs publik.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.2em] text-red">Pengaturan</p>
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-[26px] font-800 uppercase leading-none tracking-[-0.02em] text-white">Identitas &amp; kontak situs</h1>
+          <p className="mt-2 max-w-2xl text-[12px] text-white/40">
+            Perubahan pada halaman ini langsung memengaruhi header, footer, halaman kontak, dan metadata situs publik.
+          </p>
+        </div>
+        {user.role === "super_admin" && (
+          <a
+            href="/api/admin/backup-db"
+            download
+            className="btn btn-outline !px-4 !py-2.5 text-[10.5px]"
+          >
+            <Download className="h-3.5 w-3.5" /> Backup Database (JSON)
+          </a>
+        )}
       </div>
 
       <SettingsForm settings={settings} />
