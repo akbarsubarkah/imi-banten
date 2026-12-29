@@ -10,7 +10,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   hero_title: "Ikatan Motor Indonesia Provinsi Banten",
   hero_desc:
     "Rumah bagi klub, atlet, penyelenggara, dan pecinta otomotif di seluruh Banten.",
-  address: "Sekretariat IMI Provinsi Banten — alamat resmi belum dipublikasikan",
+  address: "Jl. Saribanon Cluster De'Casa Blok A, Kota Serang, Banten",
   city: "Serang, Banten",
   phone: "+62 878-1118-8012",
   whatsapp: "6287811188012",
@@ -19,7 +19,8 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   facebook: "https://www.facebook.com/",
   youtube: "https://www.youtube.com/",
   tiktok: "https://www.tiktok.com/",
-  maps_query: "Banten, Indonesia",
+  maps_query: "-6.1233488,106.1671335",
+  maps_url: "https://maps.app.goo.gl/pBmLSmMoXdTsKNgR9",
   office_hours: "Senin–Jumat, 09.00–16.00 WIB",
   about_short:
     "IMI Banten merupakan Pengurus Provinsi Ikatan Motor Indonesia Banten yang menaungi Cabang Olahraga Bermotor, Olahraga Mobil dan Sport Tourism di 8 (Delapan) Kabupaten/Kota yang terdiri dari Kabupaten Lebak, Kabupaten Pandeglang, Kabupaten Serang, Kota Serang, Kota Cilegon, Kabupaten Tangerang, Kota Tangerang dan Kota Tangerang Selatan.",
@@ -55,6 +56,24 @@ export function buildWhatsappUrl(rawPhone?: string, text?: string): string {
   const normalized = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
   const query = text ? `?text=${encodeURIComponent(text)}` : "";
   return `https://wa.me/${normalized}${query}`;
+}
+
+export const OFFICE_MAPS_URL = "https://maps.app.goo.gl/pBmLSmMoXdTsKNgR9";
+export const OFFICE_MAPS_COORDS = "-6.1233488,106.1671335";
+
+export function buildOfficeMapsUrl(settings: SiteSettings): string {
+  const url = (settings.maps_url ?? "").trim();
+  if (/^https?:\/\//i.test(url)) return url;
+  const q = (settings.maps_query ?? "").trim();
+  if (/^https?:\/\//i.test(q)) return q;
+  if (!q || q.toLowerCase() === "banten, indonesia") return OFFICE_MAPS_URL;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
+export function buildOfficeMapsEmbedQuery(settings: SiteSettings): string {
+  const q = (settings.maps_query ?? "").trim();
+  if (!q || q.toLowerCase() === "banten, indonesia") return OFFICE_MAPS_COORDS;
+  return q;
 }
 
 const loadSettingsCached = unstable_cache(

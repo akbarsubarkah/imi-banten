@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo, SocialIcon } from "./logo";
-import { NAV, buildWhatsappUrl } from "@/lib/site";
+import { NAV, buildOfficeMapsUrl, buildWhatsappUrl } from "@/lib/site";
 import type { SiteSettings } from "@/lib/site";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
@@ -83,7 +83,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               <a href={`mailto:${settings.email}`} className="block transition hover:text-white">{settings.email}</a>
             </div>
             <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.maps_query)}`}
+              href={buildOfficeMapsUrl(settings)}
               target="_blank"
               rel="noreferrer"
               className="mt-5 inline-flex items-center gap-2 border border-white/15 px-4 py-2.5 font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.16em] text-white/70 transition hover:border-white/40 hover:text-white"

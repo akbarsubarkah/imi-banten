@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, ArrowUpRight } from "lucide-react";
-import { getSettings, buildWhatsappUrl } from "@/lib/site";
+import { getSettings, buildOfficeMapsEmbedQuery, buildOfficeMapsUrl, buildWhatsappUrl } from "@/lib/site";
 import { PageHero } from "@/components/ui/page-hero";
 import { ContactForm } from "@/components/forms/forms";
 
@@ -11,7 +11,8 @@ export const metadata = {
 
 export default async function KontakPage() {
   const s = await getSettings();
-  const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(s.maps_query)}&t=&z=11&ie=UTF8&iwloc=&output=embed`;
+  const mapsUrl = buildOfficeMapsUrl(s);
+  const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(buildOfficeMapsEmbedQuery(s))}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <>
@@ -27,7 +28,7 @@ export default async function KontakPage() {
           <div>
             <div className="grid gap-px border border-white/10 bg-white/8 sm:grid-cols-2">
               {[
-                { icon: MapPin, label: "Sekretariat", value: s.address },
+                { icon: MapPin, label: "Sekretariat", value: s.address, href: mapsUrl },
                 { icon: Clock, label: "Jam layanan", value: s.office_hours },
                 {
                   icon: Phone,
@@ -67,7 +68,7 @@ export default async function KontakPage() {
               />
             </div>
             <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.maps_query)}`}
+              href={mapsUrl}
               target="_blank"
               rel="noreferrer"
               className="mt-3 inline-flex items-center gap-2 font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.16em] text-white/45 transition hover:text-white"

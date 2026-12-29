@@ -45,7 +45,8 @@ async function main() {
     facebook: "https://www.facebook.com/",
     youtube: "https://www.youtube.com/",
     tiktok: "https://www.tiktok.com/",
-    maps_query: "Banten, Indonesia",
+    maps_query: "-6.1233488,106.1671335",
+    maps_url: "https://maps.app.goo.gl/pBmLSmMoXdTsKNgR9",
     office_hours: "Senin–Jumat, 09.00–16.00 WIB",
     about_short:
       "IMI Banten merupakan Pengurus Provinsi Ikatan Motor Indonesia Banten yang menaungi Cabang Olahraga Bermotor, Olahraga Mobil dan Sport Tourism di 8 (Delapan) Kabupaten/Kota yang terdiri dari Kabupaten Lebak, Kabupaten Pandeglang, Kabupaten Serang, Kota Serang, Kota Cilegon, Kabupaten Tangerang, Kota Tangerang dan Kota Tangerang Selatan.",
