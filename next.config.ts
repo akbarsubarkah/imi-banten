@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: true,
     contentDispositionType: "inline",
     formats: ["image/webp"],
-    unoptimized: process.env.VERCEL === "1",
+    unoptimized: process.env.VERCEL === "1" || process.env.CPANEL === "1",
   },
   poweredByHeader: false,
   devIndicators: false,

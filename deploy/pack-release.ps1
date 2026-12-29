@@ -7,6 +7,7 @@ New-Item -ItemType Directory -Path $stage -Force | Out-Null
 
 $topFiles = @(
   "package.json",
+  "server.js",
   "pnpm-lock.yaml",
   "pnpm-workspace.yaml",
   "next.config.ts",
