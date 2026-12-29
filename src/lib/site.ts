@@ -76,12 +76,25 @@ export function buildOfficeMapsEmbedQuery(settings: SiteSettings): string {
   return q;
 }
 
+const LEGACY_SETTING_VALUES: Record<string, string[]> = {
+  address: ["Sekretariat IMI Provinsi Banten — alamat resmi belum dipublikasikan"],
+  phone: ["+62 878-1118-8012"],
+  whatsapp: ["6287811188012"],
+  kis_whatsapp: ["62818744050"],
+  sponsor_whatsapp: ["6282111043287"],
+  umkm_whatsapp: ["6282111043287"],
+  maps_query: ["Banten, Indonesia"],
+};
+
 const loadSettingsCached = unstable_cache(
   async (): Promise<SiteSettings> => {
     try {
       const rows = await prisma.setting.findMany();
       const map: SiteSettings = { ...DEFAULT_SETTINGS };
-      for (const row of rows) map[row.key] = row.value;
+      for (const row of rows) {
+        if (LEGACY_SETTING_VALUES[row.key]?.includes(row.value)) continue;
+        map[row.key] = row.value;
+      }
       return map;
     } catch {
       return { ...DEFAULT_SETTINGS };
