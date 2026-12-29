@@ -445,7 +445,7 @@ export default async function HomePage() {
           </div>
           <div className="relative flex-1 overflow-hidden">
             <Marquee>
-              {["PBS", "X-File", "PBS", "X-File", "PBS", "X-File"].map((name, i) => (
+              {["PBS", "X-File", "TEPOZ JP", "PBS", "X-File", "TEPOZ JP"].map((name, i) => (
                 <div key={i} className="flex h-12 w-[190px] items-center justify-center border-r border-white/6 px-6">
                   <span className="font-[family-name:var(--font-cond)] text-[14px] font-700 uppercase tracking-[0.22em] text-white/45">
                     {name}
