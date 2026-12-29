@@ -1,6 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import sharp from "sharp";
 import { prisma } from "./db";
 
 const MIME_BY_EXT: Record<string, string> = {
@@ -28,6 +27,7 @@ export async function saveUpload(file: File, prefix: string) {
 
     if (mime.startsWith("image/") && mime !== "image/svg+xml") {
       try {
+        const sharp = (await import("sharp")).default;
         data = await sharp(rawBuffer)
           .rotate()
           .resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true })

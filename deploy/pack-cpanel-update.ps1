@@ -1,3 +1,4 @@
+param([switch]$IncludeMedia)
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $stage = Join-Path $env:TEMP ("imi-banten-cpanel-update-" + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds())
@@ -32,7 +33,9 @@ try {
   Copy-Item (Join-Path $root "prisma\seed.ts") -Destination (Join-Path $stage "prisma\seed.ts") -Force
 
   New-Item -ItemType Directory -Path (Join-Path $stage "public") -Force | Out-Null
-  Get-ChildItem -Path (Join-Path $root "public") | Where-Object { $_.Name -ne "uploads" } | ForEach-Object {
+  Get-ChildItem -Path (Join-Path $root "public") | Where-Object {
+    $_.Name -ne "uploads" -and ($IncludeMedia -or ($_.Name -ne "img" -and $_.Name -ne "video"))
+  } | ForEach-Object {
     Copy-Item $_.FullName -Destination (Join-Path $stage "public") -Recurse -Force
   }
 
