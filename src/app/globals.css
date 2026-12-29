@@ -690,17 +690,14 @@ select.field.field-light {
   background: #0c1747;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   padding: 0 2.8mm;
 }
 .kis-ktp-footer-logos {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 2.6mm;
-  background: #ffffff;
-  border-radius: 0.65mm;
-  padding: 0.35mm 2.4mm;
   height: 3.4mm;
 }
 .kis-ktp-footer-logos img {
@@ -710,13 +707,13 @@ select.field.field-light {
   object-fit: contain;
 }
 .kis-ktp-footer-uim {
-  height: 2.55mm;
+  height: 2.65mm;
 }
 .kis-ktp-footer-fim {
-  height: 2.15mm;
+  height: 2.2mm;
 }
 .kis-ktp-footer-fia {
-  height: 2.65mm;
+  height: 2.75mm;
 }
 
 /* --- Sisi Belakang --- */

@@ -262,15 +262,15 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillText(formatDate(validUntil, { short: true }).toUpperCase(), px + pw / 2, py + ph + 56);
   ctx.textAlign = "left";
 
-  // Footer: logo UIM - FIM - FIA rata tengah
+  // Footer: logo UIM - FIM - FIA di sebelah kiri footer biru tua (tanpa kotak putih)
   const footerH = 48;
   ctx.fillStyle = "#0c1747";
   ctx.fillRect(0, H - footerH, W, footerH);
 
   const logoSpecs: Array<{ img: HTMLImageElement | null; h: number }> = [
-    { img: uimImg, h: 28 },
+    { img: uimImg, h: 29 },
     { img: fimImg, h: 24 },
-    { img: fiaImg, h: 29 },
+    { img: fiaImg, h: 30 },
   ];
   const gap = 28;
   const items = logoSpecs
@@ -278,20 +278,9 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     .map((s) => ({ img: s.img, h: s.h, w: (s.img.width / s.img.height) * s.h }));
 
   if (items.length > 0) {
-    const totalW = items.reduce((sum, it) => sum + it.w, 0) + gap * (items.length - 1);
-    const pillPadX = 24;
-    const pillW = totalW + pillPadX * 2;
-    const pillH = 38;
-    const pillX = (W - pillW) / 2;
-    const pillY = H - footerH + (footerH - pillH) / 2;
-
-    ctx.fillStyle = "#ffffff";
-    roundRectPath(ctx, pillX, pillY, pillW, pillH, 8);
-    ctx.fill();
-
-    let lx = pillX + pillPadX;
+    let lx = 34;
     for (const it of items) {
-      const ly = pillY + (pillH - it.h) / 2;
+      const ly = H - footerH + (footerH - it.h) / 2;
       ctx.drawImage(it.img, lx, ly, it.w, it.h);
       lx += it.w + gap;
     }
