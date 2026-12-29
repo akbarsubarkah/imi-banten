@@ -123,7 +123,6 @@ function isOneDayQr(raw: string): boolean {
 
 export function KisScanner({
   events,
-  initialLogs = [],
 }: {
   events: ScanEventOption[];
   initialLogs?: ScanLogRow[];
@@ -136,7 +135,6 @@ export function KisScanner({
   const [busy, setBusy] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<UnifiedResult | null>(null);
-  const [logs, setLogs] = useState<ScanLogRow[]>(initialLogs);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -168,7 +166,6 @@ export function KisScanner({
   const selectedEventTitle = activeEvent?.title ?? "";
   const dayNumber = activeResolved?.day.dayNumber ?? 0;
   const selectedDayInfo = activeResolved?.day ?? null;
-  const isRealTimeToday = Boolean(activeResolved);
 
   const stopCamera = useCallback(() => {
     if (rafRef.current != null) {
@@ -242,23 +239,6 @@ export function KisScanner({
               : null,
           };
           setLastResult(unified);
-          setLogs((prev) => [
-            {
-              id: c.id,
-              source: "oneday",
-              officerName: c.scannerName,
-              officerUsername: "",
-              kisNumber: c.registrationNumber,
-              participantName: c.participantName,
-              eventId: c.eventId,
-              eventName: c.eventName,
-              dayNumber: c.dayNumber ?? dayNumber,
-              result: c.checkinStatus,
-              notes: c.reason,
-              scannedAt: c.checkinTime,
-            },
-            ...prev,
-          ]);
           playTone(c.checkinStatus);
         } else {
           const res = await fetch("/api/kis/scan", {
@@ -367,77 +347,8 @@ export function KisScanner({
     [facing, stopCamera, tick]
   );
 
-  const eventLogs = activeEvent
-    ? logs.filter((l) => {
-        const matchEv = l.eventId === activeEvent.id || l.eventName === selectedEventTitle;
-        const matchDay = l.source === "oneday" ? (l.dayNumber ?? 1) === dayNumber : true;
-        return matchEv && matchDay;
-      })
-    : [];
-  const registeredTotal = activeEvent?.registeredCount ?? 0;
-  const enteredCount = eventLogs.filter((l) => l.source === "oneday" && l.result === "valid").length;
-  const notEnteredCount = Math.max(0, registeredTotal - enteredCount);
-  const validScanCount = eventLogs.filter((l) => l.result === "valid").length;
-  const rejectedScanCount = eventLogs.filter((l) => l.result === "ditolak").length;
-
   return (
     <div className="space-y-6">
-      {/* Ringkasan Statistik Event & Hari Aktif */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="admin-card p-4">
-          <div className="flex items-center justify-between gap-2">
-            <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/40">
-              Hari Pelaksanaan
-            </p>
-            {isRealTimeToday && (
-              <span className="border border-emerald-400/40 bg-emerald-400/15 px-1.5 py-0.5 font-[family-name:var(--font-cond)] text-[8px] font-700 uppercase tracking-[0.12em] text-emerald-300">
-                Hari Ini (WIB)
-              </span>
-            )}
-          </div>
-          <p className="mt-1.5 font-[family-name:var(--font-display)] text-[22px] font-800 leading-none text-red">
-            {activeEvent ? `Hari ke-${dayNumber}` : "—"}
-          </p>
-          <p className="mt-1 truncate text-[11px] text-white/55">
-            {selectedEventTitle || "Tidak Ada Event Aktif"}
-          </p>
-        </div>
-        <div className="admin-card p-4">
-          <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/40">
-            Peserta Terdaftar
-          </p>
-          <p className="mt-1.5 font-[family-name:var(--font-display)] text-[24px] font-800 leading-none text-white">
-            {registeredTotal}
-          </p>
-        </div>
-        <div className="admin-card p-4">
-          <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-emerald-300/75">
-            Sudah Masuk
-          </p>
-          <p className="mt-1.5 font-[family-name:var(--font-display)] text-[24px] font-800 leading-none text-emerald-300">
-            {enteredCount}
-          </p>
-        </div>
-        <div className="admin-card p-4">
-          <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-amber-300/75">
-            Belum Masuk
-          </p>
-          <p className="mt-1.5 font-[family-name:var(--font-display)] text-[24px] font-800 leading-none text-amber-300">
-            {notEnteredCount}
-          </p>
-        </div>
-        <div className="admin-card p-4">
-          <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-red-2/80">
-            Scan Valid / Ditolak
-          </p>
-          <p className="mt-1.5 font-[family-name:var(--font-display)] text-[24px] font-800 leading-none text-white">
-            <span className="text-emerald-300">{validScanCount}</span>
-            <span className="mx-1.5 text-white/25">/</span>
-            <span className="text-red-2">{rejectedScanCount}</span>
-          </p>
-        </div>
-      </div>
-
       <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="admin-card space-y-5 p-6">
           <div className="grid gap-3 sm:grid-cols-2">
