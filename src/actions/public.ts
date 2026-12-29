@@ -254,6 +254,31 @@ export async function submitKis(_prev: FormState, formData: FormData): Promise<F
     return { ok: false, message: "Pas foto harus berupa berkas gambar (JPG/PNG/WebP).", errors: { photo: "Harus gambar" } };
   }
 
+  // Cegah transaksi ganda jika pengguna mengirim ulang pengajuan yang sama dalam 15 detik terakhir
+  const recentDup = await prisma.registration.findFirst({
+    where: {
+      type: "kis",
+      nik: parsed.data.nik,
+      category: category.code,
+      paymentStatus: "belum-bayar",
+      createdAt: { gte: new Date(Date.now() - 15_000) },
+    },
+    orderBy: { createdAt: "desc" },
+  });
+  if (recentDup) {
+    const dupUnique = recentDup.paymentCode ?? "000";
+    const dupFee = recentDup.amount ?? category.price;
+    return {
+      ok: true,
+      message: "Pengajuan KIS dibuat. Selesaikan pembayaran sesuai instruksi berikut.",
+      code: recentDup.code,
+      fee: dupFee,
+      unique: dupUnique,
+      total: dupFee + Number(dupUnique),
+      categoryLabel: category.label,
+    };
+  }
+
   // Kode unik 3 digit untuk rekonsiliasi transfer (100–999).
   const unique = String(Math.floor(Math.random() * 900) + 100);
   const code = makeCode("KIS");

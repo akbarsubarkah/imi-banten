@@ -25,6 +25,7 @@ const initial: FormState = { ok: false, message: "" };
 type Bank = { name: string; account: string; holder: string; note: string };
 
 export function KisForm({ bank }: { bank: Bank }) {
+  const router = useRouter();
   const [state, action, pending] = useActionState(submitKis, initial);
 
   const [name, setName] = useState("");
@@ -59,8 +60,28 @@ export function KisForm({ bank }: { bank: Bank }) {
 
   const fee = KIS_CATEGORIES.find((c) => c.code === selected)?.price ?? 0;
 
+  useEffect(() => {
+    if (state.ok && state.code) {
+      router.replace(`/kis/pembayaran/${encodeURIComponent(state.code)}`);
+    }
+  }, [state.ok, state.code, router]);
+
   if (state.ok) {
-    return <KisPaymentPanel state={state} bank={bank} />;
+    return (
+      <div className="border border-emerald-400/25 bg-emerald-400/[0.06] p-6 text-center">
+        <p className="font-[family-name:var(--font-display)] text-lg font-700 text-white">
+          Pengajuan KIS berhasil dibuat
+        </p>
+        <p className="mt-2 text-sm text-white/65">
+          Mengalihkan otomatis ke halaman pembayaran transfer (TF)…
+        </p>
+        {state.code && (
+          <div className="mt-4">
+            <KisPaymentPanel state={state} bank={bank} />
+          </div>
+        )}
+      </div>
+    );
   }
 
   const previewData = {
