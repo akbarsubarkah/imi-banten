@@ -186,7 +186,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
 
   const rows: [string, string][] = [
     ["NIK", formatNik(data.nik)],
-    ...(data.ktaNumber?.trim() ? ([["No. KTA", data.ktaNumber.trim()]] as [string, string][]) : []),
+    ["No. KTA IMI", data.ktaNumber?.trim() || "—"],
     ["Tempat/Tgl Lahir", formatTtl(data.birthPlace, data.birthDate)],
     ["Jenis Kelamin", data.gender || "—"],
     ["Alamat", [data.address?.trim(), data.city?.trim()].filter(Boolean).join(", ") || "—"],
@@ -194,8 +194,8 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     ["Golongan Darah", data.bloodType || "—"],
   ];
 
-  let y = data.ktaNumber?.trim() ? 278 : 290;
-  const stepY = data.ktaNumber?.trim() ? 36 : 40;
+  let y = 278;
+  const stepY = 36;
   for (const [label, value] of rows) {
     ctx.fillStyle = "#525d73";
     ctx.font = "700 20px 'Segoe UI', Arial, sans-serif";
@@ -204,7 +204,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
 
     ctx.fillStyle = "#0f172a";
     ctx.font =
-      label === "NIK" || label === "No. KTA"
+      label === "NIK" || label === "No. KTA IMI"
         ? "800 23px 'Consolas', monospace"
         : "700 22px 'Segoe UI', Arial, sans-serif";
     if (label === "Alamat") {
