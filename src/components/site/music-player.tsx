@@ -246,7 +246,7 @@ export function MusicPlayer({ ad }: { ad?: IntroAdConfig }) {
                 <>Lewati dalam {skipLeft} detik</>
               ) : (
                 <>
-                  Lewati Iklan <X className="h-3.5 w-3.5" />
+                  Lewati <X className="h-3.5 w-3.5" />
                 </>
               )}
             </button>
