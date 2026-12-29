@@ -123,12 +123,17 @@ function isOneDayQr(raw: string): boolean {
 
 export function KisScanner({
   events,
+  serverNowMs,
 }: {
   events: ScanEventOption[];
   initialLogs?: ScanLogRow[];
   isSuperAdmin?: boolean;
+  serverNowMs?: number;
 }) {
-  const [jakartaYmd, setJakartaYmd] = useState<string>(() => toJakartaYmd());
+  const serverOffsetRef = useRef<number>((serverNowMs ?? Date.now()) - Date.now());
+  const [jakartaYmd, setJakartaYmd] = useState<string>(() =>
+    toJakartaYmd(new Date(Date.now() + serverOffsetRef.current))
+  );
   const [facing, setFacing] = useState<"environment" | "user">("environment");
   const [manualCode, setManualCode] = useState<string>("");
   const [scanning, setScanning] = useState(false);
@@ -146,7 +151,7 @@ export function KisScanner({
   // Perbarui tanggal WIB secara otomatis agar pergantian hari (00:00 WIB) langsung terdeteksi tanpa refresh
   useEffect(() => {
     const syncDate = () => {
-      const next = toJakartaYmd();
+      const next = toJakartaYmd(new Date(Date.now() + serverOffsetRef.current));
       setJakartaYmd((prev) => (prev === next ? prev : next));
     };
     syncDate();

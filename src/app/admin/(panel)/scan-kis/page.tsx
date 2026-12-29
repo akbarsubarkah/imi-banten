@@ -103,6 +103,7 @@ export default async function ScanKisPage() {
         events={eventOptions}
         isSuperAdmin={isSuperAdmin}
         initialLogs={combinedLogs}
+        serverNowMs={Date.now()}
       />
     </div>
   );

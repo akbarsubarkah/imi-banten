@@ -98,12 +98,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Tidak Ada Event Aktif yang sedang berlangsung hari ini." }, { status: 400 });
   }
 
-  // Deteksi hari pelaksanaan otomatis berdasarkan tanggal event (Jakarta)
+  // Deteksi hari pelaksanaan otomatis berdasarkan tanggal event di server (Asia/Jakarta), tanpa input manual
   const eventDays = activeEventStartAt ? getEventDays(activeEventStartAt, activeEventEndAt) : [];
   const matchedDay = eventDays.find((d) => d.ymd === todayYmd);
-  const selectedDayNumber = matchedDay
-    ? matchedDay.dayNumber
-    : Math.max(1, Number(body.dayNumber ?? 1) || 1);
+  if (!matchedDay) {
+    return NextResponse.json(
+      { error: `Tidak Ada Event Aktif pada ${todayYmd} (WIB). Event "${activeEventName}" tidak berlangsung hari ini.` },
+      { status: 400 }
+    );
+  }
+  const selectedDayNumber = matchedDay.dayNumber;
 
   // 1. Cari pada KisOneDayPass (per-hari) terlebih dahulu, lalu fallback ke KisOneDay (kartu lama/single-day)
   const pass = await prisma.kisOneDayPass.findFirst({
