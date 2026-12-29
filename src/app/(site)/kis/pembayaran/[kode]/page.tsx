@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Clock, AlertTriangle } from "lucide-react";
+import { Check, Clock, AlertTriangle } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getSettings } from "@/lib/site";
 import { findKisCategory, KIS_BANK_DEFAULTS, kisTotal, rupiah } from "@/lib/kis";
@@ -77,14 +76,7 @@ export default async function KisPaymentPage({
         }
         description="Selesaikan pembayaran sesuai nominal disiplin yang dipilih, lalu unggah bukti transfer agar pengajuan KIS segera diproses."
         crumbs={[{ label: "KIS", href: "/kis" }, { label: "Pembayaran TF" }]}
-      >
-        <Link href={`/lacak?kode=${encodeURIComponent(reg.code)}`} className="btn btn-outline">
-          Lacak Status <ArrowRight className="h-4 w-4" />
-        </Link>
-        <Link href="/kis" className="btn btn-outline">
-          <ArrowLeft className="h-4 w-4" /> Kembali ke KIS
-        </Link>
-      </PageHero>
+      />
 
       <section className="bg-ink py-12 lg:py-16">
         <div className="wrap max-w-3xl">
