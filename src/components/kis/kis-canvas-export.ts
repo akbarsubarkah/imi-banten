@@ -100,6 +100,12 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     }
   }
 
+  const [uimImg, fimImg, fiaImg] = await Promise.all([
+    loadImage("/brand/uim.png").catch(() => null),
+    loadImage("/brand/fim.webp").catch(() => null),
+    loadImage("/brand/fia.webp").catch(() => null),
+  ]);
+
   const cat = data.category ? findKisCategory(data.category) : undefined;
   const issuedAt = data.issuedAt ? new Date(data.issuedAt) : new Date();
   const activeYear = data.issuedAt ? getKisActiveYear(issuedAt) : getKisActiveYear();
@@ -256,12 +262,40 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillText(formatDate(validUntil, { short: true }).toUpperCase(), px + pw / 2, py + ph + 56);
   ctx.textAlign = "left";
 
-  // Footer
+  // Footer: logo UIM - FIM - FIA rata tengah
+  const footerH = 48;
   ctx.fillStyle = "#0c1747";
-  ctx.fillRect(0, H - 42, W, 42);
-  ctx.fillStyle = "rgba(255,255,255,0.85)";
-  ctx.font = "700 17px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("PENGURUS PROVINSI IMI BANTEN", 34, H - 15);
+  ctx.fillRect(0, H - footerH, W, footerH);
+
+  const logoSpecs: Array<{ img: HTMLImageElement | null; h: number }> = [
+    { img: uimImg, h: 30 },
+    { img: fimImg, h: 24 },
+    { img: fiaImg, h: 28 },
+  ];
+  const gap = 26;
+  const items = logoSpecs
+    .filter((s): s is { img: HTMLImageElement; h: number } => Boolean(s.img))
+    .map((s) => ({ img: s.img, h: s.h, w: (s.img.width / s.img.height) * s.h }));
+
+  if (items.length > 0) {
+    const totalW = items.reduce((sum, it) => sum + it.w, 0) + gap * (items.length - 1);
+    const pillPadX = 24;
+    const pillW = totalW + pillPadX * 2;
+    const pillH = 38;
+    const pillX = (W - pillW) / 2;
+    const pillY = H - footerH + (footerH - pillH) / 2;
+
+    ctx.fillStyle = "#ffffff";
+    roundRectPath(ctx, pillX, pillY, pillW, pillH, 8);
+    ctx.fill();
+
+    let lx = pillX + pillPadX;
+    for (const it of items) {
+      const ly = pillY + (pillH - it.h) / 2;
+      ctx.drawImage(it.img, lx, ly, it.w, it.h);
+      lx += it.w + gap;
+    }
+  }
 
   ctx.restore();
 

@@ -142,9 +142,13 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           </div>
         </div>
 
-        {/* Footer micro security */}
+        {/* Footer logo afiliasi internasional: UIM - FIM - FIA */}
         <footer className="kis-ktp-footer">
-          <span>PENGURUS PROVINSI IMI BANTEN</span>
+          <div className="kis-ktp-footer-logos">
+            <img src="/brand/uim.png" alt="UIM" className="kis-ktp-footer-uim" />
+            <img src="/brand/fim.webp" alt="FIM" className="kis-ktp-footer-fim" />
+            <img src="/brand/fia.webp" alt="FIA" className="kis-ktp-footer-fia" />
+          </div>
         </footer>
       </div>
     </div>
