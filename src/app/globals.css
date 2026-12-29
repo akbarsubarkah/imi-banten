@@ -697,25 +697,26 @@ select.field.field-light {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 2.4mm;
+  gap: 2.6mm;
   background: #ffffff;
   border-radius: 0.65mm;
-  padding: 0.35mm 2.2mm;
-  height: 3.3mm;
+  padding: 0.35mm 2.4mm;
+  height: 3.4mm;
 }
 .kis-ktp-footer-logos img {
   display: block;
   width: auto;
+  max-width: none;
   object-fit: contain;
 }
 .kis-ktp-footer-uim {
-  height: 2.6mm;
+  height: 2.55mm;
 }
 .kis-ktp-footer-fim {
-  height: 2.05mm;
+  height: 2.15mm;
 }
 .kis-ktp-footer-fia {
-  height: 2.45mm;
+  height: 2.65mm;
 }
 
 /* --- Sisi Belakang --- */

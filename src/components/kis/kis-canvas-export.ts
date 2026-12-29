@@ -268,11 +268,11 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillRect(0, H - footerH, W, footerH);
 
   const logoSpecs: Array<{ img: HTMLImageElement | null; h: number }> = [
-    { img: uimImg, h: 30 },
+    { img: uimImg, h: 28 },
     { img: fimImg, h: 24 },
-    { img: fiaImg, h: 28 },
+    { img: fiaImg, h: 29 },
   ];
-  const gap = 26;
+  const gap = 28;
   const items = logoSpecs
     .filter((s): s is { img: HTMLImageElement; h: number } => Boolean(s.img))
     .map((s) => ({ img: s.img, h: s.h, w: (s.img.width / s.img.height) * s.h }));
