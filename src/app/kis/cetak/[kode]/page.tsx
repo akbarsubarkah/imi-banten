@@ -69,7 +69,8 @@ export default async function PrintKisPage({ params }: { params: Promise<{ kode:
     signerName: settings.kis_signer_name || KIS_SIGNER_DEFAULTS.kis_signer_name,
     signerTitle: settings.kis_signer_title || KIS_SIGNER_DEFAULTS.kis_signer_title,
     siteHost: site,
-    officeContact: "Sekretariat IMI Provinsi Banten",
+    officeAddress: settings.address || "Jl. Saribanon Cluster De'Casa Blok A, Kota Serang, Banten",
+    officeContact: "imibanten.com",
     qrSvg,
     qrDataUrl,
   };

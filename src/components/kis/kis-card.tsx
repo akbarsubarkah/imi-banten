@@ -21,6 +21,7 @@ export type KisCardData = {
   signerName?: string;
   signerTitle?: string;
   siteHost?: string;
+  officeAddress?: string;
   officeContact?: string;
   qrSvg?: string;
   qrDataUrl?: string;
@@ -188,7 +189,7 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
               <li>Kartu Izin Start ini merupakan izin resmi dari Ikatan Motor Indonesia Banten (IMI Banten) untuk mengikuti Kejuaraan Olahraga Bermotor.</li>
               <li>Pemegang Kartu Izin Start wajib mengikuti Peraturan Nasional Olahraga Kendaraan Bermotor (PNOKB) dan Peraturan Pelengkap Perlombaan.</li>
               <li>Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.</li>
-              <li>Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten.</li>
+              <li>Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten yang beralamat di {data.officeAddress || "Jl. Saribanon Cluster De'Casa Blok A, Kota Serang, Banten"}.</li>
             </ol>
 
             <div className="kis-ktp-sign">
@@ -219,7 +220,7 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
         </div>
 
         <footer className="kis-ktp-back-footer">
-          <span>{data.officeContact || "Sekretariat IMI Provinsi Banten"}</span>
+          <span>{data.officeContact || "imibanten.com"}</span>
         </footer>
       </div>
     </div>

@@ -326,18 +326,19 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.textAlign = "left";
 
   // Rules
+  const officeAddr = data.officeAddress || "Jl. Saribanon Cluster De'Casa Blok A, Kota Serang, Banten";
   const rules = [
     "1. Kartu Izin Start ini merupakan izin resmi dari Ikatan Motor Indonesia Banten (IMI Banten) untuk mengikuti Kejuaraan Olahraga Bermotor.",
     "2. Pemegang Kartu Izin Start wajib mengikuti Peraturan Nasional Olahraga Kendaraan Bermotor (PNOKB) dan Peraturan Pelengkap Perlombaan.",
     "3. Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.",
-    "4. Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten.",
+    `4. Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten yang beralamat di ${officeAddr}.`,
   ];
 
   ctx.fillStyle = "#1e293b";
   ctx.font = "600 17.5px 'Segoe UI', Arial, sans-serif";
   let ry = 122;
   for (const rule of rules) {
-    const lines = wrapLines(ctx, rule, 645, 3);
+    const lines = wrapLines(ctx, rule, 645, 4);
     lines.forEach((l) => {
       ctx.fillText(l, 34, ry);
       ry += 23;
@@ -399,7 +400,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = "#1e293b";
   ctx.font = "700 17px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(data.officeContact || "Sekretariat IMI Provinsi Banten", W / 2, H - 16);
+  ctx.fillText(data.officeContact || "imibanten.com", W / 2, H - 16);
   ctx.textAlign = "left";
 
   ctx.restore();
