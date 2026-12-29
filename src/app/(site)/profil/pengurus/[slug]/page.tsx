@@ -57,7 +57,7 @@ export default async function StaffPage({ params }: { params: Promise<{ slug: st
             <p className="mt-7 max-w-2xl text-[14.5px] leading-relaxed text-white/60">{person.bio}</p>
 
             <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6">
-              <a href="mailto:sekretariat@imi-banten.example" className="btn btn-outline"><Mail className="h-3.5 w-3.5" /> Email sekretariat</a>
+              <a href="mailto:sekretariat.imibanten@gmail.com" className="btn btn-outline"><Mail className="h-3.5 w-3.5" /> Email sekretariat</a>
               <a href="tel:+620000000000" className="btn btn-outline"><Phone className="h-3.5 w-3.5" /> Telepon</a>
             </div>
 

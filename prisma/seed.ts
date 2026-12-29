@@ -40,7 +40,7 @@ async function main() {
     kis_whatsapp: "628135556661",
     sponsor_whatsapp: "628135556662",
     umkm_whatsapp: "628135556662",
-    email: "sekretariat@imi-banten.example",
+    email: "sekretariat.imibanten@gmail.com",
     instagram: "https://www.instagram.com/",
     facebook: "https://www.facebook.com/",
     youtube: "https://www.youtube.com/",

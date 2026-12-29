@@ -14,7 +14,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   city: "Serang, Banten",
   phone: "08135556662",
   whatsapp: "628135556662",
-  email: "sekretariat@imi-banten.example",
+  email: "sekretariat.imibanten@gmail.com",
   instagram: "https://www.instagram.com/",
   facebook: "https://www.facebook.com/",
   youtube: "https://www.youtube.com/",
@@ -83,6 +83,7 @@ const LEGACY_SETTING_VALUES: Record<string, string[]> = {
   kis_whatsapp: ["62818744050"],
   sponsor_whatsapp: ["6282111043287"],
   umkm_whatsapp: ["6282111043287"],
+  email: ["sekretariat@imi-banten.example"],
   maps_query: ["Banten, Indonesia"],
 };
 
