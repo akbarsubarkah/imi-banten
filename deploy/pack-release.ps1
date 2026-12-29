@@ -25,6 +25,7 @@ foreach ($f in $topFiles) {
 
 # Salin folder kode & konfigurasi
 Copy-Item (Join-Path $root "src") -Destination (Join-Path $stage "src") -Recurse -Force
+Copy-Item (Join-Path $root "scripts") -Destination (Join-Path $stage "scripts") -Recurse -Force
 Copy-Item (Join-Path $root "deploy") -Destination (Join-Path $stage "deploy") -Recurse -Force
 Remove-Item (Join-Path $stage "deploy\imi-banten-release.zip") -ErrorAction SilentlyContinue
 
