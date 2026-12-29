@@ -93,12 +93,6 @@ export default async function ResourceListPage({
               >
                 <Download className="h-3.5 w-3.5" /> Excel
               </a>
-              <a
-                href={`/admin/export/${resource.key}?format=csv${exportQuery ? `&${exportQuery}` : ""}`}
-                className="btn btn-outline !px-3.5 !py-2.5 text-[10.5px]"
-              >
-                <Download className="h-3.5 w-3.5" /> CSV
-              </a>
             </>
           )}
           {writable && resource.key === "pengurus" && (

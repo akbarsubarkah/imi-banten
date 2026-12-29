@@ -166,7 +166,7 @@ export default async function AdminHome() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.18em] text-red">Ekspor data pendaftar</p>
-            <p className="mt-1 text-[12px] text-white/45">Unduh rekap seluruh pendaftar dalam format PDF, Excel (.xls), atau CSV (UTF-8).</p>
+            <p className="mt-1 text-[12px] text-white/45">Unduh rekap seluruh pendaftar dalam format PDF atau Excel (.xls).</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {[
@@ -187,12 +187,6 @@ export default async function AdminHome() {
                   className="border-l border-white/12 px-2.5 py-2 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] text-white/55 transition hover:bg-white/10 hover:text-white"
                 >
                   Excel
-                </a>
-                <a
-                  href={`/admin/export/${item.type}?format=csv`}
-                  className="border-l border-white/12 px-2.5 py-2 font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.14em] text-white/45 transition hover:bg-white/10 hover:text-white"
-                >
-                  CSV
                 </a>
               </div>
             ))}

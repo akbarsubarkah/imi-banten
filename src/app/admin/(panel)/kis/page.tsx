@@ -112,12 +112,6 @@ export default async function AdminKisPage({
           >
             <Download className="h-3.5 w-3.5" /> Excel
           </a>
-          <a
-            href={`/admin/export/kis?format=csv${exportParams ? `&${exportParams}` : ""}`}
-            className="btn btn-outline !px-3.5 !py-2.5 text-[10.5px]"
-          >
-            <Download className="h-3.5 w-3.5" /> CSV
-          </a>
           <Link href="/kis" target="_blank" className="btn btn-outline !px-3.5 !py-2.5 text-[10.5px]">
             Formulir publik <ExternalLink className="h-3.5 w-3.5" />
           </Link>
