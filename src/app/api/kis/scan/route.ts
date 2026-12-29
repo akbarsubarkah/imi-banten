@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
+import { resolveActiveEventForDate, toJakartaYmd } from "@/lib/kis-oneday";
 
 export const dynamic = "force-dynamic";
 
@@ -63,6 +64,16 @@ export async function POST(req: NextRequest) {
     if (ev) {
       eventId = ev.id;
       eventName = ev.title;
+    }
+  } else {
+    const publishedEvents = await prisma.event.findMany({
+      where: { published: true, status: { notIn: ["selesai", "dibatalkan"] } },
+      select: { id: true, title: true, startAt: true, endAt: true, status: true },
+    });
+    const resolved = resolveActiveEventForDate(publishedEvents, toJakartaYmd());
+    if (resolved) {
+      eventId = resolved.event.id;
+      eventName = resolved.event.title;
     }
   }
   if (!eventName) {

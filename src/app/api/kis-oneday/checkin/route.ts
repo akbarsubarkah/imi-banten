@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
-import { getEventDays } from "@/lib/kis-oneday";
+import { getEventDays, resolveActiveEventForDate } from "@/lib/kis-oneday";
 
 export const dynamic = "force-dynamic";
 
@@ -65,6 +65,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "QR Code atau nomor registrasi wajib diisi." }, { status: 400 });
   }
 
+  const todayYmd = jakartaYmd(new Date());
   let activeEventId: string | null = null;
   let activeEventName = (body.eventName ?? "").trim();
   let activeEventStartAt: Date | null = null;
@@ -72,21 +73,32 @@ export async function POST(req: NextRequest) {
   if (body.eventId) {
     const ev = await prisma.event.findUnique({
       where: { id: body.eventId },
-      select: { id: true, title: true, startAt: true, endAt: true },
+      select: { id: true, title: true, startAt: true, endAt: true, status: true },
     });
-    if (ev) {
+    if (ev && ev.status !== "selesai" && ev.status !== "dibatalkan") {
       activeEventId = ev.id;
       activeEventName = ev.title;
       activeEventStartAt = ev.startAt;
       activeEventEndAt = ev.endAt ?? null;
     }
+  } else {
+    const publishedEvents = await prisma.event.findMany({
+      where: { published: true, status: { notIn: ["selesai", "dibatalkan"] } },
+      select: { id: true, title: true, startAt: true, endAt: true, status: true },
+    });
+    const resolved = resolveActiveEventForDate(publishedEvents, todayYmd);
+    if (resolved) {
+      activeEventId = resolved.event.id;
+      activeEventName = resolved.event.title;
+      activeEventStartAt = resolved.event.startAt;
+      activeEventEndAt = resolved.event.endAt ?? null;
+    }
   }
   if (!activeEventName) {
-    return NextResponse.json({ error: "Pilih event yang sedang berlangsung terlebih dahulu." }, { status: 400 });
+    return NextResponse.json({ error: "Tidak Ada Event Aktif yang sedang berlangsung hari ini." }, { status: 400 });
   }
 
   // Deteksi hari pelaksanaan otomatis berdasarkan tanggal event (Jakarta)
-  const todayYmd = jakartaYmd(new Date());
   const eventDays = activeEventStartAt ? getEventDays(activeEventStartAt, activeEventEndAt) : [];
   const matchedDay = eventDays.find((d) => d.ymd === todayYmd);
   const selectedDayNumber = matchedDay

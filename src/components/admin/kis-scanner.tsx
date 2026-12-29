@@ -14,10 +14,14 @@ import {
   Volume2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { resolveActiveEventForDate, toJakartaYmd } from "@/lib/kis-oneday";
 
 export type ScanEventOption = {
   id: string;
   title: string;
+  startAt: string;
+  endAt: string | null;
+  status: string;
   days: { dayNumber: number; ymd: string; label: string }[];
   registeredCount: number;
 };
@@ -112,26 +116,6 @@ const RESULT_BADGE: Record<string, { label: string; cls: string }> = {
   ditolak: { label: "DITOLAK", cls: "border-red/40 bg-red/15 text-red-2" },
 };
 
-function todayJakartaYmd(): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Jakarta",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
-  const y = parts.find((p) => p.type === "year")?.value ?? "2026";
-  const m = parts.find((p) => p.type === "month")?.value ?? "01";
-  const d = parts.find((p) => p.type === "day")?.value ?? "01";
-  return `${y}-${m}-${d}`;
-}
-
-function detectRealTimeDay(days?: { dayNumber: number; ymd: string }[]): number {
-  if (!days || days.length === 0) return 1;
-  const today = todayJakartaYmd();
-  const match = days.find((d) => d.ymd === today);
-  return match ? match.dayNumber : 1;
-}
-
 function isOneDayQr(raw: string): boolean {
   const t = raw.trim();
   return /\/verifikasi\/oneday\//i.test(t) || /^KIS-BTN-\d{4}-OD-/i.test(t) || /^KIS-\d{8}-\d+/i.test(t);
@@ -145,9 +129,7 @@ export function KisScanner({
   initialLogs?: ScanLogRow[];
   isSuperAdmin?: boolean;
 }) {
-  const [eventId, setEventId] = useState<string>(events[0]?.id ?? "");
-  const [dayNumber, setDayNumber] = useState<number>(() => detectRealTimeDay(events[0]?.days));
-  const [customEvent, setCustomEvent] = useState<string>("");
+  const [jakartaYmd, setJakartaYmd] = useState<string>(() => toJakartaYmd());
   const [facing, setFacing] = useState<"environment" | "user">("environment");
   const [manualCode, setManualCode] = useState<string>("");
   const [scanning, setScanning] = useState(false);
@@ -163,18 +145,30 @@ export function KisScanner({
   const lastScannedRef = useRef<{ value: string; at: number }>({ value: "", at: 0 });
   const busyRef = useRef(false);
 
-  const activeEvent = events.find((e) => e.id === eventId);
-  const selectedEventTitle = eventId === "__custom__" ? customEvent.trim() : activeEvent?.title ?? "";
-  const availableDays =
-    eventId === "__custom__" || !activeEvent || activeEvent.days.length === 0
-      ? [
-          { dayNumber: 1, ymd: "", label: "Hari ke-1" },
-          { dayNumber: 2, ymd: "", label: "Hari ke-2" },
-          { dayNumber: 3, ymd: "", label: "Hari ke-3" },
-        ]
-      : activeEvent.days;
-  const selectedDayInfo = availableDays.find((d) => d.dayNumber === dayNumber);
-  const isRealTimeToday = Boolean(selectedDayInfo?.ymd && selectedDayInfo.ymd === todayJakartaYmd());
+  // Perbarui tanggal WIB secara otomatis agar pergantian hari (00:00 WIB) langsung terdeteksi tanpa refresh
+  useEffect(() => {
+    const syncDate = () => {
+      const next = toJakartaYmd();
+      setJakartaYmd((prev) => (prev === next ? prev : next));
+    };
+    syncDate();
+    const timer = window.setInterval(syncDate, 15000);
+    window.addEventListener("focus", syncDate);
+    document.addEventListener("visibilitychange", syncDate);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", syncDate);
+      document.removeEventListener("visibilitychange", syncDate);
+    };
+  }, []);
+
+  const activeResolved = resolveActiveEventForDate(events, jakartaYmd);
+  const activeEvent = activeResolved?.event ?? null;
+  const eventId = activeEvent?.id ?? "";
+  const selectedEventTitle = activeEvent?.title ?? "";
+  const dayNumber = activeResolved?.day.dayNumber ?? 0;
+  const selectedDayInfo = activeResolved?.day ?? null;
+  const isRealTimeToday = Boolean(activeResolved);
 
   const stopCamera = useCallback(() => {
     if (rafRef.current != null) {
@@ -203,6 +197,14 @@ export function KisScanner({
       setCameraError(null);
 
       const oneDay = isOneDayQr(value);
+      if (oneDay && !activeEvent) {
+        setCameraError(
+          `Tidak Ada Event Aktif pada ${jakartaYmd}. Pastikan jadwal event di menu Agenda/Event mencakup tanggal hari ini.`
+        );
+        busyRef.current = false;
+        setBusy(false);
+        return;
+      }
 
       try {
         if (oneDay) {
@@ -211,7 +213,7 @@ export function KisScanner({
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               qrValue: value,
-              eventId: eventId === "__custom__" ? "" : eventId,
+              eventId,
               eventName: selectedEventTitle,
               dayNumber,
             }),
@@ -264,8 +266,8 @@ export function KisScanner({
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               qrValue: value,
-              eventId: eventId === "__custom__" ? "" : eventId,
-              eventName: eventId === "__custom__" ? customEvent : undefined,
+              eventId: eventId || undefined,
+              eventName: selectedEventTitle || undefined,
             }),
           });
           const data = await res.json();
@@ -304,7 +306,7 @@ export function KisScanner({
         setBusy(false);
       }
     },
-    [eventId, customEvent, selectedEventTitle, dayNumber, stopCamera]
+    [eventId, selectedEventTitle, dayNumber, activeEvent, jakartaYmd, stopCamera]
   );
 
   const tick = useCallback(() => {
@@ -365,11 +367,13 @@ export function KisScanner({
     [facing, stopCamera, tick]
   );
 
-  const eventLogs = logs.filter((l) => {
-    const matchEv = eventId && eventId !== "__custom__" ? l.eventId === eventId || l.eventName === selectedEventTitle : true;
-    const matchDay = l.source === "oneday" ? (l.dayNumber ?? 1) === dayNumber : true;
-    return matchEv && matchDay;
-  });
+  const eventLogs = activeEvent
+    ? logs.filter((l) => {
+        const matchEv = l.eventId === activeEvent.id || l.eventName === selectedEventTitle;
+        const matchDay = l.source === "oneday" ? (l.dayNumber ?? 1) === dayNumber : true;
+        return matchEv && matchDay;
+      })
+    : [];
   const registeredTotal = activeEvent?.registeredCount ?? 0;
   const enteredCount = eventLogs.filter((l) => l.source === "oneday" && l.result === "valid").length;
   const notEnteredCount = Math.max(0, registeredTotal - enteredCount);
@@ -392,9 +396,11 @@ export function KisScanner({
             )}
           </div>
           <p className="mt-1.5 font-[family-name:var(--font-display)] text-[22px] font-800 leading-none text-red">
-            Hari ke-{dayNumber}
+            {activeEvent ? `Hari ke-${dayNumber}` : "—"}
           </p>
-          <p className="mt-1 truncate text-[11px] text-white/55">{selectedEventTitle || "Pilih event"}</p>
+          <p className="mt-1 truncate text-[11px] text-white/55">
+            {selectedEventTitle || "Tidak Ada Event Aktif"}
+          </p>
         </div>
         <div className="admin-card p-4">
           <p className="font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-white/40">
@@ -436,43 +442,33 @@ export function KisScanner({
         <div className="admin-card space-y-5 p-6">
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="eventSelect" className="admin-label">Event / Kejuaraan Aktif</label>
-              <select
-                id="eventSelect"
-                value={eventId}
-                onChange={(e) => {
-                  const nextId = e.target.value;
-                  setEventId(nextId);
-                  const nextEv = events.find((ev) => ev.id === nextId);
-                  setDayNumber(detectRealTimeDay(nextEv?.days));
-                }}
-                className="admin-input mt-1.5"
-              >
-                {events.map((ev) => (
-                  <option key={ev.id} value={ev.id}>{ev.title}</option>
-                ))}
-                <option value="__custom__">+ Tulis nama event secara manual…</option>
-              </select>
+              <p className="admin-label">Event / Kejuaraan Aktif</p>
+              <div className="admin-input mt-1.5 flex items-center justify-between gap-2 text-white/90">
+                <span className={activeEvent ? "truncate font-medium text-white" : "font-medium text-amber-300/90"}>
+                  {activeEvent ? activeEvent.title : "Tidak Ada Event Aktif"}
+                </span>
+                <span
+                  className={cn(
+                    "shrink-0 border px-1.5 py-0.5 font-[family-name:var(--font-cond)] text-[8px] font-700 uppercase tracking-[0.12em]",
+                    activeEvent
+                      ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-300"
+                      : "border-white/15 bg-white/5 text-white/45"
+                  )}
+                >
+                  {activeEvent ? "Otomatis" : "Nonaktif"}
+                </span>
+              </div>
             </div>
             <div>
               <p className="admin-label">Hari Pelaksanaan (Otomatis)</p>
               <div className="admin-input mt-1.5 flex items-center justify-between text-white/85">
-                <span>Hari ke-{dayNumber}</span>
+                <span>{activeEvent ? `Hari ke-${dayNumber}` : "—"}</span>
                 <span className="text-[10.5px] text-white/45">
-                  {selectedDayInfo?.ymd || "Mengikuti tanggal event"}
+                  {selectedDayInfo?.ymd || jakartaYmd}
                 </span>
               </div>
             </div>
           </div>
-          {eventId === "__custom__" && (
-            <input
-              type="text"
-              value={customEvent}
-              onChange={(e) => setCustomEvent(e.target.value)}
-              placeholder="Contoh: Kejurda Balap Motor Banten Seri 1"
-              className="admin-input"
-            />
-          )}
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             {scanning ? (

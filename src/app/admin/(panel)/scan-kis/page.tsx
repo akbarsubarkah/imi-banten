@@ -16,10 +16,10 @@ export default async function ScanKisPage() {
 
   const [events, regCounts, kisLogs, oneDayLogs] = await Promise.all([
     prisma.event.findMany({
-      where: { published: true },
-      orderBy: { startAt: "desc" },
-      select: { id: true, title: true, startAt: true, endAt: true },
-      take: 25,
+      where: { published: true, status: { notIn: ["selesai", "dibatalkan"] } },
+      orderBy: { startAt: "asc" },
+      select: { id: true, title: true, startAt: true, endAt: true, status: true },
+      take: 100,
     }),
     prisma.kisOneDay.groupBy({
       by: ["eventId"],
@@ -43,6 +43,9 @@ export default async function ScanKisPage() {
   const eventOptions: ScanEventOption[] = events.map((ev) => ({
     id: ev.id,
     title: ev.title,
+    startAt: ev.startAt.toISOString(),
+    endAt: ev.endAt ? ev.endAt.toISOString() : null,
+    status: ev.status,
     days: getEventDays(ev.startAt, ev.endAt).map((d) => ({
       dayNumber: d.dayNumber,
       ymd: d.ymd,

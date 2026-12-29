@@ -5,7 +5,7 @@ export type EventDayInfo = {
   label: string;
 };
 
-function toJakartaYmd(date: Date): string {
+export function toJakartaYmd(date: Date = new Date()): string {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Jakarta",
     year: "numeric",
@@ -58,4 +58,45 @@ export function getEventDays(startAt: Date | string, endAt?: Date | string | nul
     });
   }
   return days;
+}
+
+export type ResolvableEvent = {
+  id: string;
+  startAt: Date | string;
+  endAt?: Date | string | null;
+  status?: string | null;
+  registeredCount?: number;
+};
+
+/** Menentukan event yang sedang aktif pada tanggal WIB tertentu (default: hari ini). */
+export function resolveActiveEventForDate<T extends ResolvableEvent>(
+  events: T[],
+  ymd: string = toJakartaYmd()
+): { event: T; day: EventDayInfo; days: EventDayInfo[] } | null {
+  const candidates: Array<{ event: T; day: EventDayInfo; days: EventDayInfo[] }> = [];
+
+  for (const ev of events) {
+    if (ev.status === "selesai" || ev.status === "dibatalkan") continue;
+    const days = getEventDays(ev.startAt, ev.endAt);
+    const matchedDay = days.find((d) => d.ymd === ymd);
+    if (matchedDay) {
+      candidates.push({ event: ev, day: matchedDay, days });
+    }
+  }
+
+  if (candidates.length === 0) return null;
+
+  candidates.sort((a, b) => {
+    const aLive = a.event.status === "berlangsung" ? 1 : 0;
+    const bLive = b.event.status === "berlangsung" ? 1 : 0;
+    if (aLive !== bLive) return bLive - aLive;
+
+    const aReg = a.event.registeredCount ?? 0;
+    const bReg = b.event.registeredCount ?? 0;
+    if (aReg !== bReg) return bReg - aReg;
+
+    return new Date(a.event.startAt).getTime() - new Date(b.event.startAt).getTime();
+  });
+
+  return candidates[0];
 }
