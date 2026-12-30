@@ -121,7 +121,7 @@ export function EventCalendar({ events }: { events: CalEvent[] }) {
               {dayEvents.length > 0 && (
                 <span className="absolute bottom-1.5 left-1.5 flex gap-1">
                   {dayEvents.slice(0, 3).map((e) => (
-                    <span key={e.id} className="h-1 w-1 bg-red" />
+                    <span key={e.id} className="h-1 w-1 bg-[#f5e400]" />
                   ))}
                 </span>
               )}
@@ -133,7 +133,7 @@ export function EventCalendar({ events }: { events: CalEvent[] }) {
       <div className="px-5 py-4">
         {selectedEvents.length === 0 ? (
           <p className="text-[12px] text-white/35">
-            {visible.length === 0 ? "Belum ada agenda pada kategori ini." : "Pilih tanggal bertanda merah untuk melihat detail agenda."}
+            {visible.length === 0 ? "Belum ada agenda pada kategori ini." : "Pilih tanggal bertanda kuning untuk melihat detail agenda."}
           </p>
         ) : (
           <div className="space-y-2.5">

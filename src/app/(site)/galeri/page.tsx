@@ -27,9 +27,6 @@ export default async function GaleriPage() {
           ) : (
             <EmptyState title="Galeri belum tersedia" description="Dokumentasi akan diunggah oleh pengurus melalui dashboard setelah kegiatan berlangsung." />
           )}
-          <p className="mt-10 border-t border-white/8 pt-5 text-[11px] leading-relaxed text-white/30">
-            Sebagian dokumentasi pada galeri ini merupakan contoh untuk demonstrasi sistem. Kredit dan lisensi gambar dijelaskan pada halaman kredit gambar.
-          </p>
         </div>
       </section>
     </>
