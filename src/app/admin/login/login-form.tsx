@@ -13,8 +13,8 @@ export function LoginForm() {
   return (
     <form action={action} className="mt-8 space-y-4">
       <div>
-        <label htmlFor="email" className="field-label">Email atau Username</label>
-        <input id="email" name="email" type="text" autoComplete="username" required className="field" placeholder="nama@imi-banten.example atau username" />
+        <label htmlFor="username" className="field-label">Username</label>
+        <input id="username" name="username" type="text" autoComplete="username" required className="field" placeholder="Masukkan username" />
       </div>
       <div>
         <label htmlFor="password" className="field-label">Kata sandi</label>

@@ -39,9 +39,9 @@ export default async function AccountPasswordPage() {
           </div>
           <div className="sm:col-span-2">
             <p className="font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.16em] text-white/40">
-              Email / Username
+              Username
             </p>
-            <p className="mt-1 font-mono text-[12px] text-white/75">{user.email}</p>
+            <p className="mt-1 font-mono text-[12px] text-white/75">{user.username || user.email.split("@")[0]}</p>
             {ROLE_DESCRIPTION[user.role] && (
               <p className="mt-2 text-[11.5px] text-white/40">{ROLE_DESCRIPTION[user.role]}</p>
             )}

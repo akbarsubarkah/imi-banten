@@ -30,21 +30,24 @@ async function clientIp() {
 
 /* ---------------------------------- auth --------------------------------- */
 export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const identifier = String(formData.get("email") ?? "").trim();
+  const username = String(formData.get("username") ?? formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const ip = await clientIp();
   const limit = rateLimit(`login:${ip}`, 6, 10 * 60 * 1000);
   if (!limit.allowed) {
     return { ok: false, message: `Terlalu banyak percobaan masuk. Coba lagi dalam ${Math.ceil(limit.retryAfter / 60)} menit.` };
   }
-  if (!identifier || !password) {
-    return { ok: false, message: "Email/username dan kata sandi wajib diisi." };
+  if (!username || !password) {
+    return { ok: false, message: "Username dan kata sandi wajib diisi." };
+  }
+  if (username.includes("@")) {
+    return { ok: false, message: "Masukkan username, bukan alamat email." };
   }
 
-  const user = await verifyCredentials(identifier, password);
+  const user = await verifyCredentials(username, password);
   if (!user) {
-    await logAudit({ userName: identifier || "tidak dikenal", action: "login", entity: "auth", detail: "Login gagal atau akun nonaktif" });
-    return { ok: false, message: "Email/username atau kata sandi salah, atau akun dinonaktifkan." };
+    await logAudit({ userName: username || "tidak dikenal", action: "login", entity: "auth", detail: "Login gagal atau akun nonaktif" });
+    return { ok: false, message: "Username atau kata sandi salah, atau akun dinonaktifkan." };
   }
 
   await createSession(user.id);
@@ -157,6 +160,35 @@ export async function saveResource(_prev: ActionState, formData: FormData): Prom
       return { ok: false, message: "Periksa kembali kolom tanggal yang ditandai.", errors };
     }
     data.location = String(data.address ?? "").trim() || "-";
+  }
+
+  // Validasi username unik & sinkronisasi email internal untuk pengguna dashboard
+  if (resource.key === "pengguna") {
+    const uname = String(data.username ?? "").trim().toLowerCase();
+    if (!uname || uname.length < 3 || /\s/.test(uname) || uname.includes("@")) {
+      return {
+        ok: false,
+        message: "Periksa kembali kolom Username.",
+        errors: { username: "Username minimal 3 karakter, tanpa spasi dan tanpa '@'." },
+      };
+    }
+    const dupUser = await prisma.user.findFirst({
+      where: { username: uname, ...(id ? { NOT: { id } } : {}) },
+      select: { id: true },
+    });
+    if (dupUser) {
+      return {
+        ok: false,
+        message: `Username "${uname}" sudah digunakan pengguna lain.`,
+        errors: { username: "Username sudah terdaftar." },
+      };
+    }
+    data.username = uname;
+    if (!id) {
+      const candidateEmail = `${uname}@imi-banten.local`;
+      const dupEmail = await prisma.user.findUnique({ where: { email: candidateEmail }, select: { id: true } });
+      data.email = dupEmail ? `${uname}-${Date.now()}@imi-banten.local` : candidateEmail;
+    }
   }
 
   // Pastikan hanya ada satu akun Admin Utama (super_admin)

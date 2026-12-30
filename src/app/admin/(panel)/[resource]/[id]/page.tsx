@@ -34,6 +34,10 @@ export default async function EditResourcePage({ params }: { params: Promise<{ r
     else values[field.name] = raw == null ? "" : (raw as string | number);
   }
 
+  if (key === "pengguna" && !values.username && row.email) {
+    values.username = String(row.email).split("@")[0];
+  }
+
   if (key === "hasil" && Array.isArray(row.entries)) {
     values.entries = row.entries
       .map((e: any) => `${e.position}|${e.name}|${e.club ?? ""}|${e.points ?? ""}`)

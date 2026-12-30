@@ -56,7 +56,7 @@ export function AdminShell({
   initialNotifications,
   children,
 }: {
-  user: { name: string; email: string; role: string };
+  user: { name: string; username?: string | null; email: string; role: string };
   initialNotifications: OperationalNotifications;
   children: React.ReactNode;
 }) {
@@ -396,7 +396,7 @@ export function AdminShell({
                 </span>
                 <span className="hidden text-left leading-tight sm:block">
                   <span className="block text-[12px] text-white/85">{user.name}</span>
-                  <span className="block text-[10px] text-white/30">{user.email}</span>
+                  <span className="block text-[10px] text-white/30">{user.username || user.email.split("@")[0]}</span>
                 </span>
                 <ChevronDown className="h-3.5 w-3.5 text-white/30" />
               </button>

@@ -87,13 +87,16 @@ export async function requirePermission(permission: Permission): Promise<Session
   return user;
 }
 
-export async function verifyCredentials(identifier: string, password: string) {
-  const key = identifier.toLowerCase().trim();
-  if (!key) return null;
+export async function verifyCredentials(username: string, password: string) {
+  const key = username.toLowerCase().trim();
+  if (!key || key.includes("@")) return null;
   const user = await prisma.user.findFirst({
-    where: key.includes("@")
-      ? { email: key }
-      : { OR: [{ username: key }, { email: key }] },
+    where: {
+      OR: [
+        { username: key },
+        { AND: [{ username: null }, { email: { startsWith: `${key}@` } }] },
+      ],
+    },
   });
   if (!user || !user.active) return null;
   const ok = await bcrypt.compare(password, user.passwordHash);
