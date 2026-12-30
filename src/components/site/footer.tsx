@@ -101,7 +101,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <Link href="/admin/login" className="hover:text-white/70">Dashboard Pengurus</Link>
           </div>
         </div>
-        <p className="mt-4 max-w-4xl text-[10.5px] leading-relaxed text-white/25">{settings.placeholder_notice}</p>
       </div>
     </footer>
   );

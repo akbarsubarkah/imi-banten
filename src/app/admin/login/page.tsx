@@ -45,7 +45,6 @@ export default async function LoginPage() {
             ))}
           </div>
         </div>
-        <p className="relative text-[10.5px] text-white/25">{s.placeholder_notice}</p>
       </div>
 
       <div className="relative flex flex-1 items-center justify-center px-6 py-14">

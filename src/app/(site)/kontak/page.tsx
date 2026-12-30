@@ -75,10 +75,6 @@ export default async function KontakPage() {
             >
               Buka di Google Maps <ArrowUpRight className="h-3 w-3" />
             </a>
-
-            <p className="mt-6 border-t border-white/8 pt-4 text-[11px] leading-relaxed text-white/30">
-              {s.placeholder_notice} Informasi kontak resmi akan diperbarui melalui dashboard pengurus.
-            </p>
           </div>
 
           <div className="border border-white/10 bg-white/[0.02] p-6 lg:p-8">
