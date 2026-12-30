@@ -1035,5 +1035,57 @@ select.field.field-light {
     border: none !important;
     border-radius: 0 !important;
   }
+  .oneday-card-print {
+    background: #f4f7fc !important;
+    background-color: #f4f7fc !important;
+    background-image: none !important;
+    color: #0c1b52 !important;
+    color-scheme: light !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .oneday-card-header {
+    background: #0c1b52 !important;
+    background-color: #0c1b52 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border-bottom: 1.6mm solid #f2d600 !important;
+  }
+  .oneday-card-nobar {
+    background: #e4ebf8 !important;
+    background-color: #e4ebf8 !important;
+  }
+  .oneday-card-badge-yellow {
+    background: #f2d600 !important;
+    background-color: #f2d600 !important;
+    color: #0a1440 !important;
+  }
+  .oneday-card-badge-navy,
+  .oneday-card-footer {
+    background: #0c1b52 !important;
+    background-color: #0c1b52 !important;
+    color: #ffffff !important;
+  }
+  .oneday-card-qrbox {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+  .oneday-card-accent {
+    color: #f2d600 !important;
+  }
+  .oneday-card-name,
+  .oneday-card-noval,
+  .oneday-card-dl dd {
+    color: #0c1b52 !important;
+  }
+  .oneday-card-dl dt,
+  .oneday-card-dl span,
+  .oneday-card-nolabel,
+  .oneday-card-qrlabel {
+    color: #52628e !important;
+  }
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 }

@@ -107,6 +107,7 @@ export function KisOneDayCard({
       style={{
         width: widthMm,
         height: heightMm,
+        colorScheme: "light",
         backgroundImage:
           "repeating-linear-gradient(45deg, rgba(16, 36, 106, 0.03) 0, rgba(16, 36, 106, 0.03) 1px, transparent 1px, transparent 7px), linear-gradient(155deg, #ffffff 0%, #eff4fc 55%, #e1eaf8 100%)",
       }}
@@ -116,11 +117,11 @@ export function KisOneDayCard({
         src="/brand/imi-banten.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[56%] h-[68mm] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.065]"
+        className="oneday-card-watermark pointer-events-none absolute left-1/2 top-[56%] h-[68mm] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.065]"
       />
 
       {/* Header gaya KIS Tahunan */}
-      <header className="relative z-10 flex items-center gap-[4.5mm] border-b-[1.6mm] border-[#f2d600] bg-gradient-to-r from-[#0a1440] via-[#0c1b52] to-[#163172] px-[8mm] py-[4.6mm] text-white">
+      <header className="oneday-card-header relative z-10 flex items-center gap-[4.5mm] border-b-[1.6mm] border-[#f2d600] bg-gradient-to-r from-[#0a1440] via-[#0c1b52] to-[#163172] px-[8mm] py-[4.6mm] text-white">
         <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="h-[17mm] w-[17mm] shrink-0 object-contain" />
         <div className="min-w-0 flex-1 leading-tight">
           <p className="whitespace-nowrap text-[3.2mm] font-bold uppercase tracking-[0.12em] text-sky-200">
@@ -131,7 +132,7 @@ export function KisOneDayCard({
           </p>
         </div>
         <div className="flex w-[48mm] shrink-0 flex-col items-center justify-center gap-[2.2mm]">
-          <span className="inline-flex items-center justify-center whitespace-nowrap rounded-[1.5mm] bg-[#f2d600] px-[3.8mm] py-[1.5mm] text-center text-[3.4mm] font-black uppercase leading-none tracking-[0.07em] text-[#0a1440]">
+          <span className="oneday-card-badge-yellow inline-flex items-center justify-center whitespace-nowrap rounded-[1.5mm] bg-[#f2d600] px-[3.8mm] py-[1.5mm] text-center text-[3.4mm] font-black uppercase leading-none tracking-[0.07em] text-[#0a1440]">
             ONE DAY
           </span>
           <span className="w-full text-center text-[4mm] font-extrabold leading-none tracking-[0.08em] text-white/90">
@@ -141,12 +142,12 @@ export function KisOneDayCard({
       </header>
 
       {/* Bar Nomor KIS */}
-      <div className="relative z-10 flex items-center gap-[4mm] border-b border-[#c5d1ea] bg-[#e4ebf8] px-[8mm] py-[2.8mm]">
-        <span className="text-[3.5mm] font-extrabold uppercase tracking-[0.14em] text-[#3a4b7c]">NO. KIS</span>
-        <span className="font-mono text-[5.3mm] font-extrabold tracking-[0.06em] text-[#0c1b52]">
+      <div className="oneday-card-nobar relative z-10 flex items-center gap-[4mm] border-b border-[#c5d1ea] bg-[#e4ebf8] px-[8mm] py-[2.8mm]">
+        <span className="oneday-card-nolabel text-[3.5mm] font-extrabold uppercase tracking-[0.14em] text-[#3a4b7c]">NO. KIS</span>
+        <span className="oneday-card-noval font-mono text-[5.3mm] font-extrabold tracking-[0.06em] text-[#0c1b52]">
           {card.registrationNumber}
         </span>
-        <span className="ml-auto inline-flex w-[48mm] shrink-0 items-center justify-center rounded-[1.2mm] bg-[#0c1b52] px-[3mm] py-[1.4mm] text-center text-[3.3mm] font-bold uppercase leading-none tracking-[0.06em] text-white">
+        <span className="oneday-card-badge-navy ml-auto inline-flex w-[48mm] shrink-0 items-center justify-center rounded-[1.2mm] bg-[#0c1b52] px-[3mm] py-[1.4mm] text-center text-[3.3mm] font-bold uppercase leading-none tracking-[0.06em] text-white">
           TERBIT: {fmtDate(card.issuedAt)}
         </span>
       </div>
@@ -154,10 +155,10 @@ export function KisOneDayCard({
       {/* Isi utama gaya KIS Tahunan: data kiri + QR & berlaku kanan */}
       <div className="relative z-10 flex min-h-0 flex-1 items-start gap-[6mm] px-[8mm] pt-[4.5mm] pb-[4mm]">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[6.2mm] font-black uppercase tracking-[0.01em] text-[#0c1b52]">
+          <p className="oneday-card-name truncate text-[6.2mm] font-black uppercase tracking-[0.01em] text-[#0c1b52]">
             {card.fullName}
           </p>
-          <dl className="mt-[2.5mm] space-y-[1.35mm] text-[3.75mm] leading-[1.25]">
+          <dl className="oneday-card-dl mt-[2.5mm] space-y-[1.35mm] text-[3.75mm] leading-[1.25]">
             <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
               <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">NIK</dt>
               <span className="font-bold text-[#52628e]">:</span>
@@ -215,7 +216,7 @@ export function KisOneDayCard({
               className="h-[34mm] w-[26mm] rounded-[2mm] border-[0.8mm] border-[#0c1b52] object-cover object-top"
             />
           )}
-          <div className="flex flex-col items-center rounded-[2.5mm] border border-[#c5d1ea] bg-white p-[2.4mm] shadow-xs">
+          <div className="oneday-card-qrbox flex flex-col items-center rounded-[2.5mm] border border-[#c5d1ea] bg-white p-[2.4mm] shadow-xs">
             <div
               className={
                 card.photoUrl
@@ -224,13 +225,13 @@ export function KisOneDayCard({
               }
               dangerouslySetInnerHTML={{ __html: card.qrSvg }}
             />
-            <span className="mt-[1.4mm] text-[2.9mm] font-extrabold uppercase tracking-[0.14em] text-[#52628e]">
+            <span className="oneday-card-qrlabel mt-[1.4mm] text-[2.9mm] font-extrabold uppercase tracking-[0.14em] text-[#52628e]">
               SCAN VERIFIKASI
             </span>
           </div>
 
-          <div className="w-full rounded-[1.8mm] border border-[#0c1b52] bg-[#0c1b52] px-[3mm] py-[2mm] text-center text-white">
-            <span className="block text-[2.7mm] font-bold uppercase tracking-[0.14em] text-[#f2d600]">
+          <div className="oneday-card-badge-navy w-full rounded-[1.8mm] border border-[#0c1b52] bg-[#0c1b52] px-[3mm] py-[2mm] text-center text-white">
+            <span className="oneday-card-accent block text-[2.7mm] font-bold uppercase tracking-[0.14em] text-[#f2d600]">
               BERLAKU EVENT
             </span>
             <strong className="mt-[0.5mm] block text-[3.6mm] font-extrabold uppercase tracking-[0.04em]">
@@ -241,9 +242,9 @@ export function KisOneDayCard({
       </div>
 
       {/* Footer micro security gaya KIS Tahunan */}
-      <footer className="relative z-10 flex items-center justify-between bg-[#0a1440] px-[8mm] py-[2.8mm] text-[3.5mm] font-bold uppercase tracking-[0.12em] text-white/90">
+      <footer className="oneday-card-footer relative z-10 flex items-center justify-between bg-[#0a1440] px-[8mm] py-[2.8mm] text-[3.5mm] font-bold uppercase tracking-[0.12em] text-white/90">
         <span>PENGURUS PROVINSI IMI BANTEN</span>
-        <span className="text-[#f2d600]">SAH UNTUK EVENT TERTERA</span>
+        <span className="oneday-card-accent text-[#f2d600]">SAH UNTUK EVENT TERTERA</span>
       </footer>
     </div>
   );

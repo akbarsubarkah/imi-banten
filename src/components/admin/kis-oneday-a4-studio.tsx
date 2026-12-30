@@ -302,7 +302,7 @@ export function KisOneDayA4Studio({
                   <div className="relative border-y border-dashed border-slate-400 py-[0.5mm]">
                     <KisOneDayCard card={pageCards[0]} widthMm="210mm" heightMm="148mm" />
                   </div>
-                  <p className="absolute bottom-4 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-slate-400">
+                  <p className="no-print absolute bottom-4 font-[family-name:var(--font-cond)] text-[9px] uppercase tracking-[0.16em] text-slate-400">
                     Halaman {pageIndex + 1} dari {pages.length} · Ukuran Kartu 21 × 14,8 cm (210 × 148 mm)
                   </p>
                 </div>
