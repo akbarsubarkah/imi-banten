@@ -98,7 +98,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/kebijakan-privasi" className="hover:text-white/70">Kebijakan Privasi</Link>
             <Link href="/kredit-gambar" className="hover:text-white/70">Kredit Gambar</Link>
-            <Link href="/admin/login" className="hover:text-white/70">Dashboard Pengurus</Link>
           </div>
         </div>
       </div>
