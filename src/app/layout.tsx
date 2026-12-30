@@ -51,9 +51,12 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   icons: {
-    icon: "/favicon.png?v=3",
-    shortcut: "/favicon.png?v=3",
-    apple: "/favicon.png?v=3",
+    icon: [
+      { url: "/favicon-badak.png?v=4", type: "image/png" },
+      { url: "/favicon.ico?v=4", type: "image/x-icon" },
+    ],
+    shortcut: "/favicon-badak.png?v=4",
+    apple: "/favicon-badak.png?v=4",
   },
 };
 
