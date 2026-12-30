@@ -105,16 +105,20 @@ export function AdminShell({
     };
   }, [refreshNotifs]);
 
-  // Tutup dropdown notifikasi saat klik di luar
+  // Tutup dropdown notifikasi saat klik/tap di luar
   useEffect(() => {
     if (!notifOpen) return;
-    const onClick = (e: MouseEvent) => {
+    const onOutside = (e: MouseEvent | TouchEvent) => {
       if (notifRef.current && !notifRef.current.contains(e.target as Node)) {
         setNotifOpen(false);
       }
     };
-    document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
+    document.addEventListener("mousedown", onOutside);
+    document.addEventListener("touchstart", onOutside, { passive: true });
+    return () => {
+      document.removeEventListener("mousedown", onOutside);
+      document.removeEventListener("touchstart", onOutside);
+    };
   }, [notifOpen]);
 
   const nav = ADMIN_NAV.map((group) => ({
@@ -286,9 +290,9 @@ export function AdminShell({
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 top-11 z-50 w-[340px] max-w-[92vw] border border-white/12 bg-[#0e1014] shadow-2xl">
-                  <div className="flex items-center justify-between border-b border-white/8 px-4 py-3">
-                    <div>
+                <div className="fixed inset-x-3 top-[68px] z-50 max-h-[calc(100dvh-84px)] overflow-y-auto overflow-x-hidden border border-white/12 bg-[#0e1014] shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-11 sm:max-h-none sm:w-[340px] sm:max-w-[92vw] sm:overflow-visible">
+                  <div className="flex items-center justify-between gap-2 border-b border-white/8 px-3.5 py-2.5 sm:px-4 sm:py-3">
+                    <div className="min-w-0 flex-1">
                       <p className="font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.18em] text-red">
                         Notifikasi Operasional
                       </p>
@@ -299,7 +303,7 @@ export function AdminShell({
                     <button
                       type="button"
                       onClick={() => void refreshNotifs()}
-                      className="font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] text-white/45 transition hover:text-white"
+                      className="shrink-0 font-[family-name:var(--font-cond)] text-[9.5px] uppercase tracking-[0.14em] text-white/45 transition hover:text-white"
                     >
                       Muat ulang
                     </button>
@@ -320,12 +324,12 @@ export function AdminShell({
                             key={m.key}
                             href={m.href}
                             onClick={() => setNotifOpen(false)}
-                            className="flex items-center justify-between bg-[#0e1014] px-3.5 py-2.5 transition hover:bg-white/[0.04]"
+                            className="flex min-w-0 items-center justify-between gap-2 bg-[#0e1014] px-3 py-2.5 transition hover:bg-white/[0.04] sm:px-3.5"
                           >
-                            <span className="text-[11px] text-white/60">{m.label}</span>
+                            <span className="truncate text-[11px] text-white/60">{m.label}</span>
                             <span
                               className={cn(
-                                "font-[family-name:var(--font-display)] text-[12px] font-700",
+                                "shrink-0 font-[family-name:var(--font-display)] text-[12px] font-700",
                                 c > 0 ? "text-red-2" : "text-white/25"
                               )}
                             >
@@ -337,7 +341,7 @@ export function AdminShell({
                   </div>
 
                   {/* Daftar item terbaru */}
-                  <div className="max-h-[300px] divide-y divide-white/6 overflow-y-auto">
+                  <div className="max-h-[45vh] divide-y divide-white/6 overflow-y-auto overflow-x-hidden sm:max-h-[300px]">
                     {notifs.items.length > 0 ? (
                       notifs.items.map((item) => (
                         <Link
