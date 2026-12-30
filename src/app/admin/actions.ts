@@ -140,6 +140,25 @@ export async function saveResource(_prev: ActionState, formData: FormData): Prom
     return { ok: false, message: "Periksa kembali kolom yang ditandai.", errors };
   }
 
+  // Validasi tanggal & sinkronisasi lokasi agenda
+  if (resource.key === "agenda") {
+    const startAt = data.startAt instanceof Date ? data.startAt : null;
+    const endAt = data.endAt instanceof Date ? data.endAt : null;
+    const deadline = data.deadline instanceof Date ? data.deadline : null;
+
+    if (startAt && endAt && endAt.getTime() < startAt.getTime()) {
+      errors.endAt = "Tanggal selesai tidak boleh lebih awal dari tanggal mulai.";
+    }
+    const agendaLimit = endAt ?? startAt;
+    if (deadline && agendaLimit && deadline.getTime() > agendaLimit.getTime()) {
+      errors.deadline = "Batas akhir pendaftaran tidak boleh melewati tanggal agenda.";
+    }
+    if (Object.keys(errors).length) {
+      return { ok: false, message: "Periksa kembali kolom tanggal yang ditandai.", errors };
+    }
+    data.location = String(data.address ?? "").trim() || "-";
+  }
+
   // Pastikan hanya ada satu akun Admin Utama (super_admin)
   if (resource.key === "pengguna" && data.role === "super_admin") {
     const existingSuper = await prisma.user.findFirst({
@@ -224,6 +243,7 @@ export async function saveResource(_prev: ActionState, formData: FormData): Prom
   }
 
   revalidatePath(`/admin/${resource.key}`);
+  if (resource.key === "agenda") revalidatePath("/agenda");
   revalidatePath("/mitra");
   revalidatePath("/");
   redirect(`/admin/${resource.key}?saved=1`);

@@ -73,11 +73,11 @@ export async function GET(req: NextRequest) {
         prisma.event.findMany({
           where: {
             published: true,
-            OR: [{ title: ciContains(q) }, { location: ciContains(q) }, { category: ciContains(q) }],
+            OR: [{ title: ciContains(q) }, { address: ciContains(q) }, { location: ciContains(q) }, { category: ciContains(q) }],
           },
           orderBy: { startAt: "desc" },
           take: 3,
-          select: { id: true, title: true, slug: true, location: true, category: true },
+          select: { id: true, title: true, slug: true, address: true, location: true, category: true },
         }),
         prisma.championship.findMany({
           where: {
@@ -112,7 +112,7 @@ export async function GET(req: NextRequest) {
         items.push({
           id: `evt-${e.id}`,
           title: e.title,
-          subtitle: [e.category, e.location].filter(Boolean).join(" · "),
+          subtitle: [e.category, e.address || e.location].filter(Boolean).join(" · "),
           category: "Agenda",
           icon: "event",
           href: `/agenda/${e.slug}`,
@@ -328,13 +328,13 @@ export async function GET(req: NextRequest) {
         }
       } else if (resKey === "agenda") {
         const rows = await prisma.event.findMany({
-          where: { OR: [{ title: ciContains(q) }, { location: ciContains(q) }, { category: ciContains(q) }] },
+          where: { OR: [{ title: ciContains(q) }, { address: ciContains(q) }, { location: ciContains(q) }, { category: ciContains(q) }] },
           orderBy: { startAt: "desc" },
           take: limit,
-          select: { id: true, title: true, location: true, category: true },
+          select: { id: true, title: true, address: true, location: true, category: true },
         });
         for (const r of rows) {
-          items.push({ id: `adm-evt-${r.id}`, title: r.title, subtitle: [r.category, r.location].filter(Boolean).join(" · "), category: "Agenda", icon: "event", href: `/admin/agenda/${r.id}`, value: r.title });
+          items.push({ id: `adm-evt-${r.id}`, title: r.title, subtitle: [r.category, r.address || r.location].filter(Boolean).join(" · "), category: "Agenda", icon: "event", href: `/admin/agenda/${r.id}`, value: r.title });
         }
       } else if (resKey === "galeri") {
         const rows = await prisma.galleryItem.findMany({

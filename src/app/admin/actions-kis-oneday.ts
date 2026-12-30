@@ -112,12 +112,12 @@ export async function createOrIssueKisOneDayAction(
   if (eventIdRaw && eventIdRaw !== "__manual__") {
     const ev = await prisma.event.findUnique({
       where: { id: eventIdRaw },
-      select: { id: true, title: true, location: true, startAt: true },
+      select: { id: true, title: true, address: true, location: true, startAt: true },
     });
     if (ev) {
       eventId = ev.id;
       eventName = eventName || ev.title;
-      eventLocation = eventLocation || ev.location;
+      eventLocation = eventLocation || ev.address || ev.location || "-";
       if (!eventDateRaw) eventDate = ev.startAt;
     }
   }

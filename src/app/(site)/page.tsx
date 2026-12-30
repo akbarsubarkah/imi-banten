@@ -305,7 +305,7 @@ export default async function HomePage() {
                   slug: e.slug,
                   category: e.category,
                   date: e.startAt.toISOString(),
-                  location: e.location,
+                  location: e.address || e.location || "-",
                 }))}
               />
             </Reveal>

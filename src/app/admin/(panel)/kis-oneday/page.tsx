@@ -42,7 +42,7 @@ export default async function KisOneDayPage({
     prisma.event.findMany({
       where: { published: true, status: { not: "selesai" } },
       orderBy: { startAt: "asc" },
-      select: { id: true, title: true, location: true, startAt: true, endAt: true, status: true },
+      select: { id: true, title: true, address: true, location: true, startAt: true, endAt: true, status: true },
       take: 40,
     }),
     prisma.kisOneDay.findMany({
@@ -168,7 +168,7 @@ export default async function KisOneDayPage({
         events={events.map((e) => ({
           id: e.id,
           title: e.title,
-          location: e.location,
+          location: e.address || e.location || "-",
           startAt: e.startAt.toISOString(),
           endAt: e.endAt ? e.endAt.toISOString() : null,
           status: e.status,

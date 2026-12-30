@@ -20,7 +20,8 @@ export default async function AgendaPage({
 }) {
   const sp = await searchParams;
   const kategori = sp.kategori ?? "";
-  const now = new Date();
+  const todayStart = new Date();
+  todayStart.setHours(0, 0, 0, 0);
 
   const where = {
     published: true,
@@ -28,8 +29,8 @@ export default async function AgendaPage({
   };
 
   const events = await prisma.event.findMany({ where, orderBy: { startAt: "asc" } });
-  const upcoming = events.filter((e) => e.startAt >= now);
-  const past = events.filter((e) => e.startAt < now).reverse();
+  const upcoming = events.filter((e) => (e.endAt ?? e.startAt) >= todayStart);
+  const past = events.filter((e) => (e.endAt ?? e.startAt) < todayStart).reverse();
 
   return (
     <>
@@ -55,7 +56,7 @@ export default async function AgendaPage({
                   slug: e.slug,
                   category: e.category,
                   date: e.startAt.toISOString(),
-                  location: e.location,
+                  location: e.address || e.location || "-",
                 }))}
               />
             </div>

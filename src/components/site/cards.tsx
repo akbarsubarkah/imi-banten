@@ -98,7 +98,7 @@ export function EventCard({ event, compact = false }: { event: Event; compact?: 
             {event.title}
           </h3>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-white/45">
-            <span className="inline-flex items-center gap-1.5"><MapPin className="h-3 w-3" />{event.location}</span>
+            <span className="inline-flex items-center gap-1.5"><MapPin className="h-3 w-3" />{event.address || event.location || "-"}</span>
             <span className="inline-flex items-center gap-1.5"><CalendarDays className="h-3 w-3" />{formatDate(event.startAt)}</span>
           </div>
         </div>

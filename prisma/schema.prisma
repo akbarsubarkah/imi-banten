@@ -79,7 +79,7 @@ model Event {
   description      String
   cover            String?
   category         String         @default("Kejuaraan")
-  location         String
+  location         String?
   address          String?
   startAt          DateTime
   endAt            DateTime?

@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import {
   ArrowLeft,
   CalendarDays,
-  Clock,
   MapPin,
   Users,
   Trophy,
@@ -19,7 +18,7 @@ import { prisma } from "@/lib/db";
 import { buildWaLink, formatWaDisplay } from "@/lib/partners";
 import { RichText } from "@/components/ui/rich-text";
 import { StatusPill } from "@/components/ui/badge";
-import { formatDate, formatTime } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -48,9 +47,10 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
     .filter(Boolean);
 
   const info = [
-    { icon: CalendarDays, label: "Tanggal", value: formatDate(event.startAt, { withDay: true }) },
-    { icon: Clock, label: "Waktu", value: `${formatTime(event.startAt)}${event.endAt ? ` – ${formatTime(event.endAt)}` : ""}` },
-    { icon: MapPin, label: "Lokasi", value: event.address || event.location },
+    { icon: CalendarDays, label: "Tanggal Mulai", value: formatDate(event.startAt, { withDay: true }) },
+    ...(event.endAt ? [{ icon: CalendarDays, label: "Tanggal Selesai", value: formatDate(event.endAt, { withDay: true }) }] : []),
+    ...(event.deadline ? [{ icon: CalendarDays, label: "Batas Pendaftaran", value: formatDate(event.deadline, { withDay: true }) }] : []),
+    { icon: MapPin, label: "Lokasi", value: event.address || event.location || "-" },
     { icon: Trophy, label: "Kategori", value: event.category },
     { icon: Users, label: "Kuota peserta", value: event.quota ? `${event.quota} peserta` : "Tidak dibatasi" },
     { icon: ExternalLink, label: "Penyelenggara", value: event.organizer },
@@ -82,7 +82,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           <h1 className="display mt-5 max-w-4xl text-[clamp(30px,4.6vw,58px)] leading-[0.96] text-white">{event.title}</h1>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-white/55">
             <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-red" />{formatDate(event.startAt, { withDay: true })}</span>
-            <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-red" />{event.location}</span>
+            <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-red" />{event.address || event.location || "-"}</span>
           </div>
         </div>
       </section>
