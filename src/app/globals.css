@@ -342,12 +342,16 @@ select.field.field-light {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  background-color: #f4f7fc;
   background: linear-gradient(145deg, #f8fafd 0%, #edf2fa 55%, #e3ebf7 100%);
   color: #0c1747;
+  color-scheme: light;
   border: 0.25mm solid rgba(12, 23, 71, 0.28);
   font-family: var(--font-sans);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
   user-select: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 /* Pola pengaman garis guilloche halus seperti KTP */
@@ -919,8 +923,8 @@ select.field.field-light {
 }
 
 @media print {
-  :root { color-scheme: light; }
-  html, body { background: #fff !important; color: #111 !important; margin: 0 !important; padding: 0 !important; }
+  :root { color-scheme: light !important; }
+  html, body { background: #ffffff !important; background-color: #ffffff !important; color: #111111 !important; margin: 0 !important; padding: 0 !important; }
   .no-print, .print-hide-col { display: none !important; }
   .print-only { display: block !important; }
   .admin-shell { background: #fff !important; color: #111 !important; min-height: auto !important; }
@@ -955,11 +959,63 @@ select.field.field-light {
     border-radius: 0 !important;
   }
   .kis-ktp {
+    background: #f4f7fc !important;
+    background-color: #f4f7fc !important;
+    background-image: none !important;
+    color: #0c1747 !important;
+    color-scheme: light !important;
     box-shadow: none !important;
     border-radius: 3.18mm !important;
     border: 0.25mm solid rgba(12, 23, 71, 0.28) !important;
     break-inside: avoid;
     page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .kis-ktp::before {
+    display: none !important;
+    background-image: none !important;
+  }
+  .kis-ktp-header,
+  .kis-ktp-back-header,
+  .kis-ktp-footer,
+  .kis-ktp-catpill {
+    background: #0c1747 !important;
+    background-color: #0c1747 !important;
+    color: #ffffff !important;
+  }
+  .kis-ktp-nobar {
+    background: #e4eaf4 !important;
+    background-color: #e4eaf4 !important;
+  }
+  .kis-ktp-back-footer {
+    background: #dce4f2 !important;
+    background-color: #dce4f2 !important;
+    color: #1e293b !important;
+  }
+  .kis-ktp-footer-logos,
+  .kis-ktp-qrbox,
+  .kis-ktp-photo {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+  .kis-ktp-group {
+    background: #f5e400 !important;
+    background-color: #f5e400 !important;
+    color: #0c1747 !important;
+  }
+  .kis-ktp-name,
+  .kis-ktp-noval,
+  .kis-ktp-dl dd,
+  .kis-ktp-rules,
+  .kis-ktp-sign-name {
+    color: #0c1747 !important;
+  }
+  .kis-ktp-dl dt,
+  .kis-ktp-nolabel,
+  .kis-ktp-sign-date,
+  .kis-ktp-valid span {
+    color: #525d73 !important;
   }
   .print-sheet.is-pvc-mode {
     width: 85.6mm !important;
