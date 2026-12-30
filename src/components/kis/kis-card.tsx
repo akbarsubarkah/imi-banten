@@ -199,7 +199,7 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
               <p className="kis-ktp-sign-role">{signerTitle}</p>
               <div className="kis-ktp-sign-mark">
                 <img
-                  src="/brand/kis-signature.png"
+                  src="/brand/kis-signature.png?v=2"
                   alt="Tanda tangan pengesahan"
                   className="kis-ktp-sig-img"
                 />

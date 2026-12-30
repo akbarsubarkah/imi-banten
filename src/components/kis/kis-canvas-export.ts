@@ -323,7 +323,7 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
 
   let sigImg: HTMLImageElement | null = null;
   try {
-    sigImg = await loadImage("/brand/kis-signature.png");
+    sigImg = await loadImage("/brand/kis-signature.png?v=2");
   } catch {
     sigImg = null;
   }
