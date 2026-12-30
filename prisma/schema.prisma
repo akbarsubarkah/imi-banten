@@ -544,3 +544,97 @@ model Recommendation {
   @@index([issuedDate])
   @@index([status])
 }
+
+model RecommendationApplication {
+  id                  String    @id @default(cuid())
+  registrationNumber  String    @unique
+  applicantName       String
+  applicantWhatsapp   String
+  applicantEmail      String
+  organizationName    String
+  applicantPosition   String
+  eventName           String
+  eventType           String
+  eventTheme          String?
+  organizerName       String
+  startDate           DateTime
+  endDate             DateTime
+  eventLocation       String
+  eventAddress        String
+  eventDescription    String
+  status              String    @default("draft") // draft | menunggu_pemeriksaan | sedang_diperiksa | perlu_revisi | menunggu_persetujuan | disetujui | ditolak | final
+  adminNote           String?
+  rejectionReason     String?
+  submittedAt         DateTime?
+  letterNumber        String?   @unique
+  letterDate          DateTime?
+  letterSubject       String?
+  publishMethod       String?   // upload_pdf | template
+  finalPdfFileId      String?
+  recommendationId    String?   @unique
+  finalizedById       String?
+  finalizedByName     String?
+  finalizedAt         DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  documents           RecommendationDocument[]
+  history             RecommendationStatusHistory[]
+  notifications       RecommendationNotification[]
+
+  @@index([status])
+  @@index([applicantWhatsapp])
+  @@index([createdAt])
+}
+
+model RecommendationDocument {
+  id            String   @id @default(cuid())
+  applicationId String
+  docType       String   // surat_permohonan | proposal | susunan_panitia | pendukung | revisi | surat_final
+  fileName      String
+  mimeType      String
+  size          Int
+  data          Bytes
+  isRevision    Boolean  @default(false)
+  uploadedBy    String?
+  createdAt     DateTime @default(now())
+
+  application   RecommendationApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@index([docType])
+}
+
+model RecommendationStatusHistory {
+  id            String   @id @default(cuid())
+  applicationId String
+  fromStatus    String?
+  toStatus      String
+  note          String?
+  actorId       String?
+  actorName     String
+  actorRole     String?
+  createdAt     DateTime @default(now())
+
+  application   RecommendationApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@index([createdAt])
+}
+
+model RecommendationNotification {
+  id            String   @id @default(cuid())
+  applicationId String
+  status        String
+  title         String
+  message       String
+  note          String?
+  channel       String   @default("system")
+  isRead        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  application   RecommendationApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@index([createdAt])
+}

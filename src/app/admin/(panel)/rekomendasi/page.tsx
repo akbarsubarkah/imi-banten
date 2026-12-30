@@ -1,8 +1,12 @@
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
-import { can } from "@/lib/rbac";
-import { RecommendationManager } from "@/components/admin/recommendation-manager";
+import { can, canView } from "@/lib/rbac";
+import {
+  RecommendationAppList,
+  type AdminRecAppRow,
+  type AdminRecStats,
+} from "@/components/admin/recommendation-app-list";
 
 export const dynamic = "force-dynamic";
 
@@ -10,13 +14,53 @@ const ROMAN_MONTHS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X
 
 export default async function RecommendationsPage() {
   const user = await requireUser();
-  if (!can(user.role, "recommendations.write")) {
+  if (!canView(user.role, "rekomendasi")) {
     redirect("/admin?denied=1");
   }
 
-  const rows = await prisma.recommendation.findMany({
-    orderBy: { createdAt: "desc" },
-  });
+  const [apps, rows] = await Promise.all([
+    prisma.recommendationApplication.findMany({
+      orderBy: { createdAt: "desc" },
+      include: {
+        _count: { select: { documents: true } },
+      },
+    }),
+    prisma.recommendation.findMany({
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
+
+  const stats: AdminRecStats = {
+    total: apps.length,
+    baru: apps.filter((a) => a.status === "menunggu_pemeriksaan").length,
+    sedangDiperiksa: apps.filter((a) => a.status === "sedang_diperiksa").length,
+    menungguPersetujuan: apps.filter((a) => a.status === "menunggu_persetujuan").length,
+    perluRevisi: apps.filter((a) => a.status === "perlu_revisi").length,
+    disetujui: apps.filter((a) => a.status === "disetujui").length,
+    ditolak: apps.filter((a) => a.status === "ditolak").length,
+    final: apps.filter((a) => a.status === "final").length,
+  };
+
+  const applications: AdminRecAppRow[] = apps.map((a) => ({
+    id: a.id,
+    registrationNumber: a.registrationNumber,
+    applicantName: a.applicantName,
+    applicantWhatsapp: a.applicantWhatsapp,
+    organizationName: a.organizationName,
+    eventName: a.eventName,
+    eventType: a.eventType,
+    organizerName: a.organizerName,
+    startDate: a.startDate.toISOString(),
+    endDate: a.endDate.toISOString(),
+    eventLocation: a.eventLocation,
+    status: a.status,
+    letterNumber: a.letterNumber,
+    finalPdfFileId: a.finalPdfFileId,
+    recommendationId: a.recommendationId,
+    submittedAt: a.submittedAt?.toISOString() ?? null,
+    createdAt: a.createdAt.toISOString(),
+    docCount: a._count.documents,
+  }));
 
   const now = new Date();
   const year = now.getFullYear();
@@ -24,7 +68,7 @@ export default async function RecommendationsPage() {
   const seq = String(rows.length + 1).padStart(3, "0");
   const suggestedLetterNumber = `${seq}/IMI-BTN/REK/${romanMonth}/${year}`;
 
-  const initialItems = rows.map((r) => ({
+  const templateItems = rows.map((r) => ({
     id: r.id,
     letterNumber: r.letterNumber,
     issuedDate: r.issuedDate.toISOString().slice(0, 10),
@@ -64,10 +108,13 @@ export default async function RecommendationsPage() {
   }));
 
   return (
-    <RecommendationManager
-      initialItems={initialItems}
+    <RecommendationAppList
+      applications={applications}
+      stats={stats}
+      templateItems={templateItems}
       suggestedLetterNumber={suggestedLetterNumber}
       canEditFinal={user.role === "super_admin"}
+      canManageTemplates={can(user.role, "recommendations.write")}
     />
   );
 }

@@ -34,6 +34,8 @@ export type Permission =
   | "messages.write"
   | "letters.write"
   | "recommendations.write"
+  | "recommendations.approve"
+  | "recommendations.finalize"
   | "licenses.write"
   | "kis.scan"
   | "kis_oneday.serve"
@@ -49,20 +51,20 @@ const MATRIX: Record<Role, Permission[]> = {
   super_admin: [
     "news.write", "events.write", "clubs.write", "results.write",
     "gallery.write", "staff.write", "registrations.write",
-    "messages.write", "letters.write", "recommendations.write", "licenses.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
+    "messages.write", "letters.write", "recommendations.write", "recommendations.approve", "recommendations.finalize", "licenses.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
     "kis_oneday.checkin", "kis_oneday.checkin_monitor",
     "officers.manage", "users.write", "settings.write", "audit.read",
   ],
   admin: [
     "news.write", "events.write", "clubs.write", "results.write",
     "gallery.write", "staff.write", "registrations.write",
-    "messages.write", "letters.write", "recommendations.write", "licenses.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
+    "messages.write", "letters.write", "recommendations.write", "recommendations.approve", "recommendations.finalize", "licenses.write", "kis.scan", "kis_oneday.serve", "kis_oneday.manage",
     "kis_oneday.checkin", "kis_oneday.checkin_monitor", "officers.manage", "audit.read",
   ],
   editor: ["news.write", "gallery.write"],
-  pengurus: [],
+  pengurus: ["recommendations.approve"],
   operator: ["events.write", "registrations.write"],
-  persuratan: ["letters.write", "recommendations.write"],
+  persuratan: ["letters.write", "recommendations.write", "recommendations.finalize"],
   petugas_oneday: ["kis_oneday.serve"],
   petugas_scan_kis: ["kis.scan", "kis_oneday.checkin"],
 };
@@ -89,7 +91,7 @@ const VIEW: Record<Role, string[] | "*"> = {
   admin: "*",
   editor: ["berita", "galeri"],
   operator: ["agenda", "kis", "mitra", "pesan", "berita"],
-  pengurus: ["berita", "agenda", "galeri", "hasil", "pengurus", "mitra"],
+  pengurus: ["berita", "agenda", "galeri", "hasil", "pengurus", "mitra", "rekomendasi"],
   persuratan: ["persuratan", "rekomendasi"],
   petugas_oneday: ["kis-oneday"],
   petugas_scan_kis: ["scan-kis"],
