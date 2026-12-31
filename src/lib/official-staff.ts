@@ -95,17 +95,17 @@ export const OFFICIAL_PROVINCE_STAFF: OfficialStaffSeed[] = [
   { slug: "badan-pembina-danrem-maulana-yusuf", name: "Brigjen TNI Daru Cahyadi Soeprapto, S.Sos., M.M.", position: "Danrem Maulana Yusuf", bidang: "Badan Pembina", order: 64, photo: "/img/pembina/danrem-maulana-yusuf.jpg" },
 
   // Badan Penasehat (tampil di bagian Badan Pengurus)
-  { slug: "badan-penasehat-ketua-koni-banten", name: "Ketua Umum KONI Prov. Banten", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 65 },
-  { slug: "badan-penasehat-dirlantas-polda-banten", name: "Dir. Lantas Polda Banten", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 66 },
-  { slug: "badan-penasehat-dirintelkam-polda-banten", name: "Dir. Intelkam Polda Banten", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 67 },
-  { slug: "badan-penasehat-kadishub-banten", name: "Kepala Dinas Perhubungan Prov. Banten", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 68 },
-  { slug: "badan-penasehat-kadispora-banten", name: "Kepala Dinas Pemuda dan Olahraga Prov. Banten", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 69 },
-  { slug: "badan-penasehat-kaban-pendapatan-banten", name: "Kepala Badan Pendapatan Provinsi Banten", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 70 },
-  { slug: "badan-penasehat-hj-ratu-atut-chosiyah", name: "Hj. Ratu Atut Chosiyah", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 71 },
-  { slug: "badan-penasehat-h-tubagus-haerul-jaman", name: "H. Tubagus Haerul Jaman", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 72 },
-  { slug: "badan-penasehat-h-andika-hazrumy", name: "H. Andika Hazrumy", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 73 },
-  { slug: "badan-penasehat-drs-suyadi-wiraatmaja", name: "Drs. Suyadi Wiraatmaja", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 74 },
-  { slug: "badan-penasehat-cecep-mulyadi", name: "Cecep Mulyadi, S.E., M.M.", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 75 },
+  { slug: "badan-penasehat-ketua-koni-banten", name: "Kombes Pol (Purn) Dr. H. Agus Rasyid, S.H., M.H.", position: "Ketua Umum KONI Prov. Banten", bidang: "Badan Penasehat", order: 65 },
+  { slug: "badan-penasehat-dirlantas-polda-banten", name: "Kombes Pol Oki Bagus Setiaji", position: "Dir. Lantas Polda Banten", bidang: "Badan Penasehat", order: 66 },
+  { slug: "badan-penasehat-dirintelkam-polda-banten", name: "Kombes Pol Wirasto Adi Nugroho, S.I.K.", position: "Dir. Intelkam Polda Banten", bidang: "Badan Penasehat", order: 67 },
+  { slug: "badan-penasehat-kadishub-banten", name: "Endad Haryanto, S.E., M.Si.", position: "Plt. Kepala Dinas Perhubungan Prov. Banten", bidang: "Badan Penasehat", order: 68 },
+  { slug: "badan-penasehat-kadispora-banten", name: "Dr. Drs. H. Ahmad Syaukani, M.Si.", position: "Kepala Dinas Pemuda dan Olahraga Prov. Banten", bidang: "Badan Penasehat", order: 69 },
+  { slug: "badan-penasehat-kaban-pendapatan-banten", name: "Rd. Berly Rizki Natakusumah, S.H., M.Si.", position: "Kepala Badan Pendapatan Provinsi Banten", bidang: "Badan Penasehat", order: 70 },
+  { slug: "badan-penasehat-hj-ratu-atut-chosiyah", name: "Hj. Ratu Atut Chosiyah", position: "Anggota Badan Penasihat", bidang: "Badan Penasehat", order: 71 },
+  { slug: "badan-penasehat-h-tubagus-haerul-jaman", name: "H. Tubagus Haerul Jaman", position: "Anggota Badan Penasihat", bidang: "Badan Penasehat", order: 72 },
+  { slug: "badan-penasehat-h-andika-hazrumy", name: "H. Andika Hazrumy", position: "Anggota Badan Penasihat", bidang: "Badan Penasehat", order: 73 },
+  { slug: "badan-penasehat-drs-suyadi-wiraatmaja", name: "Drs. Suyadi Wiraatmaja", position: "Anggota Badan Penasihat", bidang: "Badan Penasehat", order: 74 },
+  { slug: "badan-penasehat-cecep-mulyadi", name: "Cecep Mulyadi, S.E., M.M.", position: "Anggota Badan Penasihat", bidang: "Badan Penasehat", order: 75 },
 ];
 
 export const PLACEHOLDER_STAFF_SLUGS = [

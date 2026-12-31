@@ -1,0 +1,11 @@
+UPDATE "Staff" SET "position" = 'Ketua Umum KONI Prov. Banten', "name" = 'Kombes Pol (Purn) Dr. H. Agus Rasyid, S.H., M.H.', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-ketua-koni-banten';
+UPDATE "Staff" SET "position" = 'Dir. Lantas Polda Banten', "name" = 'Kombes Pol Oki Bagus Setiaji', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-dirlantas-polda-banten';
+UPDATE "Staff" SET "position" = 'Dir. Intelkam Polda Banten', "name" = 'Kombes Pol Wirasto Adi Nugroho, S.I.K.', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-dirintelkam-polda-banten';
+UPDATE "Staff" SET "position" = 'Plt. Kepala Dinas Perhubungan Prov. Banten', "name" = 'Endad Haryanto, S.E., M.Si.', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-kadishub-banten';
+UPDATE "Staff" SET "position" = 'Kepala Dinas Pemuda dan Olahraga Prov. Banten', "name" = 'Dr. Drs. H. Ahmad Syaukani, M.Si.', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-kadispora-banten';
+UPDATE "Staff" SET "position" = 'Kepala Badan Pendapatan Provinsi Banten', "name" = 'Rd. Berly Rizki Natakusumah, S.H., M.Si.', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-kaban-pendapatan-banten';
+UPDATE "Staff" SET "position" = 'Anggota Badan Penasihat', "name" = 'Hj. Ratu Atut Chosiyah', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-hj-ratu-atut-chosiyah';
+UPDATE "Staff" SET "position" = 'Anggota Badan Penasihat', "name" = 'H. Tubagus Haerul Jaman', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-h-tubagus-haerul-jaman';
+UPDATE "Staff" SET "position" = 'Anggota Badan Penasihat', "name" = 'H. Andika Hazrumy', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-h-andika-hazrumy';
+UPDATE "Staff" SET "position" = 'Anggota Badan Penasihat', "name" = 'Drs. Suyadi Wiraatmaja', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-drs-suyadi-wiraatmaja';
+UPDATE "Staff" SET "position" = 'Anggota Badan Penasihat', "name" = 'Cecep Mulyadi, S.E., M.M.', "bidang" = 'Badan Penasehat' WHERE "slug" = 'badan-penasehat-cecep-mulyadi';
