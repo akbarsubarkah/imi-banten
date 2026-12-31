@@ -85,9 +85,9 @@ export function StaffStructure({ staff }: { staff: StaffMemberItem[] }) {
           href={`/profil/pengurus/${p.slug}`}
           className="group flex items-center gap-4 border border-white/10 bg-white/[0.02] p-4.5 transition hover:border-white/25"
         >
-          <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden border border-white/12 bg-ink-3 font-[family-name:var(--font-display)] text-base font-800 text-white/40">
+          <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[4px] border border-white/12 bg-ink-3 font-[family-name:var(--font-display)] text-base font-800 text-white/40">
             {p.photo ? (
-              <Image src={p.photo} alt={p.name} width={56} height={56} className="h-full w-full object-cover" />
+              <Image src={p.photo} alt={p.name} width={56} height={56} className="h-full w-full object-cover object-top" />
             ) : (
               p.name
                 .split(" ")
