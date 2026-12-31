@@ -88,11 +88,11 @@ export const OFFICIAL_PROVINCE_STAFF: OfficialStaffSeed[] = [
   { slug: "komisi-komunikasi-medsos-muhammad-farid", name: "Muhammad Farid", position: "Ketua Komisi Komunikasi & Media Sosial", bidang: "Komisi Komunikasi & Media Sosial", order: 59 },
 
   // Badan Pembina (tampil di bagian Badan Pengurus)
-  { slug: "badan-pembina-gubernur-banten", name: "Gubernur Provinsi Banten", position: "Badan Pembina", bidang: "Badan Pembina", order: 60, photo: "/img/pembina/gubernur-banten.jpg" },
-  { slug: "badan-pembina-ketua-dprd-banten", name: "Ketua DPRD Prov. Banten", position: "Badan Pembina", bidang: "Badan Pembina", order: 61, photo: "/img/pembina/ketua-dprd-banten.jpg" },
-  { slug: "badan-pembina-kapolda-banten", name: "Kapolda Banten", position: "Badan Pembina", bidang: "Badan Pembina", order: 62 },
-  { slug: "badan-pembina-kajati-banten", name: "Kajati Banten", position: "Badan Pembina", bidang: "Badan Pembina", order: 63, photo: "/img/pembina/kajati-banten.jpg" },
-  { slug: "badan-pembina-danrem-maulana-yusuf", name: "Danrem Maulana Yusuf", position: "Badan Pembina", bidang: "Badan Pembina", order: 64, photo: "/img/pembina/danrem-maulana-yusuf.jpg" },
+  { slug: "badan-pembina-gubernur-banten", name: "Andra Soni, S.M., M.AP.", position: "Gubernur Provinsi Banten", bidang: "Badan Pembina", order: 60, photo: "/img/pembina/gubernur-banten.jpg" },
+  { slug: "badan-pembina-ketua-dprd-banten", name: "H. Fahmi Hakim, S.E.", position: "Ketua DPRD Prov. Banten", bidang: "Badan Pembina", order: 61, photo: "/img/pembina/ketua-dprd-banten.jpg" },
+  { slug: "badan-pembina-kapolda-banten", name: "Irjen Pol. Hendra Kurniawan, S.I.K., M.M., M.H.", position: "Kapolda Banten", bidang: "Badan Pembina", order: 62 },
+  { slug: "badan-pembina-kajati-banten", name: "Herry Hermanus Horo, S.H.", position: "Kajati Banten", bidang: "Badan Pembina", order: 63, photo: "/img/pembina/kajati-banten.jpg" },
+  { slug: "badan-pembina-danrem-maulana-yusuf", name: "Brigjen TNI Daru Cahyadi Soeprapto, S.Sos., M.M.", position: "Danrem Maulana Yusuf", bidang: "Badan Pembina", order: 64, photo: "/img/pembina/danrem-maulana-yusuf.jpg" },
 
   // Badan Penasehat (tampil di bagian Badan Pengurus)
   { slug: "badan-penasehat-ketua-koni-banten", name: "Ketua Umum KONI Prov. Banten", position: "Badan Penasehat", bidang: "Badan Penasehat", order: 65 },
