@@ -537,7 +537,7 @@ select.field.field-light {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.15mm;
+  gap: 1mm;
 }
 
 .kis-ktp-name {
@@ -558,16 +558,16 @@ select.field.field-light {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.52mm;
+  gap: 0.45mm;
 }
 .kis-ktp-dl > div {
   display: flex;
-  gap: 1.2mm;
+  gap: 1.1mm;
   align-items: baseline;
-  line-height: 1.18;
+  line-height: 1.15;
 }
 .kis-ktp-dl dt {
-  flex: 0 0 19.6mm;
+  flex: 0 0 18.8mm;
   font-family: var(--font-cond);
   font-size: 1.68mm;
   font-weight: 700;
@@ -584,8 +584,8 @@ select.field.field-light {
   margin: 0;
   flex: 1 1 auto;
   min-width: 0;
-  font-size: 1.92mm;
-  font-weight: 600;
+  font-size: 2.22mm;
+  font-weight: 700;
   color: #0f172a;
   white-space: nowrap;
   overflow: hidden;
@@ -750,8 +750,8 @@ select.field.field-light {
 .kis-ktp-back-body {
   flex: 1 1 auto;
   display: flex;
-  gap: 3mm;
-  padding: 2mm 3mm 2.2mm;
+  gap: 2.4mm;
+  padding: 1.8mm 3mm 1.8mm;
   min-height: 0;
 }
 
@@ -766,12 +766,12 @@ select.field.field-light {
 .kis-ktp-rules {
   margin: 0;
   padding-left: 2.8mm;
-  font-size: 1.48mm;
-  line-height: 1.24;
+  font-size: 1.68mm;
+  line-height: 1.22;
   color: #1e293b;
   display: flex;
   flex-direction: column;
-  gap: 0.45mm;
+  gap: 0.48mm;
   list-style: decimal;
 }
 

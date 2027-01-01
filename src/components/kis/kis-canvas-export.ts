@@ -202,25 +202,25 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     ["Golongan Darah", data.bloodType || "—"],
   ];
 
-  let y = 278;
-  const stepY = 36;
+  let y = 280;
+  const stepY = 38;
   for (const [label, value] of rows) {
     ctx.fillStyle = "#525d73";
     ctx.font = "700 20px 'Segoe UI', Arial, sans-serif";
     ctx.fillText(label, 34, y);
-    ctx.fillText(":", 224, y);
+    ctx.fillText(":", 218, y);
 
     ctx.fillStyle = "#0f172a";
     ctx.font =
       label === "NIK" || label === "No. KTA IMI"
-        ? "800 23px 'Consolas', monospace"
-        : "700 22px 'Segoe UI', Arial, sans-serif";
+        ? "800 26px 'Consolas', monospace"
+        : "700 26px 'Segoe UI', Arial, sans-serif";
     if (label === "Alamat") {
-      const lines = wrapLines(ctx, value, 470, 2);
-      lines.forEach((line, idx) => ctx.fillText(line, 242, y + idx * 26, 470));
-      y += lines.length > 1 ? 56 : stepY;
+      const lines = wrapLines(ctx, value, 478, 2);
+      lines.forEach((line, idx) => ctx.fillText(line, 236, y + idx * 30, 478));
+      y += lines.length > 1 ? 64 : stepY;
     } else {
-      ctx.fillText(value, 242, y, 470);
+      ctx.fillText(value, 236, y, 478);
       y += stepY;
     }
   }
@@ -373,13 +373,13 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ];
 
   ctx.fillStyle = "#1e293b";
-  ctx.font = "600 17.5px 'Segoe UI', Arial, sans-serif";
-  let ry = 122;
+  ctx.font = "600 20px 'Segoe UI', Arial, sans-serif";
+  let ry = 112;
   for (const rule of rules) {
-    const lines = wrapLines(ctx, rule, 645, 4);
+    const lines = wrapLines(ctx, rule, 655, 4);
     lines.forEach((l) => {
       ctx.fillText(l, 34, ry);
-      ry += 23;
+      ry += 24;
     });
     ry += 5;
   }
