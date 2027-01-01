@@ -980,6 +980,16 @@ select.field.field-light {
     display: none !important;
     background-image: none !important;
   }
+  .kis-ktp-logo {
+    filter: none !important;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: high-quality;
+  }
+  .kis-ktp-footer-logos img,
+  .kis-ktp-sig-img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: high-quality;
+  }
   .kis-ktp-header,
   .kis-ktp-back-header,
   .kis-ktp-footer,

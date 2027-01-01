@@ -83,6 +83,8 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
 
   let logoImg: HTMLImageElement | null = null;
   try {
@@ -102,8 +104,8 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
 
   const [uimImg, fimImg, fiaImg] = await Promise.all([
     loadImage("/brand/uim.png").catch(() => null),
-    loadImage("/brand/fim.webp").catch(() => null),
-    loadImage("/brand/fia.webp").catch(() => null),
+    loadImage("/brand/fim.png").catch(() => null),
+    loadImage("/brand/fia.png").catch(() => null),
   ]);
 
   const cat = data.category ? findKisCategory(data.category) : undefined;
@@ -313,6 +315,8 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
 
   let logoImg: HTMLImageElement | null = null;
   try {

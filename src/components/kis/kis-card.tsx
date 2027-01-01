@@ -63,7 +63,7 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
 
         {/* Header */}
         <header className="kis-ktp-header">
-          <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="kis-ktp-logo" />
+          <img src="/brand/imi-banten.png" alt="Logo IMI Banten" decoding="sync" className="kis-ktp-logo" />
           <div className="kis-ktp-header-text">
             <p className="kis-ktp-org">IKATAN MOTOR INDONESIA · PROVINSI BANTEN</p>
             <p className="kis-ktp-doc">KARTU IZIN START (KIS)</p>
@@ -145,9 +145,9 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
         {/* Footer logo afiliasi internasional: UIM - FIM - FIA */}
         <footer className="kis-ktp-footer">
           <div className="kis-ktp-footer-logos">
-            <img src="/brand/uim.png" alt="UIM" className="kis-ktp-footer-uim" />
-            <img src="/brand/fim.webp" alt="FIM" className="kis-ktp-footer-fim" />
-            <img src="/brand/fia.webp" alt="FIA" className="kis-ktp-footer-fia" />
+            <img src="/brand/uim.png" alt="UIM" decoding="sync" className="kis-ktp-footer-uim" />
+            <img src="/brand/fim.png" alt="FIM" decoding="sync" className="kis-ktp-footer-fim" />
+            <img src="/brand/fia.png" alt="FIA" decoding="sync" className="kis-ktp-footer-fia" />
           </div>
         </footer>
       </div>
@@ -201,6 +201,7 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
                 <img
                   src="/brand/kis-signature.png?v=2"
                   alt="Tanda tangan pengesahan"
+                  decoding="sync"
                   className="kis-ktp-sig-img"
                 />
               </div>
