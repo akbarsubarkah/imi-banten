@@ -130,9 +130,9 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillRect(0, 128, W, 8);
 
   if (logoImg) {
-    const lh = 94;
+    const lh = 112;
     const lw = (logoImg.width / logoImg.height) * lh;
-    ctx.drawImage(logoImg, 34, 16, lw, lh);
+    ctx.drawImage(logoImg, 34, (128 - lh) / 2, lw, lh);
   }
 
   ctx.fillStyle = "rgba(255,255,255,0.85)";
