@@ -175,9 +175,6 @@ export function SiteHeader({ officeHours, phone, email, socials }: Props) {
               {phone}
             </a>
             <a href={`mailto:${email}`} className="block text-sm text-white/70">{email}</a>
-            <Link href="/admin/login" className="mt-4 inline-flex items-center gap-2 font-[family-name:var(--font-cond)] text-[11px] uppercase tracking-[0.18em] text-white/40 hover:text-white">
-              Dashboard pengurus <ArrowUpRight className="h-3 w-3" />
-            </Link>
           </div>
         </div>
       </div>
