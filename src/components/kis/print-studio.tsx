@@ -11,7 +11,7 @@ const MODES: { key: PrintMode; label: string; desc: string; icon: typeof Printer
   {
     key: "a4",
     label: "Kertas A4 (Depan & Belakang)",
-    desc: "Ukuran asli KTP 85,6 × 54 mm dengan garis potong untuk laminating.",
+    desc: "Ukuran asli KTP 85,60 × 53,98 mm dengan garis potong untuk laminating.",
     icon: FileSpreadsheet,
   },
   {
@@ -23,7 +23,7 @@ const MODES: { key: PrintMode; label: string; desc: string; icon: typeof Printer
   {
     key: "pvc",
     label: "Printer Kartu PVC (CR80)",
-    desc: "Ukuran halaman tepat 85,6 × 54 mm (Hal. 1 Depan, Hal. 2 Belakang).",
+    desc: "Ukuran halaman tepat 85,60 × 53,98 mm (Hal. 1 Depan, Hal. 2 Belakang).",
     icon: CreditCard,
   },
 ];
@@ -46,10 +46,10 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
     }
   };
 
-  // Dynamic @page rule so PVC mode sets exact CR80 card paper size
+  // Dynamic @page rule so PVC mode sets exact CR80 card paper size (85.60 x 53.98 mm landscape)
   const pageRule =
     mode === "pvc"
-      ? `@media print { @page { size: 85.6mm 54mm; margin: 0; } }`
+      ? `@media print { @page { size: 85.60mm 53.98mm; margin: 0; } html, body { width: 85.60mm !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; } }`
       : `@media print { @page { size: A4 portrait; margin: 12mm; } }`;
 
   return (
@@ -64,7 +64,7 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
               Pengaturan Cetak Kartu KTP / ID-1
             </p>
             <p className="mt-1 text-[12px] text-white/50">
-              Standar ISO/IEC 7810 ID-1 (CR80) · 85,6 × 54 mm · radius sudut 3,18 mm
+              Standar ISO/IEC 7810 ID-1 (CR80) · 85,60 × 53,98 mm · radius sudut 3,18 mm
             </p>
           </div>
 
@@ -151,7 +151,7 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
           <div className="flex flex-col items-center gap-8 print:gap-10">
             <div className="flex flex-col items-center gap-2">
               <p className="no-print font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.18em] text-black/45">
-                Sisi Depan — 85,6 × 54 mm (Ukuran KTP)
+                Sisi Depan — 85,60 × 53,98 mm (Ukuran KTP)
               </p>
               <KisCardFront data={data} cropMarks={cropMarks} />
             </div>
@@ -162,7 +162,7 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
 
             <div className="flex flex-col items-center gap-2">
               <p className="no-print font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.18em] text-black/45">
-                Sisi Belakang — 85,6 × 54 mm (Ukuran KTP)
+                Sisi Belakang — 85,60 × 53,98 mm (Ukuran KTP)
               </p>
               <KisCardBack data={data} cropMarks={cropMarks} />
             </div>

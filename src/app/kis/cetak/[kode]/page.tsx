@@ -76,7 +76,7 @@ export default async function PrintKisPage({ params }: { params: Promise<{ kode:
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0b0d] py-10 print:bg-white print:py-0">
+    <div className="min-h-screen bg-[#0a0b0d] py-10 print:min-h-0 print:bg-white print:py-0">
       <div className="mx-auto w-full max-w-4xl px-5 print:max-w-none print:px-0">
         {/* Header toolbar */}
         <div className="no-print mb-6 flex flex-wrap items-end justify-between gap-4">

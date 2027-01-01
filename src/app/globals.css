@@ -293,8 +293,9 @@ select.field.field-light {
 /* ================= KARTU KIS GAYA KTP (ISO/IEC 7810 ID-1 / CR80) ================= */
 .kis-card-frame {
   position: relative;
-  width: 85.6mm;
-  height: 54mm;
+  width: 85.60mm;
+  height: 53.98mm;
+  box-sizing: border-box;
   display: inline-block;
   flex-shrink: 0;
 }
@@ -336,8 +337,9 @@ select.field.field-light {
 
 .kis-ktp {
   position: relative;
-  width: 85.6mm;
-  height: 54mm;
+  width: 85.60mm;
+  height: 53.98mm;
+  box-sizing: border-box;
   border-radius: 3.18mm;
   overflow: hidden;
   display: flex;
@@ -348,6 +350,8 @@ select.field.field-light {
   color-scheme: light;
   border: 0.25mm solid rgba(12, 23, 71, 0.28);
   font-family: var(--font-sans);
+  font-size: 1.9mm;
+  line-height: 1.2;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
   user-select: none;
   -webkit-print-color-adjust: exact;
@@ -907,7 +911,7 @@ select.field.field-light {
 }
 .kis-fold-line {
   width: 0;
-  height: 54mm;
+  height: 53.98mm;
   border-left: 0.3mm dashed #64748b;
 }
 
@@ -1018,20 +1022,46 @@ select.field.field-light {
     color: #525d73 !important;
   }
   .print-sheet.is-pvc-mode {
-    width: 85.6mm !important;
+    width: 85.60mm !important;
     margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  .print-sheet.is-pvc-mode .kis-pvc-pages {
+    display: block !important;
+    width: 85.60mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
   .print-sheet.is-pvc-mode .kis-pvc-page {
-    width: 85.6mm;
-    height: 54mm;
-    page-break-after: always;
-    break-after: page;
+    display: block !important;
+    width: 85.60mm !important;
+    height: 53.98mm !important;
+    max-height: 53.98mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    box-sizing: border-box !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
   }
   .print-sheet.is-pvc-mode .kis-pvc-page:last-child {
-    page-break-after: auto;
-    break-after: auto;
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .print-sheet.is-pvc-mode .kis-card-frame {
+    display: block !important;
+    width: 85.60mm !important;
+    height: 53.98mm !important;
+    margin: 0 !important;
   }
   .print-sheet.is-pvc-mode .kis-ktp {
+    width: 85.60mm !important;
+    height: 53.98mm !important;
     border: none !important;
     border-radius: 0 !important;
   }
