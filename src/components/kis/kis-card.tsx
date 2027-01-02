@@ -142,14 +142,8 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           </div>
         </div>
 
-        {/* Footer logo afiliasi internasional: UIM - FIM - FIA */}
-        <footer className="kis-ktp-footer">
-          <div className="kis-ktp-footer-logos">
-            <img src="/brand/uim.png" alt="UIM" decoding="sync" className="kis-ktp-footer-uim" />
-            <img src="/brand/fim.png" alt="FIM" decoding="sync" className="kis-ktp-footer-fim" />
-            <img src="/brand/fia.png" alt="FIA" decoding="sync" className="kis-ktp-footer-fia" />
-          </div>
-        </footer>
+        {/* Footer bar */}
+        <footer className="kis-ktp-footer" />
       </div>
     </div>
   );
@@ -218,6 +212,12 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
               ) : (
                 <div className="kis-ktp-qr-placeholder">QR VERIFIKASI</div>
               )}
+            </div>
+
+            <div className="kis-ktp-back-logos">
+              <img src="/brand/uim.png" alt="UIM" decoding="sync" className="kis-ktp-back-uim" />
+              <img src="/brand/fim.png" alt="FIM" decoding="sync" className="kis-ktp-back-fim" />
+              <img src="/brand/fia.png" alt="FIA" decoding="sync" className="kis-ktp-back-fia" />
             </div>
           </div>
         </div>

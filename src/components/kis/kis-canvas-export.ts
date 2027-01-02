@@ -104,12 +104,6 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     }
   }
 
-  const [uimImg, fimImg, fiaImg] = await Promise.all([
-    loadImage("/brand/uim.png").catch(() => null),
-    loadImage("/brand/fim.png").catch(() => null),
-    loadImage("/brand/fia.png").catch(() => null),
-  ]);
-
   const cat = data.category ? findKisCategory(data.category) : undefined;
   const issuedAt = data.issuedAt ? new Date(data.issuedAt) : new Date();
   const activeYear = data.issuedAt ? getKisActiveYear(issuedAt) : getKisActiveYear();
@@ -266,40 +260,10 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillText(formatDate(validUntil, { short: true }).toUpperCase(), px + pw / 2, py + ph + 56);
   ctx.textAlign = "left";
 
-  // Footer: logo UIM - FIM - FIA dalam satu bidang putih memanjang di sebelah kiri footer biru tua
+  // Footer bar
   const footerH = 48;
   ctx.fillStyle = "#0c1747";
   ctx.fillRect(0, H - footerH, W, footerH);
-
-  const logoSpecs: Array<{ img: HTMLImageElement | null; h: number }> = [
-    { img: uimImg, h: 28 },
-    { img: fimImg, h: 24 },
-    { img: fiaImg, h: 29 },
-  ];
-  const gap = 28;
-  const items = logoSpecs
-    .filter((s): s is { img: HTMLImageElement; h: number } => Boolean(s.img))
-    .map((s) => ({ img: s.img, h: s.h, w: (s.img.width / s.img.height) * s.h }));
-
-  if (items.length > 0) {
-    const totalW = items.reduce((sum, it) => sum + it.w, 0) + gap * (items.length - 1);
-    const pillPadX = 22;
-    const pillW = totalW + pillPadX * 2;
-    const pillH = 38;
-    const pillX = 34;
-    const pillY = H - footerH + (footerH - pillH) / 2;
-
-    ctx.fillStyle = "#ffffff";
-    roundRectPath(ctx, pillX, pillY, pillW, pillH, 8);
-    ctx.fill();
-
-    let lx = pillX + pillPadX;
-    for (const it of items) {
-      const ly = pillY + (pillH - it.h) / 2;
-      ctx.drawImage(it.img, lx, ly, it.w, it.h);
-      lx += it.w + gap;
-    }
-  }
 
   ctx.restore();
 
@@ -334,6 +298,12 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   } catch {
     sigImg = null;
   }
+
+  const [uimImg, fimImg, fiaImg] = await Promise.all([
+    loadImage("/brand/uim.png").catch(() => null),
+    loadImage("/brand/fim.png").catch(() => null),
+    loadImage("/brand/fia.png").catch(() => null),
+  ]);
 
   let qrImg: HTMLImageElement | null = null;
   if (data.qrDataUrl) {
@@ -431,6 +401,40 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.stroke();
   if (qrImg) {
     ctx.drawImage(qrImg, qx + 12, qy + 12, qs - 24, qs - 24);
+  }
+
+  // Bottom-right UIM - FIM - FIA white panel
+  const logoSpecs: Array<{ img: HTMLImageElement | null; h: number }> = [
+    { img: uimImg, h: 32 },
+    { img: fimImg, h: 27 },
+    { img: fiaImg, h: 33 },
+  ];
+  const gap = 26;
+  const items = logoSpecs
+    .filter((s): s is { img: HTMLImageElement; h: number } => Boolean(s.img))
+    .map((s) => ({ img: s.img, h: s.h, w: (s.img.width / s.img.height) * s.h }));
+
+  if (items.length > 0) {
+    const totalW = items.reduce((sum, it) => sum + it.w, 0) + gap * (items.length - 1);
+    const pillPadX = 24;
+    const pillW = totalW + pillPadX * 2;
+    const pillH = 54;
+    const pillX = W - 34 - pillW;
+    const pillY = H - 46 - 24 - pillH;
+
+    ctx.fillStyle = "#ffffff";
+    roundRectPath(ctx, pillX, pillY, pillW, pillH, 10);
+    ctx.fill();
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    let lx = pillX + pillPadX;
+    for (const it of items) {
+      const ly = pillY + (pillH - it.h) / 2;
+      ctx.drawImage(it.img, lx, ly, it.w, it.h);
+      lx += it.w + gap;
+    }
   }
 
   // Footer
