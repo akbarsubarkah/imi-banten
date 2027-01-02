@@ -148,19 +148,19 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   // Group pill (presisi di tengah kolom pas foto: pw = 224, right = W - 34)
   const photoW = 224;
   const photoCenterX = W - 34 - photoW / 2;
-  const pillW = 132;
+  const pillW = 144;
   ctx.fillStyle = group === "Motor" ? "#f5e400" : "#f5c800";
-  roundRectPath(ctx, photoCenterX - pillW / 2, 26, pillW, 42, 8);
+  roundRectPath(ctx, photoCenterX - pillW / 2, 24, pillW, 46, 10);
   ctx.fill();
   ctx.fillStyle = "#0c1747";
-  ctx.font = "800 26px 'Segoe UI', Arial, sans-serif";
+  ctx.font = "900 27px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(group.toUpperCase(), photoCenterX, 48);
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "800 25px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(String(activeYear), photoCenterX, 96);
+  ctx.font = "900 26px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(String(activeYear), photoCenterX, 97);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 

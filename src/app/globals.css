@@ -450,12 +450,12 @@ select.field.field-light {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0.55mm 1.7mm;
-  border-radius: 0.6mm;
-  font-family: var(--font-cond);
-  font-size: 2.05mm;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  padding: 0.65mm 2mm;
+  border-radius: 0.9mm;
+  font-family: var(--font-display);
+  font-size: 2.15mm;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   line-height: 1;
 }
 .kis-ktp-group.is-motor {
@@ -467,10 +467,10 @@ select.field.field-light {
   color: #0c1747;
 }
 .kis-ktp-year {
-  font-family: var(--font-cond);
-  font-size: 2.02mm;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 2.15mm;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   color: #ffffff;
   line-height: 1;
 }
@@ -514,12 +514,12 @@ select.field.field-light {
   flex-shrink: 0;
   background: #181058;
   color: #fff;
-  padding: 0.55mm 0.7mm;
-  border-radius: 0.5mm;
-  font-family: var(--font-cond);
-  font-size: 1.62mm;
-  font-weight: 700;
-  letter-spacing: 0.025em;
+  padding: 0.65mm 0.7mm;
+  border-radius: 0.7mm;
+  font-family: var(--font-display);
+  font-size: 1.55mm;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1001,6 +1001,13 @@ select.field.field-light {
   .kis-ktp-sig-img {
     image-rendering: -webkit-optimize-contrast;
     image-rendering: high-quality;
+  }
+  .kis-ktp-header,
+  .kis-ktp-back-header,
+  .kis-ktp-footer,
+  .kis-ktp-catpill,
+  .kis-ktp-year {
+    color: #ffffff !important;
   }
   .kis-ktp-header,
   .kis-ktp-back-header,
