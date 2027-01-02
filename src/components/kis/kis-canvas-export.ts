@@ -95,14 +95,10 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     logoImg = null;
   }
 
-  let photoImg: HTMLImageElement | null = null;
-  if (data.photo) {
-    try {
-      photoImg = await loadImage(data.photo);
-    } catch {
-      photoImg = null;
-    }
-  }
+  const [qrImg, photoImg] = await Promise.all([
+    data.qrDataUrl ? loadImage(data.qrDataUrl).catch(() => null) : Promise.resolve(null),
+    data.photo ? loadImage(data.photo).catch(() => null) : Promise.resolve(null),
+  ]);
 
   const cat = data.category ? findKisCategory(data.category) : undefined;
   const issuedAt = data.issuedAt ? new Date(data.issuedAt) : new Date();
@@ -184,10 +180,26 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 
-  // Left biodata
+  // Left QR box on front card
+  const qrSize = 186;
+  const qrX = 28;
+  const qrY = 286;
+  ctx.fillStyle = "#ffffff";
+  roundRectPath(ctx, qrX, qrY, qrSize, qrSize, 12);
+  ctx.fill();
+  ctx.strokeStyle = "#cbd5e1";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  if (qrImg) {
+    ctx.drawImage(qrImg, qrX + 10, qrY + 10, qrSize - 20, qrSize - 20);
+  }
+
+  // Middle biodata (between QR left and photo right)
+  const dataX = qrX + qrSize + 20;
+  const dataMaxW = 505;
   ctx.fillStyle = "#0a0f24";
-  ctx.font = "900 34px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText((data.name || "NAMA PEMEGANG").toUpperCase(), 34, 246, 680);
+  ctx.font = "900 30px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText((data.name || "NAMA PEMEGANG").toUpperCase(), dataX, 246, dataMaxW);
 
   const rows: [string, string][] = [
     ["NIK", formatNik(data.nik)],
@@ -199,25 +211,28 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     ["Golongan Darah", data.bloodType || "—"],
   ];
 
-  let y = 278;
+  let y = 280;
   const stepY = 39;
+  const colonX = dataX + 186;
+  const valX = dataX + 200;
+  const valMaxW = 305;
   for (const [label, value] of rows) {
     ctx.fillStyle = "#525d73";
-    ctx.font = "700 23px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText(label, 34, y);
-    ctx.fillText(":", 238, y);
+    ctx.font = "700 20px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(label, dataX, y);
+    ctx.fillText(":", colonX, y);
 
     ctx.fillStyle = "#0f172a";
     ctx.font =
       label === "NIK" || label === "No. KTA IMI"
-        ? "800 29px 'Consolas', monospace"
-        : "700 29px 'Segoe UI', Arial, sans-serif";
+        ? "800 25px 'Consolas', monospace"
+        : "700 25px 'Segoe UI', Arial, sans-serif";
     if (label === "Alamat") {
-      const lines = wrapLines(ctx, value, 464, 2);
-      lines.forEach((line, idx) => ctx.fillText(line, 254, y + idx * 32, 464));
-      y += lines.length > 1 ? 68 : stepY;
+      const lines = wrapLines(ctx, value, valMaxW, 2);
+      lines.forEach((line, idx) => ctx.fillText(line, valX, y + idx * 30, valMaxW));
+      y += lines.length > 1 ? 64 : stepY;
     } else {
-      ctx.fillText(value, 254, y, 464);
+      ctx.fillText(value, valX, y, valMaxW);
       y += stepY;
     }
   }
@@ -311,15 +326,6 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
     loadImage("/brand/fia.png").catch(() => null),
   ]);
 
-  let qrImg: HTMLImageElement | null = null;
-  if (data.qrDataUrl) {
-    try {
-      qrImg = await loadImage(data.qrDataUrl);
-    } catch {
-      qrImg = null;
-    }
-  }
-
   const issuedAt = data.issuedAt ? new Date(data.issuedAt) : new Date();
 
   ctx.save();
@@ -394,20 +400,6 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.font = "800 21px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(signerName, centerX, 538);
   ctx.textAlign = "left";
-
-  // Right QR column
-  const qx = W - 266;
-  const qy = 122;
-  const qs = 228;
-  ctx.fillStyle = "#ffffff";
-  roundRectPath(ctx, qx, qy, qs, qs, 14);
-  ctx.fill();
-  ctx.strokeStyle = "#cbd5e1";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  if (qrImg) {
-    ctx.drawImage(qrImg, qx + 12, qy + 12, qs - 24, qs - 24);
-  }
 
   // Bottom-right UIM - FIM - FIA white panel
   const logoSpecs: Array<{ img: HTMLImageElement | null; h: number }> = [

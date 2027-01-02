@@ -85,8 +85,20 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           <span className="kis-ktp-catpill">{cat?.label ?? data.category ?? "KATEGORI KIS"}</span>
         </div>
 
-        {/* Isi utama gaya KTP: data kiri + pas foto kanan */}
+        {/* Isi utama gaya KTP: QR kiri + data tengah + pas foto kanan */}
         <div className="kis-ktp-body">
+          <div className="kis-ktp-qrside">
+            <div className="kis-ktp-qrbox">
+              {data.qrSvg ? (
+                <div className="kis-ktp-qrsvg" dangerouslySetInnerHTML={{ __html: data.qrSvg }} />
+              ) : data.qrDataUrl ? (
+                <img src={data.qrDataUrl} alt="QR Verifikasi KIS" />
+              ) : (
+                <div className="kis-ktp-qr-placeholder">QR</div>
+              )}
+            </div>
+          </div>
+
           <div className="kis-ktp-data">
             <p className="kis-ktp-name">{data.name?.trim() || "NAMA PEMEGANG KIS"}</p>
             <dl className="kis-ktp-dl">
@@ -206,16 +218,6 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
           </div>
 
           <div className="kis-ktp-back-right">
-            <div className="kis-ktp-qrbox">
-              {data.qrSvg ? (
-                <div className="kis-ktp-qrsvg" dangerouslySetInnerHTML={{ __html: data.qrSvg }} />
-              ) : data.qrDataUrl ? (
-                <img src={data.qrDataUrl} alt="QR Verifikasi KIS" />
-              ) : (
-                <div className="kis-ktp-qr-placeholder">QR VERIFIKASI</div>
-              )}
-            </div>
-
             <div className="kis-ktp-back-logos">
               <img src="/brand/uim.png" alt="UIM" decoding="sync" className="kis-ktp-back-uim" />
               <img src="/brand/fim.png" alt="FIM" decoding="sync" className="kis-ktp-back-fim" />
