@@ -69,11 +69,6 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
             <p className="kis-ktp-org">IKATAN MOTOR INDONESIA · PROVINSI BANTEN</p>
             <p className="kis-ktp-doc">KARTU IZIN START (KIS)</p>
           </div>
-          <div className="kis-ktp-badge-wrap">
-            <span className={`kis-ktp-group ${group === "Motor" ? "is-motor" : "is-mobil"}`}>
-              {catCode}
-            </span>
-          </div>
         </header>
 
         {/* Bar Nomor KIS */}
@@ -82,6 +77,7 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           <span className="kis-ktp-noval">
             {data.kisNumber || (data.preview ? `KIS-BTN-${activeYear}-${kisTypeCode(data.category)}-XXXX` : "BELUM TERBIT")}
           </span>
+          <span className="kis-ktp-catcode">{catCode}</span>
         </div>
 
         {/* Isi utama gaya KTP: QR kiri + data tengah + pas foto kanan */}

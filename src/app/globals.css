@@ -511,6 +511,22 @@ select.field.field-light {
   white-space: nowrap;
 }
 
+.kis-ktp-catcode {
+  margin-left: auto;
+  width: 19.4mm;
+  flex-shrink: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 3.4mm;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
 .kis-ktp-catpill {
   margin-left: auto;
   display: inline-flex;

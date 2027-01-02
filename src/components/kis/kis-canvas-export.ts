@@ -130,23 +130,6 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.font = "900 38px 'Segoe UI', Arial, sans-serif";
   ctx.fillText("KARTU IZIN START (KIS)", 202, 100);
 
-  // Category code pill (presisi di tengah kolom pas foto: pw = 224, right = W - 34)
-  const photoW = 224;
-  const photoCenterX = W - 34 - photoW / 2;
-  const pillW = 144;
-  const pillH = 68;
-  const pillY = (128 - pillH) / 2;
-  ctx.fillStyle = group === "Motor" ? "#f5e400" : "#f5c800";
-  roundRectPath(ctx, photoCenterX - pillW / 2, pillY, pillW, pillH, 12);
-  ctx.fill();
-  ctx.fillStyle = "#0c1747";
-  ctx.font = "900 42px 'Segoe UI', Arial, sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(catCode, photoCenterX, 64);
-  ctx.textBaseline = "alphabetic";
-  ctx.textAlign = "left";
-
   // No KIS strip
   ctx.fillStyle = "rgba(12, 23, 71, 0.08)";
   ctx.fillRect(0, 141, W, 56);
@@ -157,6 +140,17 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = "#0c1747";
   ctx.font = "900 28px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(data.kisNumber || "BELUM TERBIT", 304, 179);
+
+  // Kode kategori di kanan baris NO. KIS (tepat di atas foto peserta, teks putih tebal tanpa kotak)
+  const photoW = 224;
+  const photoCenterX = W - 34 - photoW / 2;
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 40px 'Segoe UI', Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(catCode, photoCenterX, 169);
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
 
   // Logo IMI Banten diperbesar & melintasi garis kuning header
   if (logoImg) {
