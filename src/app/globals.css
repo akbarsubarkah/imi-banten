@@ -1119,9 +1119,16 @@ select.field.field-light {
     background-color: #0c1b52 !important;
     color: #ffffff !important;
   }
-  .oneday-card-qrbox {
+  .oneday-card-qrbox,
+  .oneday-card-footer-logos {
     background: #ffffff !important;
     background-color: #ffffff !important;
+  }
+  .oneday-card-print,
+  .oneday-card-print * {
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
   }
   .oneday-card-accent {
     color: #f2d600 !important;

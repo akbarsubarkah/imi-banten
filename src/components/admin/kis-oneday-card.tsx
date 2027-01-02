@@ -117,12 +117,12 @@ export function KisOneDayCard({
         src="/brand/imi-banten.png"
         alt=""
         aria-hidden="true"
-        className="oneday-card-watermark pointer-events-none absolute left-1/2 top-[56%] h-[68mm] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.065]"
+        className="oneday-card-watermark pointer-events-none absolute left-0 right-0 top-[42mm] mx-auto h-[68mm] w-auto opacity-[0.065]"
       />
 
       {/* Header gaya KIS Tahunan */}
-      <header className="oneday-card-header relative z-10 flex items-center gap-[4.5mm] border-b-[1.6mm] border-[#f2d600] bg-gradient-to-r from-[#0a1440] via-[#0c1b52] to-[#163172] px-[8mm] py-[4.6mm] text-white">
-        <img src="/brand/imi-banten.png" alt="Logo IMI Banten" className="h-[17mm] w-[17mm] shrink-0 object-contain" />
+      <header className="oneday-card-header relative z-10 flex items-center gap-[4.5mm] border-b-[1.6mm] border-[#f2d600] bg-gradient-to-r from-[#0a1440] via-[#0c1b52] to-[#163172] px-[8mm] py-[3.6mm] text-white">
+        <img src="/brand/imi-banten.png" alt="Logo IMI Banten" decoding="sync" className="h-[21mm] w-auto shrink-0 object-contain" />
         <div className="min-w-0 flex-1 leading-tight">
           <p className="whitespace-nowrap text-[3.2mm] font-bold uppercase tracking-[0.12em] text-sky-200">
             IKATAN MOTOR INDONESIA · PROVINSI BANTEN
@@ -153,56 +153,56 @@ export function KisOneDayCard({
       </div>
 
       {/* Isi utama gaya KIS Tahunan: data kiri + QR & berlaku kanan */}
-      <div className="relative z-10 flex min-h-0 flex-1 items-start gap-[6mm] px-[8mm] pt-[4.5mm] pb-[4mm]">
+      <div className="relative z-10 flex min-h-0 flex-1 items-start gap-[5.5mm] px-[8mm] pt-[3.6mm] pb-[2.8mm]">
         <div className="min-w-0 flex-1">
-          <p className="oneday-card-name truncate text-[6.2mm] font-black uppercase tracking-[0.01em] text-[#0c1b52]">
+          <p className="oneday-card-name truncate text-[7.2mm] font-black uppercase leading-tight tracking-[0.01em] text-[#0c1b52]">
             {card.fullName}
           </p>
-          <dl className="oneday-card-dl mt-[2.5mm] space-y-[1.35mm] text-[3.75mm] leading-[1.25]">
-            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">NIK</dt>
-              <span className="font-bold text-[#52628e]">:</span>
-              <dd className="font-mono font-bold text-[#0c1b52]">{card.nik}</dd>
+          <dl className="oneday-card-dl mt-[2mm] space-y-[1.25mm] leading-[1.22]">
+            <div className="grid grid-cols-[43mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap text-[3.95mm] font-bold uppercase tracking-[0.04em] text-[#52628e]">NIK</dt>
+              <span className="text-[3.95mm] font-bold text-[#52628e]">:</span>
+              <dd className="font-mono text-[4.45mm] font-bold text-[#0c1b52]">{card.nik}</dd>
             </div>
-            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Tempat/Tgl Lahir</dt>
-              <span className="font-bold text-[#52628e]">:</span>
-              <dd className="truncate font-semibold text-[#1b2954]">{formatTtl(card.birthPlace, card.birthDate)}</dd>
+            <div className="grid grid-cols-[43mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap text-[3.95mm] font-bold uppercase tracking-[0.04em] text-[#52628e]">Tempat/Tgl Lahir</dt>
+              <span className="text-[3.95mm] font-bold text-[#52628e]">:</span>
+              <dd className="truncate text-[4.45mm] font-semibold text-[#1b2954]">{formatTtl(card.birthPlace, card.birthDate)}</dd>
             </div>
-            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Jenis Kelamin</dt>
-              <span className="font-bold text-[#52628e]">:</span>
-              <dd className="font-semibold text-[#1b2954]">{card.gender || "—"}</dd>
+            <div className="grid grid-cols-[43mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap text-[3.95mm] font-bold uppercase tracking-[0.04em] text-[#52628e]">Jenis Kelamin</dt>
+              <span className="text-[3.95mm] font-bold text-[#52628e]">:</span>
+              <dd className="text-[4.45mm] font-semibold text-[#1b2954]">{card.gender || "—"}</dd>
             </div>
-            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Golongan Darah</dt>
-              <span className="font-bold text-[#52628e]">:</span>
-              <dd className="font-semibold text-[#1b2954]">{card.bloodType || "—"}</dd>
+            <div className="grid grid-cols-[43mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap text-[3.95mm] font-bold uppercase tracking-[0.04em] text-[#52628e]">Golongan Darah</dt>
+              <span className="text-[3.95mm] font-bold text-[#52628e]">:</span>
+              <dd className="text-[4.45mm] font-semibold text-[#1b2954]">{card.bloodType || "—"}</dd>
             </div>
-            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Alamat</dt>
-              <span className="font-bold text-[#52628e]">:</span>
-              <dd className="line-clamp-2 font-semibold text-[#1b2954]">{fullAddress}</dd>
+            <div className="grid grid-cols-[43mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap text-[3.95mm] font-bold uppercase tracking-[0.04em] text-[#52628e]">Alamat</dt>
+              <span className="text-[3.95mm] font-bold text-[#52628e]">:</span>
+              <dd className="whitespace-normal break-words text-[4.45mm] font-semibold leading-[1.22] text-[#1b2954]">{fullAddress}</dd>
             </div>
-            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Klub</dt>
-              <span className="font-bold text-[#52628e]">:</span>
-              <dd className="truncate font-semibold text-[#1b2954]">{card.institution}</dd>
+            <div className="grid grid-cols-[43mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap text-[3.95mm] font-bold uppercase tracking-[0.04em] text-[#52628e]">Klub</dt>
+              <span className="text-[3.95mm] font-bold text-[#52628e]">:</span>
+              <dd className="whitespace-normal break-words text-[4.45mm] font-semibold leading-[1.22] text-[#1b2954]">{card.institution}</dd>
             </div>
-            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Event</dt>
-              <span className="font-bold text-[#52628e]">:</span>
-              <dd className="truncate font-bold text-[#10246a]">{card.eventName}</dd>
+            <div className="grid grid-cols-[43mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap text-[3.95mm] font-bold uppercase tracking-[0.04em] text-[#52628e]">Event</dt>
+              <span className="text-[3.95mm] font-bold text-[#52628e]">:</span>
+              <dd className="whitespace-normal break-words text-[4.45mm] font-bold leading-[1.22] text-[#10246a]">{card.eventName}</dd>
             </div>
-            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Tanggal Event</dt>
-              <span className="font-bold text-[#52628e]">:</span>
-              <dd className="font-semibold text-[#1b2954]">{fmtDateRange(card.dayDate ?? card.eventDate, card.eventEndDate)}</dd>
+            <div className="grid grid-cols-[43mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap text-[3.95mm] font-bold uppercase tracking-[0.04em] text-[#52628e]">Tanggal Event</dt>
+              <span className="text-[3.95mm] font-bold text-[#52628e]">:</span>
+              <dd className="text-[4.45mm] font-semibold text-[#1b2954]">{fmtDateRange(card.dayDate ?? card.eventDate, card.eventEndDate)}</dd>
             </div>
-            <div className="grid grid-cols-[41mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
-              <dt className="whitespace-nowrap font-bold uppercase tracking-[0.04em] text-[#52628e]">Lokasi Event</dt>
-              <span className="font-bold text-[#52628e]">:</span>
-              <dd className="truncate font-semibold text-[#1b2954]">{card.eventLocation}</dd>
+            <div className="grid grid-cols-[43mm_3mm_1fr] items-baseline gap-x-[1.5mm]">
+              <dt className="whitespace-nowrap text-[3.95mm] font-bold uppercase tracking-[0.04em] text-[#52628e]">Lokasi Event</dt>
+              <span className="text-[3.95mm] font-bold text-[#52628e]">:</span>
+              <dd className="whitespace-normal break-words text-[4.45mm] font-semibold leading-[1.22] text-[#1b2954]">{card.eventLocation}</dd>
             </div>
           </dl>
         </div>
@@ -241,9 +241,13 @@ export function KisOneDayCard({
         </div>
       </div>
 
-      {/* Footer micro security gaya KIS Tahunan */}
-      <footer className="oneday-card-footer relative z-10 flex items-center justify-between bg-[#0a1440] px-[8mm] py-[2.8mm] text-[3.5mm] font-bold uppercase tracking-[0.12em] text-white/90">
-        <span>PENGURUS PROVINSI IMI BANTEN</span>
+      {/* Footer logo afiliasi internasional: UIM - FIM - FIA + SAH UNTUK EVENT TERTERA */}
+      <footer className="oneday-card-footer relative z-10 flex items-center justify-between bg-[#0a1440] px-[8mm] py-[2mm] text-[3.5mm] font-bold uppercase tracking-[0.12em] text-white/90">
+        <div className="oneday-card-footer-logos inline-flex items-center gap-[5mm] rounded-[1.5mm] bg-white px-[4.2mm] py-[1.1mm]">
+          <img src="/brand/uim.png" alt="UIM" decoding="sync" className="h-[5.4mm] w-auto object-contain" />
+          <img src="/brand/fim.png" alt="FIM" decoding="sync" className="h-[4.6mm] w-auto object-contain" />
+          <img src="/brand/fia.png" alt="FIA" decoding="sync" className="h-[5.6mm] w-auto object-contain" />
+        </div>
         <span className="oneday-card-accent text-[#f2d600]">SAH UNTUK EVENT TERTERA</span>
       </footer>
     </div>
