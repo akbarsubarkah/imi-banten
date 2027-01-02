@@ -250,16 +250,6 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillText(formatDate(validUntil, { short: true }).toUpperCase(), px + pw / 2, py + ph + 56);
   ctx.textAlign = "left";
 
-  // Footer bar
-  const footerH = 48;
-  ctx.fillStyle = "#0c1747";
-  ctx.fillRect(0, H - footerH, W, footerH);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "800 24px 'Segoe UI', Arial, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText(data.officeContact || "imibanten.com", W / 2, H - 15);
-  ctx.textAlign = "left";
-
   ctx.restore();
 
   // Outer hairline border
