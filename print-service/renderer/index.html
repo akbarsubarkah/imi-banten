@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMI BANTEN PRINT SERVICE</title>
+    <style>
+      :root {
+        --bg: #0a0b0d;
+        --panel: #11141b;
+        --border: rgba(255, 255, 255, 0.1);
+        --yellow: #f5e400;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --ok: #34d399;
+        --warn: #fbbf24;
+        --err: #fb7185;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 13px;
+      }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 24px 32px; }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand img { height: 42px; width: auto; }
+      .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.04em; text-transform: uppercase; }
+      .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+      .actions { display: flex; gap: 8px; }
+      .btn {
+        border: 1px solid var(--border);
+        background: #1b202b;
+        color: var(--text);
+        padding: 8px 13px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      .btn:hover { border-color: rgba(255,255,255,0.28); }
+      .btn-primary { background: var(--yellow); color: #0a0b0d; border-color: var(--yellow); }
+      .btn-primary:hover { filter: brightness(1.06); }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 13px 14px;
+        border-radius: 4px;
+      }
+      .card .label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+      .card .val { margin-top: 6px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+      .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+      .dot.ok { background: var(--ok); }
+      .dot.warn { background: var(--warn); }
+      .dot.err { background: var(--err); }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 16px;
+        border-radius: 4px;
+      }
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--yellow);
+      }
+      label.field { display: block; margin-bottom: 10px; }
+      label.field span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+      input[type="text"], input[type="password"], select {
+        width: 100%;
+        background: #0a0c10;
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 8px 10px;
+        border-radius: 4px;
+        font-size: 12.5px;
+      }
+      .row { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+      .check { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+      th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+      .badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 3px;
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .b-printed { background: rgba(52,211,153,0.16); color: var(--ok); }
+      .b-failed { background: rgba(251,113,133,0.16); color: var(--err); }
+      .b-queued, .b-processing { background: rgba(251,191,36,0.16); color: var(--warn); }
+      .msg { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <img src="../assets/icon.png" alt="IMI Banten" />
+          <div>
+            <h1>IMI BANTEN PRINT SERVICE</h1>
+            <p>Mesin Cetak Langsung Windows Print Spooler · Pointman Nuvia N15 &amp; Printer A4</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btnPoll" class="btn">Periksa Antrean</button>
+          <button id="btnTestPrint" class="btn btn-primary">Tes Printer</button>
+        </div>
+      </header>
+
+      <div class="cards">
+        <div class="card">
+          <div class="label">Status Aplikasi</div>
+          <div class="val"><span class="dot ok"></span><span id="appStatus">Aktif (Background)</span></div>
+        </div>
+        <div class="card">
+          <div class="label">Koneksi Website</div>
+          <div class="val"><span id="webDot" class="dot warn"></span><span id="webStatus">Memeriksa…</span></div>
+        </div>
+        <div class="card">
+          <div class="label">Status Printer</div>
+          <div class="val"><span id="prtDot" class="dot warn"></span><span id="prtStatus">Memeriksa…</span></div>
+        </div>
+        <div class="card">
+          <div class="label">Antrean Cetak</div>
+          <div class="val"><span id="queueCount">0</span> pekerjaan</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Pengaturan Printer Windows</h2>
+          <label class="field">
+            <span>Pilih Printer Aktif (Pointman Nuvia N15 / A4)</span>
+            <select id="printerSelect"></select>
+          </label>
+          <label class="field">
+            <span>Mode Sisi Cetak PVC (CR80 85,60 × 53,98 mm)</span>
+            <select id="pvcSideMode">
+              <option value="duplex">Depan &amp; Belakang Otomatis (2 Halaman)</option>
+              <option value="front-only">Hanya Sisi Depan (Single-Sided)</option>
+              <option value="back-only">Hanya Sisi Belakang (Single-Sided)</option>
+            </select>
+          </label>
+          <div class="row">
+            <button id="btnRefreshPrinters" class="btn">Refresh Daftar Printer</button>
+            <button id="btnSavePrinter" class="btn btn-primary">Simpan Printer</button>
+          </div>
+          <div id="printerMsg" class="msg"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Pengaturan Koneksi Website</h2>
+          <label class="field">
+            <span>URL Website IMI Banten</span>
+            <input id="websiteUrl" type="text" placeholder="https://imibanten.com" />
+          </label>
+          <label class="field">
+            <span>Token Perangkat (dari halaman Cetak KIS Website)</span>
+            <input id="deviceToken" type="password" placeholder="imiprint_..." />
+          </label>
+          <label class="check">
+            <input id="autoStart" type="checkbox" /> Jalankan otomatis saat Windows menyala
+          </label>
+          <div class="row">
+            <button id="btnTestConn" class="btn">Tes Koneksi</button>
+            <button id="btnSaveConn" class="btn btn-primary">Simpan Koneksi</button>
+          </div>
+          <div id="connMsg" class="msg"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Riwayat &amp; Antrean Pencetakan KIS</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>No. KIS</th>
+              <th>Peserta</th>
+              <th>Format</th>
+              <th>Petugas</th>
+              <th>Printer</th>
+              <th>Waktu</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="8" style="color: var(--muted)">Belum ada riwayat cetak.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

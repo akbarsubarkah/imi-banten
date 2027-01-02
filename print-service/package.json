@@ -1,0 +1,51 @@
+{
+  "name": "imi-banten-print-service",
+  "version": "1.0.0",
+  "description": "Mesin cetak latar belakang Windows untuk Kartu Izin Start (KIS) IMI Provinsi Banten",
+  "main": "main.js",
+  "author": "IMI Provinsi Banten",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "id.or.imibanten.printservice",
+    "productName": "IMI BANTEN PRINT SERVICE",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "store.js",
+      "win-spooler.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "IMI BANTEN PRINT SERVICE"
+    }
+  }
+}

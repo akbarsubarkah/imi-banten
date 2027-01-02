@@ -1,11 +1,47 @@
 "use client";
 
-import { useState } from "react";
-import { Printer, Download, CreditCard, Scissors, FileSpreadsheet, Layers } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import {
+  Printer,
+  Download,
+  CreditCard,
+  Scissors,
+  FileSpreadsheet,
+  Layers,
+  CheckCircle2,
+  AlertTriangle,
+  Loader2,
+  KeyRound,
+  Copy,
+  Trash2,
+} from "lucide-react";
 import { KisCardFront, KisCardBack, type KisCardData } from "./kis-card";
 import { renderKisFrontPng, renderKisBackPng } from "./kis-canvas-export";
 
 type PrintMode = "a4" | "fold" | "pvc";
+
+type PrintJobSummary = {
+  id: string;
+  registrationCode: string;
+  kisNumber: string;
+  participantName: string;
+  mode: string;
+  status: string;
+  isReprint: boolean;
+  officerName: string;
+  officerRole: string;
+  printerName: string | null;
+  errorMessage: string | null;
+  createdAt: string;
+  printedAt: string | null;
+};
+
+type PrintDeviceSummary = {
+  id: string;
+  name: string;
+  printerName: string | null;
+  lastSeenAt: string | null;
+};
 
 const MODES: { key: PrintMode; label: string; desc: string; icon: typeof Printer }[] = [
   {
@@ -29,9 +65,47 @@ const MODES: { key: PrintMode; label: string; desc: string; icon: typeof Printer
 ];
 
 export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: boolean }) {
-  const [mode, setMode] = useState<PrintMode>("a4");
+  const [mode, setMode] = useState<PrintMode>("pvc");
   const [cropMarks, setCropMarks] = useState(true);
   const [downloading, setDownloading] = useState<"front" | "back" | null>(null);
+
+  const [submittingPrint, setSubmittingPrint] = useState(false);
+  const [jobs, setJobs] = useState<PrintJobSummary[]>([]);
+  const [devices, setDevices] = useState<PrintDeviceSummary[]>([]);
+  const [feedback, setFeedback] = useState<{ type: "ok" | "err" | "warn"; text: string } | null>(null);
+
+  const [showDeviceSetup, setShowDeviceSetup] = useState(false);
+  const [newDeviceName, setNewDeviceName] = useState("PC Cetak KIS IMI Banten");
+  const [createdToken, setCreatedToken] = useState<string | null>(null);
+  const [creatingDevice, setCreatingDevice] = useState(false);
+
+  const fetchStatus = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/print-jobs?registrationCode=${encodeURIComponent(data.code)}`, {
+        cache: "no-store",
+      });
+      if (!res.ok) return;
+      const json = (await res.json()) as { jobs?: PrintJobSummary[]; devices?: PrintDeviceSummary[] };
+      if (json.jobs) setJobs(json.jobs);
+      if (json.devices) setDevices(json.devices);
+    } catch {
+      // ignore transient network errors during polling
+    }
+  }, [data.code]);
+
+  useEffect(() => {
+    void fetchStatus();
+  }, [fetchStatus]);
+
+  useEffect(() => {
+    const hasActive = jobs.some((j) => j.status === "queued" || j.status === "processing");
+    const timer = setInterval(() => void fetchStatus(), hasActive ? 2500 : 12000);
+    return () => clearInterval(timer);
+  }, [jobs, fetchStatus]);
+
+  const onlineDevice = devices.find(
+    (d) => d.lastSeenAt && Date.now() - new Date(d.lastSeenAt).getTime() < 30_000
+  );
 
   const downloadSide = async (side: "front" | "back") => {
     setDownloading(side);
@@ -46,11 +120,102 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
     }
   };
 
-  // Dynamic @page rule so PVC mode sets exact CR80 card paper size (85.60 x 53.98 mm landscape)
+  const enqueuePrintJob = async (confirmReprint = false) => {
+    setSubmittingPrint(true);
+    setFeedback(null);
+    try {
+      const [frontPngBase64, backPngBase64] = await Promise.all([
+        renderKisFrontPng(data),
+        renderKisBackPng(data),
+      ]);
+
+      const { qrSvg: _qrSvg, ...cardSnapshot } = data;
+      const res = await fetch("/api/print-jobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          registrationCode: data.code,
+          mode,
+          cropMarks,
+          frontPngBase64,
+          backPngBase64,
+          cardDataJson: JSON.stringify(cardSnapshot),
+          confirmReprint,
+        }),
+      });
+
+      const json = (await res.json()) as {
+        error?: string;
+        requiresReprintConfirm?: boolean;
+        printCount?: number;
+        lastOfficer?: string | null;
+        job?: PrintJobSummary;
+      };
+
+      if (res.status === 409 && json.requiresReprintConfirm) {
+        const ok = window.confirm(
+          `KIS ${data.kisNumber || data.code} sudah pernah dicetak ${json.printCount ?? 1}x` +
+            (json.lastOfficer ? ` oleh ${json.lastOfficer}` : "") +
+            `. Lanjutkan cetak ulang?`
+        );
+        if (ok) {
+          await enqueuePrintJob(true);
+        } else {
+          setFeedback({ type: "warn", text: "Cetak ulang dibatalkan." });
+        }
+        return;
+      }
+
+      if (!res.ok) {
+        setFeedback({ type: "err", text: json.error || "Gagal mengirim pekerjaan cetak ke antrean." });
+        return;
+      }
+
+      setFeedback({
+        type: "ok",
+        text: `Pekerjaan cetak #${json.job?.id.slice(-6).toUpperCase()} masuk antrean IMI BANTEN PRINT SERVICE (${
+          onlineDevice ? `terhubung: ${onlineDevice.printerName || onlineDevice.name}` : "menunggu Print Service aktif"
+        }).`,
+      });
+      await fetchStatus();
+    } catch {
+      setFeedback({ type: "err", text: "Gagal terhubung ke server antrean cetak." });
+    } finally {
+      setSubmittingPrint(false);
+    }
+  };
+
+  const createDevice = async () => {
+    if (!newDeviceName.trim()) return;
+    setCreatingDevice(true);
+    try {
+      const res = await fetch("/api/print-jobs/devices", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: newDeviceName.trim() }),
+      });
+      const json = (await res.json()) as { plainToken?: string };
+      if (res.ok && json.plainToken) {
+        setCreatedToken(json.plainToken);
+        await fetchStatus();
+      }
+    } finally {
+      setCreatingDevice(false);
+    }
+  };
+
+  const revokeDevice = async (id: string) => {
+    await fetch(`/api/print-jobs/devices?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    await fetchStatus();
+  };
+
+  // Dynamic @page rule kept for legacy fallback browser print during testing
   const pageRule =
     mode === "pvc"
       ? `@media print { @page { size: 85.60mm 53.98mm; margin: 0; } html, body { width: 85.60mm !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; } }`
       : `@media print { @page { size: A4 portrait; margin: 12mm; } }`;
+
+  const latestJob = jobs[0];
 
   return (
     <div>
@@ -89,8 +254,26 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
                   <Download className="h-3.5 w-3.5" />
                   {downloading === "back" ? "Memproses…" : "PNG Belakang"}
                 </button>
-                <button type="button" onClick={() => window.print()} className="btn !px-5 !py-2.5 text-[11px]">
-                  <Printer className="h-3.5 w-3.5" /> Cetak Kartu KIS
+                <button
+                  type="button"
+                  onClick={() => void enqueuePrintJob(false)}
+                  disabled={submittingPrint}
+                  className="btn !px-5 !py-2.5 text-[11px] disabled:opacity-50"
+                >
+                  {submittingPrint ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Printer className="h-3.5 w-3.5" />
+                  )}
+                  {submittingPrint ? "Mengirim ke Print Service…" : "Cetak Kartu KIS"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  title="Cetak cadangan via dialog browser (selama masa uji coba)"
+                  className="btn btn-outline !px-3 !py-2.5 text-[10px] text-white/60 hover:text-white"
+                >
+                  Cetak Browser (Cadangan)
                 </button>
               </>
             ) : (
@@ -100,6 +283,133 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
             )}
           </div>
         </div>
+
+        {/* Status Print Service */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border border-white/10 bg-black/30 px-3.5 py-2.5 text-[11.5px]">
+          <div className="flex items-center gap-2">
+            <span
+              className={`h-2 w-2 rounded-full ${onlineDevice ? "bg-emerald-400" : "bg-amber-400"}`}
+              aria-hidden="true"
+            />
+            <span className="text-white/75">
+              IMI BANTEN PRINT SERVICE:{" "}
+              {onlineDevice ? (
+                <strong className="text-emerald-300">
+                  Terhubung ({onlineDevice.printerName || onlineDevice.name})
+                </strong>
+              ) : (
+                <span className="text-amber-200/90">Belum terdeteksi aktif (antrean tetap tersimpan)</span>
+              )}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowDeviceSetup((v) => !v)}
+            className="inline-flex items-center gap-1.5 text-[11px] text-white/55 underline-offset-4 hover:text-white hover:underline"
+          >
+            <KeyRound className="h-3 w-3" />
+            {showDeviceSetup ? "Tutup Pengaturan Perangkat" : "Token Perangkat Print Service"}
+          </button>
+        </div>
+
+        {feedback && (
+          <div
+            className={`flex items-start gap-2 border px-3.5 py-2.5 text-[12px] ${
+              feedback.type === "ok"
+                ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
+                : feedback.type === "warn"
+                ? "border-amber-400/30 bg-amber-400/10 text-amber-200"
+                : "border-rose-400/30 bg-rose-400/10 text-rose-200"
+            }`}
+          >
+            {feedback.type === "ok" ? (
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            ) : (
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            )}
+            <span>{feedback.text}</span>
+          </div>
+        )}
+
+        {latestJob && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border border-white/10 bg-white/[0.02] px-3.5 py-2 text-[11px] text-white/60">
+            <span>
+              Status terakhir (<strong className="text-white/85">{latestJob.kisNumber}</strong>):{" "}
+              <strong
+                className={
+                  latestJob.status === "printed"
+                    ? "text-emerald-300"
+                    : latestJob.status === "failed"
+                    ? "text-rose-300"
+                    : "text-amber-300"
+                }
+              >
+                {latestJob.status.toUpperCase()}
+              </strong>
+              {latestJob.printerName ? ` · Printer: ${latestJob.printerName}` : ""}
+              {latestJob.errorMessage ? ` · ${latestJob.errorMessage}` : ""}
+            </span>
+            <span>Petugas: {latestJob.officerName}</span>
+          </div>
+        )}
+
+        {showDeviceSetup && (
+          <div className="space-y-3 border border-white/15 bg-black/40 p-4 text-[12px]">
+            <p className="font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.16em] text-red">
+              Autentikasi Perangkat Windows (IMI BANTEN PRINT SERVICE)
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <input
+                type="text"
+                value={newDeviceName}
+                onChange={(e) => setNewDeviceName(e.target.value)}
+                placeholder="Nama PC cetak"
+                className="admin-input max-w-xs !py-1.5 text-[12px]"
+              />
+              <button
+                type="button"
+                onClick={() => void createDevice()}
+                disabled={creatingDevice}
+                className="btn !px-3.5 !py-1.5 text-[11px]"
+              >
+                {creatingDevice ? "Membuat…" : "Buat Token Perangkat"}
+              </button>
+            </div>
+            {createdToken && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border border-emerald-400/30 bg-emerald-400/10 p-3 text-emerald-200">
+                <code className="break-all font-mono text-[11.5px]">{createdToken}</code>
+                <button
+                  type="button"
+                  onClick={() => void navigator.clipboard.writeText(createdToken)}
+                  className="btn btn-outline !px-2.5 !py-1 text-[10.5px]"
+                >
+                  <Copy className="h-3 w-3" /> Salin Token
+                </button>
+              </div>
+            )}
+            {devices.length > 0 && (
+              <div className="space-y-1.5 pt-1">
+                {devices.map((d) => (
+                  <div key={d.id} className="flex items-center justify-between border border-white/10 px-3 py-1.5 text-[11px]">
+                    <span>
+                      <strong className="text-white/85">{d.name}</strong>
+                      {d.printerName ? ` · ${d.printerName}` : ""}
+                      {d.lastSeenAt ? ` · Aktif ${new Date(d.lastSeenAt).toLocaleString("id-ID")}` : " · Belum pernah terhubung"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void revokeDevice(d.id)}
+                      className="text-rose-300/80 hover:text-rose-200"
+                      title="Hapus perangkat"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="grid gap-2.5 sm:grid-cols-3">
           {MODES.map((m) => {
@@ -204,10 +514,10 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
       <div className="no-print mt-8 grid gap-4 text-[11.5px] leading-relaxed text-white/40 sm:grid-cols-3">
         <div className="border border-white/8 bg-white/[0.015] p-4">
           <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.16em] text-white/70">
-            1. Skala cetak wajib 100%
+            1. Cetak Langsung via Print Service
           </p>
           <p className="mt-1.5">
-            Pada dialog print browser, atur skala ke <strong className="text-white/75">100% (Actual Size)</strong>, matikan &ldquo;Fit to page&rdquo;, dan aktifkan <strong className="text-white/75">Background graphics</strong> agar warna kartu tercetak penuh.
+            Tombol <strong className="text-white/75">Cetak Kartu KIS</strong> mengirim pekerjaan cetak ke aplikasi desktop <strong className="text-white/75">IMI BANTEN PRINT SERVICE</strong> dan meneruskannya ke Windows Print Spooler (<strong className="text-white/75">Pointman Nuvia N15</strong>) tanpa dialog browser.
           </p>
         </div>
         <div className="border border-white/8 bg-white/[0.015] p-4">
@@ -223,7 +533,7 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
             3. File PNG 600 DPI siap cetak
           </p>
           <p className="mt-1.5">
-            Tombol <strong className="text-white/75">PNG Depan / Belakang</strong> menghasilkan gambar 2022 × 1276 px (600 DPI) yang tajam untuk percetakan kartu PVC, sementara tombol <strong className="text-white/75">Cetak Kartu KIS</strong> menghasilkan PDF vektor.
+            Tombol <strong className="text-white/75">PNG Depan / Belakang</strong> menghasilkan gambar 2022 × 1276 px (600 DPI) yang tajam untuk percetakan kartu PVC atau dibuka di Windows Photos.
           </p>
         </div>
       </div>

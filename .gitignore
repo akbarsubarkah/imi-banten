@@ -51,3 +51,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+/print-service/node_modules/
+/print-service/dist/

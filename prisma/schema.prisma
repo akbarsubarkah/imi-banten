@@ -638,3 +638,43 @@ model RecommendationNotification {
   @@index([applicationId])
   @@index([createdAt])
 }
+
+model PrintDevice {
+  id          String    @id @default(cuid())
+  name        String
+  tokenHash   String    @unique
+  printerName String?
+  active      Boolean   @default(true)
+  lastSeenAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model KisPrintJob {
+  id               String    @id @default(cuid())
+  registrationId   String
+  registrationCode String
+  kisNumber        String
+  participantName  String
+  mode             String    @default("pvc") // a4 | fold | pvc
+  cropMarks        Boolean   @default(true)
+  status           String    @default("queued") // queued | processing | printed | failed | cancelled
+  isReprint        Boolean   @default(false)
+  frontPngBase64   String
+  backPngBase64    String
+  cardDataJson     String
+  officerId        String
+  officerName      String
+  officerRole      String
+  deviceId         String?
+  printerName      String?
+  errorMessage     String?
+  attempts         Int       @default(0)
+  createdAt        DateTime  @default(now())
+  claimedAt        DateTime?
+  printedAt        DateTime?
+
+  @@index([status, createdAt])
+  @@index([registrationCode])
+  @@index([kisNumber])
+}
