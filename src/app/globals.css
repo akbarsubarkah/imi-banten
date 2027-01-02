@@ -441,7 +441,7 @@ select.field.field-light {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45mm;
+  justify-content: center;
   flex-shrink: 0;
 }
 
@@ -450,11 +450,11 @@ select.field.field-light {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0.65mm 2mm;
-  border-radius: 0.9mm;
+  padding: 1.05mm 3.4mm;
+  border-radius: 1mm;
   font-family: var(--font-display);
-  font-size: 2.15mm;
-  font-weight: 800;
+  font-size: 3.6mm;
+  font-weight: 900;
   letter-spacing: 0.04em;
   line-height: 1;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import type { KisCardData } from "./kis-card";
-import { findKisCategory, getKisActiveYear, getKisValidUntilYear } from "@/lib/kis";
+import { findKisCategory, getKisActiveYear, getKisValidUntilYear, splitKisCategory } from "@/lib/kis";
 import { formatDate } from "@/lib/utils";
 
 // ISO/IEC 7810 ID-1 (CR80): 85.60 × 53.98 mm @ 300 DPI logical = 1011 × 638, rendered at 2x (600 DPI = 2022 × 1276 px)
@@ -101,6 +101,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ]);
 
   const cat = data.category ? findKisCategory(data.category) : undefined;
+  const { code: catCode } = splitKisCategory(data.category);
   const issuedAt = data.issuedAt ? new Date(data.issuedAt) : new Date();
   const activeYear = data.issuedAt ? getKisActiveYear(issuedAt) : getKisActiveYear();
   const validUntil = data.validUntil ? new Date(data.validUntil) : new Date(getKisValidUntilYear(issuedAt), 11, 31);
@@ -135,22 +136,20 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.font = "900 38px 'Segoe UI', Arial, sans-serif";
   ctx.fillText("KARTU IZIN START (KIS)", 142, 100);
 
-  // Group pill (presisi di tengah kolom pas foto: pw = 224, right = W - 34)
+  // Category code pill (presisi di tengah kolom pas foto: pw = 224, right = W - 34)
   const photoW = 224;
   const photoCenterX = W - 34 - photoW / 2;
   const pillW = 144;
+  const pillH = 68;
+  const pillY = (128 - pillH) / 2;
   ctx.fillStyle = group === "Motor" ? "#f5e400" : "#f5c800";
-  roundRectPath(ctx, photoCenterX - pillW / 2, 24, pillW, 46, 10);
+  roundRectPath(ctx, photoCenterX - pillW / 2, pillY, pillW, pillH, 12);
   ctx.fill();
   ctx.fillStyle = "#0c1747";
-  ctx.font = "900 27px 'Segoe UI', Arial, sans-serif";
+  ctx.font = "900 42px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(group.toUpperCase(), photoCenterX, 48);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "900 26px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(String(activeYear), photoCenterX, 97);
+  ctx.fillText(catCode, photoCenterX, 64);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 
@@ -164,21 +163,6 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = "#0c1747";
   ctx.font = "900 28px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(data.kisNumber || "BELUM TERBIT", 136, 179);
-
-  // Category pill on strip (minimal selebar pas foto, otomatis melebar jika teks panjang)
-  const catText = (cat?.label ?? data.category ?? "KIS").toUpperCase();
-  ctx.font = "800 16.5px 'Segoe UI', Arial, sans-serif";
-  const catTextW = ctx.measureText(catText).width;
-  const catW = Math.max(photoW, Math.ceil(catTextW + 32));
-  ctx.fillStyle = "#181058";
-  roundRectPath(ctx, W - 34 - catW, 152, catW, 34, 6);
-  ctx.fill();
-  ctx.fillStyle = "#ffffff";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(catText, W - 34 - catW / 2, 169);
-  ctx.textBaseline = "alphabetic";
-  ctx.textAlign = "left";
 
   // Left QR box on front card (vertically aligned with photo)
   const qrSize = 228;

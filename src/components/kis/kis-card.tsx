@@ -1,5 +1,5 @@
 import { formatDate } from "@/lib/utils";
-import { findKisCategory, getKisActiveYear, getKisValidUntilYear, kisTypeCode } from "@/lib/kis";
+import { findKisCategory, getKisActiveYear, getKisValidUntilYear, kisTypeCode, splitKisCategory } from "@/lib/kis";
 
 export type KisCardData = {
   code: string;
@@ -35,6 +35,7 @@ function toDate(v?: Date | string | null) {
 
 export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; cropMarks?: boolean }) {
   const cat = data.category ? findKisCategory(data.category) : undefined;
+  const { code: catCode } = splitKisCategory(data.category);
   const issuedAt = toDate(data.issuedAt);
   const activeYear = data.issuedAt ? getKisActiveYear(issuedAt) : getKisActiveYear();
   const validUntil = data.validUntil ? toDate(data.validUntil) : new Date(getKisValidUntilYear(issuedAt), 11, 31);
@@ -69,9 +70,8 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           </div>
           <div className="kis-ktp-badge-wrap">
             <span className={`kis-ktp-group ${group === "Motor" ? "is-motor" : "is-mobil"}`}>
-              {group.toUpperCase()}
+              {catCode}
             </span>
-            <span className="kis-ktp-year">{activeYear}</span>
           </div>
         </header>
 
@@ -81,7 +81,6 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           <span className="kis-ktp-noval">
             {data.kisNumber || (data.preview ? `KIS-BTN-${activeYear}-${kisTypeCode(data.category)}-XXXX` : "BELUM TERBIT")}
           </span>
-          <span className="kis-ktp-catpill">{cat?.label ?? data.category ?? "KATEGORI KIS"}</span>
         </div>
 
         {/* Isi utama gaya KTP: QR kiri + data tengah + pas foto kanan */}

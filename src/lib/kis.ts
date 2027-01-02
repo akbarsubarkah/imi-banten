@@ -76,6 +76,23 @@ export function kisTypeCode(category?: string | null): string {
   return prefix.replace(/[^A-Z0-9]/g, "") || "UMUM";
 }
 
+export function splitKisCategory(category?: string | null): { code: string; name: string } {
+  const cat = category ? findKisCategory(category) : undefined;
+  const source = (cat?.label ?? category ?? "").trim();
+  if (!source) return { code: "KIS", name: "KATEGORI KIS" };
+  const match = source.match(/^([A-Za-z]\d+(?:\/[A-Za-z]\d+)?)\s+(.+)$/);
+  if (match) {
+    return {
+      code: match[1].toUpperCase(),
+      name: match[2].trim().toUpperCase(),
+    };
+  }
+  return {
+    code: kisTypeCode(category),
+    name: source.toUpperCase(),
+  };
+}
+
 export const KIS_BANK_DEFAULTS = {
   kis_bank_name: "Bank BJB (PT Bank Pembangunan Jawa Barat dan Banten)",
   kis_bank_account: "0070010036045",
