@@ -510,21 +510,20 @@ select.field.field-light {
   align-items: center;
   justify-content: center;
   text-align: center;
-  width: 19.4mm;
+  min-width: 19.4mm;
+  width: fit-content;
   flex-shrink: 0;
   background: #181058;
   color: #fff;
-  padding: 0.65mm 0.7mm;
+  padding: 0.65mm 1.5mm;
   border-radius: 0.7mm;
   font-family: var(--font-display);
-  font-size: 1.55mm;
+  font-size: 1.32mm;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .kis-ktp-body {
