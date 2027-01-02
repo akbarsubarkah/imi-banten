@@ -39,7 +39,7 @@ export default async function PrintKisPage({ params }: { params: Promise<{ kode:
     }),
     QRCode.toDataURL(verifyUrl, {
       margin: 1,
-      width: 240,
+      width: 480,
       errorCorrectionLevel: "M",
       color: { dark: "#0c1747", light: "#ffffff" },
     }),
