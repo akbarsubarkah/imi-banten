@@ -122,7 +122,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillRect(0, 128, W, 8);
 
   if (logoImg) {
-    const lh = 112;
+    const lh = 120;
     const lw = (logoImg.width / logoImg.height) * lh;
     ctx.drawImage(logoImg, 34, (128 - lh) / 2, lw, lh);
   }
@@ -252,9 +252,9 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = "#0c1747";
   ctx.fillRect(0, H - footerH, W, footerH);
   ctx.fillStyle = "#ffffff";
-  ctx.font = "700 17px 'Segoe UI', Arial, sans-serif";
+  ctx.font = "800 24px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(data.officeContact || "imibanten.com", W / 2, H - 17);
+  ctx.fillText(data.officeContact || "imibanten.com", W / 2, H - 15);
   ctx.textAlign = "left";
 
   ctx.restore();
@@ -412,9 +412,9 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = "#c5d0e3";
   ctx.fillRect(0, H - 46, W, 2);
   ctx.fillStyle = "#1e293b";
-  ctx.font = "700 17px 'Segoe UI', Arial, sans-serif";
+  ctx.font = "800 23px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(data.officeContact || "imibanten.com", W / 2, H - 16);
+  ctx.fillText(data.officeContact || "imibanten.com", W / 2, H - 14);
   ctx.textAlign = "left";
 
   ctx.restore();

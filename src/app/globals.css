@@ -403,7 +403,7 @@ select.field.field-light {
 }
 
 .kis-ktp-logo {
-  height: 9.7mm;
+  height: 10.3mm;
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
@@ -713,9 +713,9 @@ select.field.field-light {
   justify-content: center;
   padding: 0 3mm;
   font-family: var(--font-cond);
-  font-size: 1.48mm;
+  font-size: 2.05mm;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 .kis-ktp-footer-logos {
   display: inline-flex;
@@ -933,9 +933,9 @@ select.field.field-light {
   gap: 2mm;
   padding: 0 3mm;
   font-family: var(--font-cond);
-  font-size: 1.48mm;
+  font-size: 1.95mm;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 
 /* Mode lipat KTP berdampingan */
