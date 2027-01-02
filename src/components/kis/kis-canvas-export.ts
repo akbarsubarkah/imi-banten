@@ -321,25 +321,58 @@ export async function renderKisBackPng(data: KisCardData): Promise<string> {
   ctx.fillText("IMI BANTEN", W - 34, 48);
   ctx.textAlign = "left";
 
-  // Rules
+  // Rules (aligned hanging numbers + justified text across full width)
   const officeAddr = data.officeAddress || "Jl. Saribanon Cluster De'Casa Blok A, Kota Serang, Banten";
   const rules = [
-    "1. Kartu Izin Start ini merupakan izin resmi dari Ikatan Motor Indonesia Banten (IMI Banten) untuk mengikuti Kejuaraan Olahraga Bermotor.",
-    "2. Pemegang Kartu Izin Start wajib mengikuti Peraturan Nasional Olahraga Kendaraan Bermotor (PNOKB) dan Peraturan Pelengkap Perlombaan.",
-    "3. Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.",
-    `4. Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten yang beralamat di ${officeAddr}.`,
+    {
+      no: "1.",
+      text: "Kartu Izin Start ini merupakan izin resmi dari Ikatan Motor Indonesia Banten (IMI Banten) untuk mengikuti Kejuaraan Olahraga Bermotor.",
+    },
+    {
+      no: "2.",
+      text: "Pemegang Kartu Izin Start wajib mengikuti Peraturan Nasional Olahraga Kendaraan Bermotor (PNOKB) dan Peraturan Pelengkap Perlombaan.",
+    },
+    {
+      no: "3.",
+      text: "Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.",
+    },
+    {
+      no: "4.",
+      text: `Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten yang beralamat di ${officeAddr}.`,
+    },
   ];
 
+  const numX = 34;
+  const textX = 64;
+  const textMaxW = W - 34 - textX;
   ctx.fillStyle = "#1e293b";
-  ctx.font = "600 20px 'Segoe UI', Arial, sans-serif";
-  let ry = 112;
+  ctx.font = "600 22.5px 'Segoe UI', Arial, sans-serif";
+  let ry = 114;
+  const lineStep = 28;
   for (const rule of rules) {
-    const lines = wrapLines(ctx, rule, 655, 4);
-    lines.forEach((l) => {
-      ctx.fillText(l, 34, ry);
-      ry += 24;
+    const lines = wrapLines(ctx, rule.text, textMaxW, 4);
+    ctx.fillText(rule.no, numX, ry);
+    lines.forEach((line, idx) => {
+      const isLastLine = idx === lines.length - 1;
+      const words = line.trim().split(/\s+/);
+      if (!isLastLine && words.length > 1) {
+        const wordsW = words.reduce((acc, w) => acc + ctx.measureText(w).width, 0);
+        const spaceW = (textMaxW - wordsW) / (words.length - 1);
+        if (spaceW > 0 && spaceW <= 22) {
+          let wx = textX;
+          for (const w of words) {
+            ctx.fillText(w, wx, ry);
+            wx += ctx.measureText(w).width + spaceW;
+          }
+        } else {
+          ctx.fillText(line, textX, ry);
+        }
+      } else {
+        ctx.fillText(line, textX, ry);
+      }
+      ry += lineStep;
     });
-    ry += 5;
+    ry += 9;
   }
 
   // Signature block (rata tengah presisi sesuai panjang nama & garis tipis)

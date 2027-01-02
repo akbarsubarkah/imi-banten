@@ -172,14 +172,34 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
         </header>
 
         <div className="kis-ktp-back-body">
-          <div className="kis-ktp-back-left">
-            <ol className="kis-ktp-rules">
-              <li>Kartu Izin Start ini merupakan izin resmi dari Ikatan Motor Indonesia Banten (IMI Banten) untuk mengikuti Kejuaraan Olahraga Bermotor.</li>
-              <li>Pemegang Kartu Izin Start wajib mengikuti Peraturan Nasional Olahraga Kendaraan Bermotor (PNOKB) dan Peraturan Pelengkap Perlombaan.</li>
-              <li>Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.</li>
-              <li>Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten yang beralamat di {data.officeAddress || "Jl. Saribanon Cluster De'Casa Blok A, Kota Serang, Banten"}.</li>
-            </ol>
+          <ol className="kis-ktp-rules">
+            <li>
+              <span className="kis-ktp-rule-no">1.</span>
+              <span className="kis-ktp-rule-text">
+                Kartu Izin Start ini merupakan izin resmi dari Ikatan Motor Indonesia Banten (IMI Banten) untuk mengikuti Kejuaraan Olahraga Bermotor.
+              </span>
+            </li>
+            <li>
+              <span className="kis-ktp-rule-no">2.</span>
+              <span className="kis-ktp-rule-text">
+                Pemegang Kartu Izin Start wajib mengikuti Peraturan Nasional Olahraga Kendaraan Bermotor (PNOKB) dan Peraturan Pelengkap Perlombaan.
+              </span>
+            </li>
+            <li>
+              <span className="kis-ktp-rule-no">3.</span>
+              <span className="kis-ktp-rule-text">
+                Bersifat pribadi, tidak dapat dipindahtangankan, dan wajib ditunjukkan saat pendaftaran serta scrutineering.
+              </span>
+            </li>
+            <li>
+              <span className="kis-ktp-rule-no">4.</span>
+              <span className="kis-ktp-rule-text">
+                Bila menemukan kartu ini, mohon mengembalikan ke Sekretariat Pengprov IMI Banten yang beralamat di {data.officeAddress || "Jl. Saribanon Cluster De'Casa Blok A, Kota Serang, Banten"}.
+              </span>
+            </li>
+          </ol>
 
+          <div className="kis-ktp-back-bottom">
             <div className="kis-ktp-sign">
               <p className="kis-ktp-sign-date">Serang, {formatDate(issuedAt)}</p>
               <p className="kis-ktp-sign-role">{signerTitle}</p>
@@ -193,9 +213,7 @@ export function KisCardBack({ data, cropMarks = false }: { data: KisCardData; cr
               </div>
               <p className="kis-ktp-sign-name">{signerName}</p>
             </div>
-          </div>
 
-          <div className="kis-ktp-back-right">
             <div className="kis-ktp-back-logos">
               <img src="/brand/uim.png" alt="UIM" decoding="sync" className="kis-ktp-back-uim" />
               <img src="/brand/fim.png" alt="FIM" decoding="sync" className="kis-ktp-back-fim" />
