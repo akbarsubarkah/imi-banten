@@ -66,6 +66,7 @@ const MODES: { key: PrintMode; label: string; desc: string; icon: typeof Printer
 
 export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: boolean }) {
   const [mode, setMode] = useState<PrintMode>("pvc");
+  const [pvcSide, setPvcSide] = useState<"both" | "front" | "back">("both");
   const [cropMarks, setCropMarks] = useState(true);
   const [downloading, setDownloading] = useState<"front" | "back" | null>(null);
 
@@ -256,24 +257,24 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
                 </button>
                 <button
                   type="button"
+                  onClick={() => window.print()}
+                  className="btn !px-5 !py-2.5 text-[11px]"
+                >
+                  <Printer className="h-3.5 w-3.5" /> Cetak Kartu KIS
+                </button>
+                <button
+                  type="button"
                   onClick={() => void enqueuePrintJob(false)}
                   disabled={submittingPrint}
-                  className="btn !px-5 !py-2.5 text-[11px] disabled:opacity-50"
+                  title="Kirim pekerjaan cetak ke antrean IMI BANTEN PRINT SERVICE"
+                  className="btn btn-outline !px-3 !py-2.5 text-[10px] text-white/65 hover:text-white disabled:opacity-50"
                 >
                   {submittingPrint ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   ) : (
                     <Printer className="h-3.5 w-3.5" />
                   )}
-                  {submittingPrint ? "Mengirim ke Print Service…" : "Cetak Kartu KIS"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  title="Cetak cadangan via dialog browser (selama masa uji coba)"
-                  className="btn btn-outline !px-3 !py-2.5 text-[10px] text-white/60 hover:text-white"
-                >
-                  Cetak Browser (Cadangan)
+                  {submittingPrint ? "Mengirim…" : "Print Service"}
                 </button>
               </>
             ) : (
@@ -437,7 +438,33 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
           })}
         </div>
 
-        {mode !== "pvc" && (
+        {mode === "pvc" ? (
+          <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-white/75">
+            <span className="font-[family-name:var(--font-cond)] text-[10.5px] uppercase tracking-[0.12em] text-white/50">
+              Sisi Cetak PVC (Pointman Nuvia N15):
+            </span>
+            {(
+              [
+                { key: "both", label: "Depan & Belakang (2 Hal.)" },
+                { key: "front", label: "Hanya Sisi Depan (Hal. 1)" },
+                { key: "back", label: "Hanya Sisi Belakang (Hal. 2)" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => setPvcSide(opt.key)}
+                className={`border px-3 py-1.5 text-[11px] transition ${
+                  pvcSide === opt.key
+                    ? "border-red bg-red/15 font-600 text-white"
+                    : "border-white/10 bg-black/20 text-white/55 hover:border-white/25 hover:text-white"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        ) : (
           <label className="inline-flex cursor-pointer items-center gap-2.5 text-[12px] text-white/65">
             <input
               type="checkbox"
@@ -494,13 +521,13 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
 
         {mode === "pvc" && (
           <div className="kis-pvc-pages">
-            <div className="kis-pvc-page">
+            <div className={`kis-pvc-page ${pvcSide === "back" ? "print:hidden" : ""}`}>
               <p className="no-print mb-2 text-center font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.18em] text-black/45">
                 Halaman 1 — Sisi Depan (PVC CR80)
               </p>
               <KisCardFront data={data} cropMarks={false} />
             </div>
-            <div className="kis-pvc-page">
+            <div className={`kis-pvc-page ${pvcSide === "front" ? "print:hidden" : ""}`}>
               <p className="no-print mb-2 mt-6 text-center font-[family-name:var(--font-cond)] text-[10px] font-700 uppercase tracking-[0.18em] text-black/45">
                 Halaman 2 — Sisi Belakang (PVC CR80)
               </p>
@@ -514,18 +541,18 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
       <div className="no-print mt-8 grid gap-4 text-[11.5px] leading-relaxed text-white/40 sm:grid-cols-3">
         <div className="border border-white/8 bg-white/[0.015] p-4">
           <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.16em] text-white/70">
-            1. Cetak Langsung via Print Service
+            1. Cetak Chrome → Pointman Nuvia N15
           </p>
           <p className="mt-1.5">
-            Tombol <strong className="text-white/75">Cetak Kartu KIS</strong> mengirim pekerjaan cetak ke aplikasi desktop <strong className="text-white/75">IMI BANTEN PRINT SERVICE</strong> dan meneruskannya ke Windows Print Spooler (<strong className="text-white/75">Pointman Nuvia N15</strong>) tanpa dialog browser.
+            Klik <strong className="text-white/75">Cetak Kartu KIS</strong>, pilih printer <strong className="text-white/75">POINTMAN Card Printer</strong>, atur skala <strong className="text-white/75">100% (Default)</strong>, Margin <strong className="text-white/75">None</strong>, dan aktifkan <strong className="text-white/75">Background graphics</strong>.
           </p>
         </div>
         <div className="border border-white/8 bg-white/[0.015] p-4">
           <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.16em] text-white/70">
-            2. Bahan cetak seperti e-KTP
+            2. Cetak Dua Sisi (Single-Sided Driver)
           </p>
           <p className="mt-1.5">
-            Gunakan kartu PVC inkjet/thermal CR80 (ketebalan 0,76 mm) atau kertas PVC ID Card / Art Carton 260 gsm + laminating panas agar hasil persis KTP asli.
+            Driver Pointman Nuvia N15 bersifat <strong className="text-white/75">OneSided</strong>: cetak <strong className="text-white/75">Hanya Sisi Depan</strong>, balik kartu PVC di feeder, lalu cetak <strong className="text-white/75">Hanya Sisi Belakang</strong>.
           </p>
         </div>
         <div className="border border-white/8 bg-white/[0.015] p-4">
