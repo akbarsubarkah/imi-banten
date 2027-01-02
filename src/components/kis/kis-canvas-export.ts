@@ -183,7 +183,8 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   const dataMaxW = W - 34 - 224 - 22 - dataX;
   ctx.fillStyle = "#08102e";
   ctx.font = "900 33px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText((data.name || "NAMA PEMEGANG").toUpperCase(), dataX, 246, dataMaxW);
+  ctx.textAlign = "left";
+  ctx.fillText((data.name?.trim().replace(/\s+/g, " ") || "NAMA PEMEGANG").toUpperCase(), dataX, 246, dataMaxW);
 
   const values: Array<{ text: string; mono?: boolean; isAddress?: boolean }> = [
     { text: formatNik(data.nik), mono: true },

@@ -99,7 +99,7 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           </div>
 
           <div className="kis-ktp-data">
-            <p className="kis-ktp-name">{data.name?.trim() || "NAMA PEMEGANG KIS"}</p>
+            <p className="kis-ktp-name">{data.name?.trim().replace(/\s+/g, " ") || "NAMA PEMEGANG KIS"}</p>
             <div className="kis-ktp-values">
               <p className="kis-ktp-mono">{formatNik(data.nik)}</p>
               <p className="kis-ktp-mono">{data.ktaNumber?.trim() || "—"}</p>
