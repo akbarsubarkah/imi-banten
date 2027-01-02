@@ -81,30 +81,39 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           </span>
         </div>
 
-        {/* Isi utama gaya KTP: QR kiri + data tengah + pas foto kanan */}
+        {/* Isi utama gaya KTP: Nama + NIK + KTA di kiri atas QR, QR + detail tengah, pas foto kanan */}
         <div className="kis-ktp-body">
-          <div className="kis-ktp-qrside">
-            <div className="kis-ktp-qrbox">
-              {data.qrSvg ? (
-                <div className="kis-ktp-qrsvg" dangerouslySetInnerHTML={{ __html: data.qrSvg }} />
-              ) : data.qrDataUrl ? (
-                <img src={data.qrDataUrl} alt="QR Verifikasi KIS" />
-              ) : (
-                <div className="kis-ktp-qr-placeholder">QR</div>
-              )}
+          <div className="kis-ktp-main">
+            <div className="kis-ktp-topinfo">
+              <p className="kis-ktp-name">{data.name?.trim().replace(/\s+/g, " ") || "NAMA PEMEGANG KIS"}</p>
+              <div className="kis-ktp-idnums">
+                <p className="kis-ktp-mono">{formatNik(data.nik)}</p>
+                <p className="kis-ktp-mono">{data.ktaNumber?.trim() || "—"}</p>
+              </div>
             </div>
-          </div>
 
-          <div className="kis-ktp-data">
-            <p className="kis-ktp-name">{data.name?.trim().replace(/\s+/g, " ") || "NAMA PEMEGANG KIS"}</p>
-            <div className="kis-ktp-values">
-              <p className="kis-ktp-mono">{formatNik(data.nik)}</p>
-              <p className="kis-ktp-mono">{data.ktaNumber?.trim() || "—"}</p>
-              <p>{formatTtl(data.birthPlace, data.birthDate)}</p>
-              <p>{data.gender || "—"}</p>
-              <p className="kis-ktp-addr">{fullAddress}</p>
-              <p>{data.club?.trim() || "Independen / Umum"}</p>
-              <p>{data.bloodType || "—"}</p>
+            <div className="kis-ktp-lower">
+              <div className="kis-ktp-qrside">
+                <div className="kis-ktp-qrbox">
+                  {data.qrSvg ? (
+                    <div className="kis-ktp-qrsvg" dangerouslySetInnerHTML={{ __html: data.qrSvg }} />
+                  ) : data.qrDataUrl ? (
+                    <img src={data.qrDataUrl} alt="QR Verifikasi KIS" />
+                  ) : (
+                    <div className="kis-ktp-qr-placeholder">QR</div>
+                  )}
+                </div>
+              </div>
+
+              <div className="kis-ktp-data">
+                <div className="kis-ktp-values">
+                  <p>{formatTtl(data.birthPlace, data.birthDate)}</p>
+                  <p>{data.gender || "—"}</p>
+                  <p className="kis-ktp-addr">{fullAddress}</p>
+                  <p>{data.club?.trim() || "Independen / Umum"}</p>
+                  <p>{data.bloodType || "—"}</p>
+                </div>
+              </div>
             </div>
           </div>
 

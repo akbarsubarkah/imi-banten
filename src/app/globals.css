@@ -579,8 +579,45 @@ select.field.field-light {
   display: flex;
   align-items: center;
   gap: 2.2mm;
-  padding: 5.0mm 2.8mm 1.2mm;
+  padding: 3.2mm 2.8mm 1.6mm;
   min-height: 0;
+}
+
+.kis-ktp-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+.kis-ktp-topinfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55mm;
+  text-align: left;
+}
+
+.kis-ktp-idnums {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4mm;
+}
+.kis-ktp-idnums > p {
+  margin: 0;
+  font-size: 2.25mm;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kis-ktp-lower {
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
 }
 
 .kis-ktp-qrside {
