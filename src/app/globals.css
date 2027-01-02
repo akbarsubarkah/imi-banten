@@ -529,7 +529,7 @@ select.field.field-light {
   flex: 1 1 auto;
   display: flex;
   gap: 2.4mm;
-  padding: 2mm 3mm 1.4mm;
+  padding: 1.8mm 3mm 1.2mm;
   min-height: 0;
 }
 
@@ -559,18 +559,18 @@ select.field.field-light {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45mm;
+  gap: 0.42mm;
 }
 .kis-ktp-dl > div {
   display: flex;
   gap: 1.1mm;
   align-items: baseline;
-  line-height: 1.15;
+  line-height: 1.14;
 }
 .kis-ktp-dl dt {
-  flex: 0 0 18.8mm;
+  flex: 0 0 19.8mm;
   font-family: var(--font-cond);
-  font-size: 1.68mm;
+  font-size: 1.94mm;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -585,7 +585,7 @@ select.field.field-light {
   margin: 0;
   flex: 1 1 auto;
   min-width: 0;
-  font-size: 2.22mm;
+  font-size: 2.52mm;
   font-weight: 700;
   color: #0f172a;
   white-space: nowrap;

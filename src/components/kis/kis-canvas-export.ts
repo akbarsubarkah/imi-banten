@@ -204,25 +204,25 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     ["Golongan Darah", data.bloodType || "—"],
   ];
 
-  let y = 280;
-  const stepY = 38;
+  let y = 278;
+  const stepY = 39;
   for (const [label, value] of rows) {
     ctx.fillStyle = "#525d73";
-    ctx.font = "700 20px 'Segoe UI', Arial, sans-serif";
+    ctx.font = "700 23px 'Segoe UI', Arial, sans-serif";
     ctx.fillText(label, 34, y);
-    ctx.fillText(":", 218, y);
+    ctx.fillText(":", 238, y);
 
     ctx.fillStyle = "#0f172a";
     ctx.font =
       label === "NIK" || label === "No. KTA IMI"
-        ? "800 26px 'Consolas', monospace"
-        : "700 26px 'Segoe UI', Arial, sans-serif";
+        ? "800 29px 'Consolas', monospace"
+        : "700 29px 'Segoe UI', Arial, sans-serif";
     if (label === "Alamat") {
-      const lines = wrapLines(ctx, value, 478, 2);
-      lines.forEach((line, idx) => ctx.fillText(line, 236, y + idx * 30, 478));
-      y += lines.length > 1 ? 64 : stepY;
+      const lines = wrapLines(ctx, value, 464, 2);
+      lines.forEach((line, idx) => ctx.fillText(line, 254, y + idx * 32, 464));
+      y += lines.length > 1 ? 68 : stepY;
     } else {
-      ctx.fillText(value, 236, y, 478);
+      ctx.fillText(value, 254, y, 464);
       y += stepY;
     }
   }
