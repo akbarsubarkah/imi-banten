@@ -165,10 +165,10 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     ctx.drawImage(logoImg, 33, 11, lw, lh);
   }
 
-  // Left QR box on front card (vertically aligned with photo)
+  // Left QR box on front card (shifted down proportionally for balanced spacing)
   const qrSize = 212;
   const qrX = 32;
-  const qrY = 252;
+  const qrY = 276;
   ctx.fillStyle = "#ffffff";
   roundRectPath(ctx, qrX, qrY, qrSize, qrSize, 12);
   ctx.fill();
@@ -185,7 +185,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = "#08102e";
   ctx.font = "900 33px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "left";
-  ctx.fillText((data.name?.trim().replace(/\s+/g, " ") || "NAMA PEMEGANG").toUpperCase(), dataX, 246, dataMaxW);
+  ctx.fillText((data.name?.trim().replace(/\s+/g, " ") || "NAMA PEMEGANG").toUpperCase(), dataX, 270, dataMaxW);
 
   const values: Array<{ text: string; mono?: boolean; isAddress?: boolean }> = [
     { text: formatNik(data.nik), mono: true },
@@ -197,7 +197,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     { text: data.bloodType || "—" },
   ];
 
-  let y = 282;
+  let y = 306;
   const stepY = 39;
   for (const item of values) {
     ctx.fillStyle = "#0f172a";
@@ -216,7 +216,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   const pw = 224;
   const ph = 286;
   const px = W - 34 - pw;
-  const py = 216;
+  const py = 240;
   ctx.save();
   roundRectPath(ctx, px, py, pw, ph, 12);
   ctx.fillStyle = "#d9e1ef";

@@ -538,7 +538,7 @@ select.field.field-light {
   display: flex;
   align-items: center;
   gap: 2.2mm;
-  padding: 1.6mm 2.8mm 1.2mm;
+  padding: 5.0mm 2.8mm 1.2mm;
   min-height: 0;
 }
 
