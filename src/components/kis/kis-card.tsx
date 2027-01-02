@@ -1,5 +1,5 @@
 import { formatDate } from "@/lib/utils";
-import { findKisCategory, formatNik, formatTtl, getKisActiveYear, getKisValidUntilYear, kisTypeCode } from "@/lib/kis";
+import { findKisCategory, getKisActiveYear, getKisValidUntilYear, kisTypeCode } from "@/lib/kis";
 
 export type KisCardData = {
   code: string;
@@ -39,7 +39,6 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
   const activeYear = data.issuedAt ? getKisActiveYear(issuedAt) : getKisActiveYear();
   const validUntil = data.validUntil ? toDate(data.validUntil) : new Date(getKisValidUntilYear(issuedAt), 11, 31);
   const group = cat?.group ?? (data.category?.startsWith("C") ? "Motor" : "Mobil");
-  const fullAddress = [data.address?.trim(), data.city?.trim()].filter(Boolean).join(", ") || "—";
 
   return (
     <div className={`kis-card-frame ${cropMarks ? "has-crop-marks" : ""}`}>
@@ -101,36 +100,6 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
 
           <div className="kis-ktp-data">
             <p className="kis-ktp-name">{data.name?.trim() || "NAMA PEMEGANG KIS"}</p>
-            <dl className="kis-ktp-dl">
-              <div>
-                <dt>NIK</dt>
-                <dd className="kis-ktp-mono">{formatNik(data.nik)}</dd>
-              </div>
-              <div>
-                <dt>No. KTA IMI</dt>
-                <dd className="kis-ktp-mono">{data.ktaNumber?.trim() || "—"}</dd>
-              </div>
-              <div>
-                <dt>Tempat/Tgl Lahir</dt>
-                <dd>{formatTtl(data.birthPlace, data.birthDate)}</dd>
-              </div>
-              <div>
-                <dt>Jenis Kelamin</dt>
-                <dd>{data.gender || "—"}</dd>
-              </div>
-              <div>
-                <dt>Alamat</dt>
-                <dd className="kis-ktp-addr">{fullAddress}</dd>
-              </div>
-              <div>
-                <dt>Klub</dt>
-                <dd>{data.club?.trim() || "Independen / Umum"}</dd>
-              </div>
-              <div>
-                <dt>Golongan Darah</dt>
-                <dd>{data.bloodType || "—"}</dd>
-              </div>
-            </dl>
           </div>
 
           <div className="kis-ktp-side">

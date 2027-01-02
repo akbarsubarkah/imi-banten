@@ -1,7 +1,7 @@
 "use client";
 
 import type { KisCardData } from "./kis-card";
-import { findKisCategory, formatNik, formatTtl, getKisActiveYear, getKisValidUntilYear } from "@/lib/kis";
+import { findKisCategory, getKisActiveYear, getKisValidUntilYear } from "@/lib/kis";
 import { formatDate } from "@/lib/utils";
 
 // ISO/IEC 7810 ID-1 (CR80): 85.60 × 53.98 mm @ 300 DPI logical = 1011 × 638, rendered at 2x (600 DPI = 2022 × 1276 px)
@@ -180,62 +180,33 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 
-  // Left QR box on front card
-  const qrSize = 186;
-  const qrX = 28;
-  const qrY = 286;
+  // Left QR box on front card (vertically aligned with photo)
+  const qrSize = 228;
+  const qrX = 34;
+  const qrY = 245;
   ctx.fillStyle = "#ffffff";
-  roundRectPath(ctx, qrX, qrY, qrSize, qrSize, 12);
+  roundRectPath(ctx, qrX, qrY, qrSize, qrSize, 14);
   ctx.fill();
   ctx.strokeStyle = "#cbd5e1";
   ctx.lineWidth = 2;
   ctx.stroke();
   if (qrImg) {
-    ctx.drawImage(qrImg, qrX + 10, qrY + 10, qrSize - 20, qrSize - 20);
+    ctx.drawImage(qrImg, qrX + 12, qrY + 12, qrSize - 24, qrSize - 24);
   }
 
-  // Middle biodata (between QR left and photo right)
-  const dataX = qrX + qrSize + 20;
-  const dataMaxW = 505;
-  ctx.fillStyle = "#0a0f24";
-  ctx.font = "900 30px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText((data.name || "NAMA PEMEGANG").toUpperCase(), dataX, 246, dataMaxW);
-
-  const rows: [string, string][] = [
-    ["NIK", formatNik(data.nik)],
-    ["No. KTA IMI", data.ktaNumber?.trim() || "—"],
-    ["Tempat/Tgl Lahir", formatTtl(data.birthPlace, data.birthDate)],
-    ["Jenis Kelamin", data.gender || "—"],
-    ["Alamat", [data.address?.trim(), data.city?.trim()].filter(Boolean).join(", ") || "—"],
-    ["Klub", data.club?.trim() || "Independen / Umum"],
-    ["Golongan Darah", data.bloodType || "—"],
-  ];
-
-  let y = 280;
-  const stepY = 39;
-  const colonX = dataX + 186;
-  const valX = dataX + 200;
-  const valMaxW = 305;
-  for (const [label, value] of rows) {
-    ctx.fillStyle = "#525d73";
-    ctx.font = "700 20px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText(label, dataX, y);
-    ctx.fillText(":", colonX, y);
-
-    ctx.fillStyle = "#0f172a";
-    ctx.font =
-      label === "NIK" || label === "No. KTA IMI"
-        ? "800 25px 'Consolas', monospace"
-        : "700 25px 'Segoe UI', Arial, sans-serif";
-    if (label === "Alamat") {
-      const lines = wrapLines(ctx, value, valMaxW, 2);
-      lines.forEach((line, idx) => ctx.fillText(line, valX, y + idx * 30, valMaxW));
-      y += lines.length > 1 ? 64 : stepY;
-    } else {
-      ctx.fillText(value, valX, y, valMaxW);
-      y += stepY;
-    }
-  }
+  // Middle participant name (centered between QR left and photo right)
+  const midLeft = qrX + qrSize + 24;
+  const midRight = W - 34 - 224 - 24;
+  const midMaxW = midRight - midLeft;
+  const midCenterX = midLeft + midMaxW / 2;
+  ctx.fillStyle = "#08102e";
+  ctx.font = "900 38px 'Segoe UI', Arial, sans-serif";
+  ctx.textAlign = "center";
+  const nameLines = wrapLines(ctx, (data.name || "NAMA PEMEGANG").toUpperCase(), midMaxW, 3);
+  const lineH = 44;
+  const startNameY = 382 - ((nameLines.length - 1) * lineH) / 2;
+  nameLines.forEach((line, idx) => ctx.fillText(line, midCenterX, startNameY + idx * lineH, midMaxW));
+  ctx.textAlign = "left";
 
   // Right photo box (3x4 ratio: 224 x 286 px)
   const pw = 224;

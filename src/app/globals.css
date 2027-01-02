@@ -529,13 +529,14 @@ select.field.field-light {
 .kis-ktp-body {
   flex: 1 1 auto;
   display: flex;
-  gap: 1.8mm;
-  padding: 1.8mm 2.4mm 1.2mm;
+  align-items: center;
+  gap: 2.2mm;
+  padding: 1.8mm 3mm 1.4mm;
   min-height: 0;
 }
 
 .kis-ktp-qrside {
-  flex: 0 0 15.8mm;
+  flex: 0 0 19.5mm;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -547,21 +548,21 @@ select.field.field-light {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.9mm;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 .kis-ktp-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 2.65mm;
+  font-size: 3.35mm;
   font-weight: 900;
-  line-height: 1.05;
+  line-height: 1.12;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #08102e;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: break-word;
 }
 
 .kis-ktp-dl {
@@ -632,7 +633,7 @@ select.field.field-light {
 }
 
 .kis-ktp-side {
-  flex: 0 0 18.6mm;
+  flex: 0 0 19.4mm;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -641,8 +642,8 @@ select.field.field-light {
 }
 
 .kis-ktp-photo {
-  width: 18mm;
-  height: 23.2mm;
+  width: 18.8mm;
+  height: 24mm;
   border-radius: 1.1mm;
   overflow: hidden;
   border: 0.35mm solid #0c1747;
@@ -873,12 +874,12 @@ select.field.field-light {
 }
 
 .kis-ktp-qrbox {
-  width: 15.8mm;
-  height: 15.8mm;
-  padding: 0.8mm;
+  width: 19.5mm;
+  height: 19.5mm;
+  padding: 1mm;
   background: #fff;
   border: 0.25mm solid #cbd5e1;
-  border-radius: 1mm;
+  border-radius: 1.2mm;
   display: flex;
   align-items: center;
   justify-content: center;
