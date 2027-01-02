@@ -265,6 +265,11 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   const footerH = 48;
   ctx.fillStyle = "#0c1747";
   ctx.fillRect(0, H - footerH, W, footerH);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 17px 'Segoe UI', Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(data.officeContact || "imibanten.com", W / 2, H - 17);
+  ctx.textAlign = "left";
 
   ctx.restore();
 

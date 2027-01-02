@@ -143,7 +143,9 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
         </div>
 
         {/* Footer bar */}
-        <footer className="kis-ktp-footer" />
+        <footer className="kis-ktp-footer">
+          <span>{data.officeContact || "imibanten.com"}</span>
+        </footer>
       </div>
     </div>
   );
