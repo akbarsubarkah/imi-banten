@@ -531,12 +531,12 @@ select.field.field-light {
   display: flex;
   align-items: center;
   gap: 2.2mm;
-  padding: 1.8mm 3mm 1.4mm;
+  padding: 1.6mm 2.8mm 1.2mm;
   min-height: 0;
 }
 
 .kis-ktp-qrside {
-  flex: 0 0 19.5mm;
+  flex: 0 0 18mm;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -549,20 +549,39 @@ select.field.field-light {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  text-align: center;
+  align-items: stretch;
+  text-align: left;
+  gap: 0.85mm;
 }
 
 .kis-ktp-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 3.35mm;
+  font-size: 2.85mm;
   font-weight: 900;
-  line-height: 1.12;
+  line-height: 1.08;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #08102e;
-  word-break: break-word;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kis-ktp-values {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45mm;
+}
+.kis-ktp-values > p {
+  margin: 0;
+  font-size: 2.25mm;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kis-ktp-dl {
@@ -874,12 +893,12 @@ select.field.field-light {
 }
 
 .kis-ktp-qrbox {
-  width: 19.5mm;
-  height: 19.5mm;
-  padding: 1mm;
+  width: 18mm;
+  height: 18mm;
+  padding: 0.85mm;
   background: #fff;
   border: 0.25mm solid #cbd5e1;
-  border-radius: 1.2mm;
+  border-radius: 1.1mm;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,7 +1,7 @@
 "use client";
 
 import type { KisCardData } from "./kis-card";
-import { findKisCategory, getKisActiveYear, getKisValidUntilYear, splitKisCategory } from "@/lib/kis";
+import { findKisCategory, formatNik, formatTtl, getKisActiveYear, getKisValidUntilYear, splitKisCategory } from "@/lib/kis";
 import { formatDate } from "@/lib/utils";
 
 // ISO/IEC 7810 ID-1 (CR80): 85.60 × 53.98 mm @ 300 DPI logical = 1011 × 638, rendered at 2x (600 DPI = 2022 × 1276 px)
@@ -165,32 +165,50 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillText(data.kisNumber || "BELUM TERBIT", 136, 179);
 
   // Left QR box on front card (vertically aligned with photo)
-  const qrSize = 228;
-  const qrX = 34;
-  const qrY = 245;
+  const qrSize = 212;
+  const qrX = 32;
+  const qrY = 252;
   ctx.fillStyle = "#ffffff";
-  roundRectPath(ctx, qrX, qrY, qrSize, qrSize, 14);
+  roundRectPath(ctx, qrX, qrY, qrSize, qrSize, 12);
   ctx.fill();
   ctx.strokeStyle = "#cbd5e1";
   ctx.lineWidth = 2;
   ctx.stroke();
   if (qrImg) {
-    ctx.drawImage(qrImg, qrX + 12, qrY + 12, qrSize - 24, qrSize - 24);
+    ctx.drawImage(qrImg, qrX + 10, qrY + 10, qrSize - 20, qrSize - 20);
   }
 
-  // Middle participant name (centered between QR left and photo right)
-  const midLeft = qrX + qrSize + 24;
-  const midRight = W - 34 - 224 - 24;
-  const midMaxW = midRight - midLeft;
-  const midCenterX = midLeft + midMaxW / 2;
+  // Middle participant info (values only, no labels or colons)
+  const dataX = qrX + qrSize + 24;
+  const dataMaxW = W - 34 - 224 - 22 - dataX;
   ctx.fillStyle = "#08102e";
-  ctx.font = "900 38px 'Segoe UI', Arial, sans-serif";
-  ctx.textAlign = "center";
-  const nameLines = wrapLines(ctx, (data.name || "NAMA PEMEGANG").toUpperCase(), midMaxW, 3);
-  const lineH = 44;
-  const startNameY = 382 - ((nameLines.length - 1) * lineH) / 2;
-  nameLines.forEach((line, idx) => ctx.fillText(line, midCenterX, startNameY + idx * lineH, midMaxW));
-  ctx.textAlign = "left";
+  ctx.font = "900 33px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText((data.name || "NAMA PEMEGANG").toUpperCase(), dataX, 246, dataMaxW);
+
+  const values: Array<{ text: string; mono?: boolean; isAddress?: boolean }> = [
+    { text: formatNik(data.nik), mono: true },
+    { text: data.ktaNumber?.trim() || "—", mono: true },
+    { text: formatTtl(data.birthPlace, data.birthDate) },
+    { text: data.gender || "—" },
+    { text: [data.address?.trim(), data.city?.trim()].filter(Boolean).join(", ") || "—", isAddress: true },
+    { text: data.club?.trim() || "Independen / Umum" },
+    { text: data.bloodType || "—" },
+  ];
+
+  let y = 282;
+  const stepY = 39;
+  for (const item of values) {
+    ctx.fillStyle = "#0f172a";
+    ctx.font = item.mono ? "800 26px 'Consolas', monospace" : "700 26px 'Segoe UI', Arial, sans-serif";
+    if (item.isAddress) {
+      const lines = wrapLines(ctx, item.text, dataMaxW, 2);
+      lines.forEach((line, idx) => ctx.fillText(line, dataX, y + idx * 30, dataMaxW));
+      y += lines.length > 1 ? 64 : stepY;
+    } else {
+      ctx.fillText(item.text, dataX, y, dataMaxW);
+      y += stepY;
+    }
+  }
 
   // Right photo box (3x4 ratio: 224 x 286 px)
   const pw = 224;

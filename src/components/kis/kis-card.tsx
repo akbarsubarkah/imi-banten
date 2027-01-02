@@ -1,5 +1,5 @@
 import { formatDate } from "@/lib/utils";
-import { findKisCategory, getKisActiveYear, getKisValidUntilYear, kisTypeCode, splitKisCategory } from "@/lib/kis";
+import { findKisCategory, formatNik, formatTtl, getKisActiveYear, getKisValidUntilYear, kisTypeCode, splitKisCategory } from "@/lib/kis";
 
 export type KisCardData = {
   code: string;
@@ -40,6 +40,7 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
   const activeYear = data.issuedAt ? getKisActiveYear(issuedAt) : getKisActiveYear();
   const validUntil = data.validUntil ? toDate(data.validUntil) : new Date(getKisValidUntilYear(issuedAt), 11, 31);
   const group = cat?.group ?? (data.category?.startsWith("C") ? "Motor" : "Mobil");
+  const fullAddress = [data.address?.trim(), data.city?.trim()].filter(Boolean).join(", ") || "—";
 
   return (
     <div className={`kis-card-frame ${cropMarks ? "has-crop-marks" : ""}`}>
@@ -99,6 +100,15 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
 
           <div className="kis-ktp-data">
             <p className="kis-ktp-name">{data.name?.trim() || "NAMA PEMEGANG KIS"}</p>
+            <div className="kis-ktp-values">
+              <p className="kis-ktp-mono">{formatNik(data.nik)}</p>
+              <p className="kis-ktp-mono">{data.ktaNumber?.trim() || "—"}</p>
+              <p>{formatTtl(data.birthPlace, data.birthDate)}</p>
+              <p>{data.gender || "—"}</p>
+              <p className="kis-ktp-addr">{fullAddress}</p>
+              <p>{data.club?.trim() || "Independen / Umum"}</p>
+              <p>{data.bloodType || "—"}</p>
+            </div>
           </div>
 
           <div className="kis-ktp-side">
