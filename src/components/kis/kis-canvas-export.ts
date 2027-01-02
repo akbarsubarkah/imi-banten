@@ -160,23 +160,18 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     ctx.drawImage(logoImg, 33, 11, lw, lh);
   }
 
-  // Top-left participant name + NIK + No. KTA IMI (aligned with QR left edge)
+  // Top-left participant name (aligned with QR left edge)
   const qrSize = 212;
   const qrX = 32;
-  const qrY = 336;
+  const qrY = 286;
   const topMaxW = W - 34 - 224 - 22 - qrX;
 
   ctx.fillStyle = "#08102e";
   ctx.font = "900 33px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "left";
-  ctx.fillText((data.name?.trim().replace(/\s+/g, " ") || "NAMA PEMEGANG").toUpperCase(), qrX, 238, topMaxW);
+  ctx.fillText((data.name?.trim().replace(/\s+/g, " ") || "NAMA PEMEGANG").toUpperCase(), qrX, 250, topMaxW);
 
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "800 26px 'Consolas', monospace";
-  ctx.fillText(formatNik(data.nik), qrX, 274, topMaxW);
-  ctx.fillText(data.ktaNumber?.trim() || "—", qrX, 308, topMaxW);
-
-  // Left QR box below name + NIK + KTA
+  // Left QR box directly below name
   ctx.fillStyle = "#ffffff";
   roundRectPath(ctx, qrX, qrY, qrSize, qrSize, 12);
   ctx.fill();
@@ -187,11 +182,13 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     ctx.drawImage(qrImg, qrX + 10, qrY + 10, qrSize - 20, qrSize - 20);
   }
 
-  // Remaining participant info to the right of QR box
+  // All 7 identity lines to the right of QR box
   const dataX = qrX + qrSize + 24;
   const dataMaxW = W - 34 - 224 - 22 - dataX;
 
   const values: Array<{ text: string; mono?: boolean; isAddress?: boolean }> = [
+    { text: formatNik(data.nik), mono: true },
+    { text: data.ktaNumber?.trim() || "—", mono: true },
     { text: formatTtl(data.birthPlace, data.birthDate) },
     { text: data.gender || "—" },
     { text: [data.address?.trim(), data.city?.trim()].filter(Boolean).join(", ") || "—", isAddress: true },
@@ -199,15 +196,15 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     { text: data.bloodType || "—" },
   ];
 
-  let y = 362;
-  const stepY = 39;
+  let y = 304;
+  const stepY = 36;
   for (const item of values) {
     ctx.fillStyle = "#0f172a";
     ctx.font = item.mono ? "800 26px 'Consolas', monospace" : "700 26px 'Segoe UI', Arial, sans-serif";
     if (item.isAddress) {
       const lines = wrapLines(ctx, item.text, dataMaxW, 2);
       lines.forEach((line, idx) => ctx.fillText(line, dataX, y + idx * 30, dataMaxW));
-      y += lines.length > 1 ? 64 : stepY;
+      y += lines.length > 1 ? 60 : stepY;
     } else {
       ctx.fillText(item.text, dataX, y, dataMaxW);
       y += stepY;

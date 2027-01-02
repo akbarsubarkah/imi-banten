@@ -81,15 +81,11 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           </span>
         </div>
 
-        {/* Isi utama gaya KTP: Nama + NIK + KTA di kiri atas QR, QR + detail tengah, pas foto kanan */}
+        {/* Isi utama gaya KTP: Nama di kiri atas QR, QR kiri + semua detail identitas kanan QR, pas foto kanan */}
         <div className="kis-ktp-body">
           <div className="kis-ktp-main">
             <div className="kis-ktp-topinfo">
               <p className="kis-ktp-name">{data.name?.trim().replace(/\s+/g, " ") || "NAMA PEMEGANG KIS"}</p>
-              <div className="kis-ktp-idnums">
-                <p className="kis-ktp-mono">{formatNik(data.nik)}</p>
-                <p className="kis-ktp-mono">{data.ktaNumber?.trim() || "—"}</p>
-              </div>
             </div>
 
             <div className="kis-ktp-lower">
@@ -107,6 +103,8 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
 
               <div className="kis-ktp-data">
                 <div className="kis-ktp-values">
+                  <p className="kis-ktp-mono">{formatNik(data.nik)}</p>
+                  <p className="kis-ktp-mono">{data.ktaNumber?.trim() || "—"}</p>
                   <p>{formatTtl(data.birthPlace, data.birthDate)}</p>
                   <p>{data.gender || "—"}</p>
                   <p className="kis-ktp-addr">{fullAddress}</p>

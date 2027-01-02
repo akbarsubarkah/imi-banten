@@ -616,7 +616,7 @@ select.field.field-light {
 
 .kis-ktp-lower {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 2.2mm;
 }
 
