@@ -128,6 +128,20 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.font = "900 38px 'Segoe UI', Arial, sans-serif";
   ctx.fillText("KARTU IZIN START (KIS)", 202, 100);
 
+  // Kode & nama kategori di kanan atas header (di dalam area navy, di atas garis kuning)
+  const photoW = 224;
+  const photoCenterX = W - 34 - photoW / 2;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 44px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(catCode, photoCenterX, 48);
+  ctx.fillStyle = "#bfdbfe";
+  ctx.font = "800 16px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(catName, photoCenterX, 86, 230);
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+
   // No KIS strip
   ctx.fillStyle = "rgba(12, 23, 71, 0.08)";
   ctx.fillRect(0, 141, W, 56);
@@ -138,19 +152,6 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = "#0c1747";
   ctx.font = "900 28px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(data.kisNumber || "BELUM TERBIT", 304, 179);
-
-  // Kode & nama kategori di kanan baris NO. KIS (tepat di atas foto peserta, teks putih tebal tanpa kotak)
-  const photoW = 224;
-  const photoCenterX = W - 34 - photoW / 2;
-  ctx.fillStyle = "#ffffff";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.font = "900 30px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(catCode, photoCenterX, 158);
-  ctx.font = "800 15px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(catName, photoCenterX, 183, 250);
-  ctx.textBaseline = "alphabetic";
-  ctx.textAlign = "left";
 
   // Logo IMI Banten diperbesar & melintasi garis kuning header
   if (logoImg) {
