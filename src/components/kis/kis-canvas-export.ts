@@ -122,19 +122,13 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillStyle = "#f5e400";
   ctx.fillRect(0, 128, W, 8);
 
-  if (logoImg) {
-    const lh = 120;
-    const lw = (logoImg.width / logoImg.height) * lh;
-    ctx.drawImage(logoImg, 34, (128 - lh) / 2, lw, lh);
-  }
-
   ctx.fillStyle = "rgba(255,255,255,0.85)";
   ctx.font = "700 20px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("IKATAN MOTOR INDONESIA · PROVINSI BANTEN", 142, 54);
+  ctx.fillText("IKATAN MOTOR INDONESIA · PROVINSI BANTEN", 202, 54);
 
   ctx.fillStyle = "#ffffff";
   ctx.font = "900 38px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("KARTU IZIN START (KIS)", 142, 100);
+  ctx.fillText("KARTU IZIN START (KIS)", 202, 100);
 
   // Category code pill (presisi di tengah kolom pas foto: pw = 224, right = W - 34)
   const photoW = 224;
@@ -158,11 +152,18 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.fillRect(0, 141, W, 56);
   ctx.fillStyle = "#4b5563";
   ctx.font = "700 20px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("NO. KIS", 34, 177);
+  ctx.fillText("NO. KIS", 202, 177);
 
   ctx.fillStyle = "#0c1747";
   ctx.font = "900 28px 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(data.kisNumber || "BELUM TERBIT", 136, 179);
+  ctx.fillText(data.kisNumber || "BELUM TERBIT", 304, 179);
+
+  // Logo IMI Banten diperbesar & melintasi garis kuning header
+  if (logoImg) {
+    const lh = 170;
+    const lw = (logoImg.width / logoImg.height) * lh;
+    ctx.drawImage(logoImg, 33, 11, lw, lh);
+  }
 
   // Left QR box on front card (vertically aligned with photo)
   const qrSize = 212;

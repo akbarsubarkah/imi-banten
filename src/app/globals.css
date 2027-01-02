@@ -391,6 +391,8 @@ select.field.field-light {
 
 /* --- Sisi Depan --- */
 .kis-ktp-header {
+  position: relative;
+  z-index: 3;
   height: 11.4mm;
   flex: 0 0 11.4mm;
   background: linear-gradient(90deg, #0a1440 0%, #132263 100%);
@@ -403,16 +405,21 @@ select.field.field-light {
 }
 
 .kis-ktp-logo {
-  height: 10.3mm;
+  position: absolute;
+  left: 2.8mm;
+  top: 0.9mm;
+  height: 14.5mm;
   width: auto;
   object-fit: contain;
-  flex-shrink: 0;
-  filter: drop-shadow(0 0.3mm 0.6mm rgba(0, 0, 0, 0.35));
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 0.35mm 0.7mm rgba(0, 0, 0, 0.4));
 }
 
 .kis-ktp-header-text {
   min-width: 0;
   flex: 1 1 auto;
+  padding-left: 14.2mm;
 }
 
 .kis-ktp-org {
@@ -483,7 +490,7 @@ select.field.field-light {
   display: flex;
   align-items: center;
   gap: 1.6mm;
-  padding: 0 3mm;
+  padding: 0 3mm 0 17.2mm;
 }
 
 .kis-ktp-nolabel {
