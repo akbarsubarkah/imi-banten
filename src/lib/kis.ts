@@ -130,5 +130,5 @@ export function formatTtl(birthPlace?: string | null, birthDate?: string | null)
 export function formatNik(nik?: string | null) {
   const clean = (nik ?? "").replace(/\D/g, "");
   if (!clean) return "—";
-  return clean.replace(/(\d{6})(\d{6})(\d{4})/, "$1 $2 $3");
+  return clean;
 }
