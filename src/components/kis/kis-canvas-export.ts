@@ -4,9 +4,10 @@ import type { KisCardData } from "./kis-card";
 import { findKisCategory, formatNik, formatTtl, getKisActiveYear, getKisValidUntilYear } from "@/lib/kis";
 import { formatDate } from "@/lib/utils";
 
-// ISO/IEC 7810 ID-1 (CR80): 85.6 × 54 mm @ 300 DPI = 1011 × 638 px
+// ISO/IEC 7810 ID-1 (CR80): 85.60 × 53.98 mm @ 300 DPI logical = 1011 × 638, rendered at 2x (600 DPI = 2022 × 1276 px)
 const W = 1011;
 const H = 638;
+const SCALE = 2;
 const R = 38; // ~3.18 mm corner radius
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -80,9 +81,10 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
 
 export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = W * SCALE;
+  canvas.height = H * SCALE;
   const ctx = canvas.getContext("2d")!;
+  ctx.scale(SCALE, SCALE);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
@@ -312,9 +314,10 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
 
 export async function renderKisBackPng(data: KisCardData): Promise<string> {
   const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = W * SCALE;
+  canvas.height = H * SCALE;
   const ctx = canvas.getContext("2d")!;
+  ctx.scale(SCALE, SCALE);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 

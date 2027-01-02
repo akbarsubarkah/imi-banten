@@ -39,7 +39,7 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
       const url = side === "front" ? await renderKisFrontPng(data) : await renderKisBackPng(data);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `KIS-${data.kisNumber || data.code}-${side === "front" ? "depan" : "belakang"}-300dpi.png`;
+      a.download = `KIS-${data.kisNumber || data.code}-${side === "front" ? "depan" : "belakang"}-600dpi.png`;
       a.click();
     } finally {
       setDownloading(null);
@@ -220,10 +220,10 @@ export function KisPrintStudio({ data, issued }: { data: KisCardData; issued: bo
         </div>
         <div className="border border-white/8 bg-white/[0.015] p-4">
           <p className="font-[family-name:var(--font-cond)] text-[10px] uppercase tracking-[0.16em] text-white/70">
-            3. File PNG 300 DPI siap cetak
+            3. File PNG 600 DPI siap cetak
           </p>
           <p className="mt-1.5">
-            Tombol <strong className="text-white/75">PNG Depan / Belakang</strong> menghasilkan gambar 1011 × 638 px (300 DPI) yang bisa langsung dikirim ke percetakan kartu PVC.
+            Tombol <strong className="text-white/75">PNG Depan / Belakang</strong> menghasilkan gambar 2022 × 1276 px (600 DPI) yang tajam untuk percetakan kartu PVC, sementara tombol <strong className="text-white/75">Cetak Kartu KIS</strong> menghasilkan PDF vektor.
           </p>
         </div>
       </div>
