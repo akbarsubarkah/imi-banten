@@ -449,12 +449,13 @@ select.field.field-light {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.55mm 1.6mm;
+  text-align: center;
+  padding: 0.55mm 1.7mm;
   border-radius: 0.6mm;
   font-family: var(--font-cond);
-  font-size: 1.75mm;
+  font-size: 2.05mm;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   line-height: 1;
 }
 .kis-ktp-group.is-motor {
@@ -467,10 +468,10 @@ select.field.field-light {
 }
 .kis-ktp-year {
   font-family: var(--font-cond);
-  font-size: 1.75mm;
+  font-size: 2.02mm;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.78);
+  color: #ffffff;
   line-height: 1;
 }
 
@@ -508,16 +509,17 @@ select.field.field-light {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   width: 19.4mm;
   flex-shrink: 0;
   background: #181058;
   color: #fff;
-  padding: 0.55mm 0.8mm;
+  padding: 0.55mm 0.7mm;
   border-radius: 0.5mm;
   font-family: var(--font-cond);
-  font-size: 1.38mm;
+  font-size: 1.62mm;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.025em;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;

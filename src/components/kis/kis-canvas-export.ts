@@ -153,13 +153,13 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   roundRectPath(ctx, photoCenterX - pillW / 2, 26, pillW, 42, 8);
   ctx.fill();
   ctx.fillStyle = "#0c1747";
-  ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
+  ctx.font = "800 26px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(group.toUpperCase(), photoCenterX, 48);
 
-  ctx.fillStyle = "rgba(255,255,255,0.75)";
-  ctx.font = "700 22px 'Segoe UI', Arial, sans-serif";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 25px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(String(activeYear), photoCenterX, 96);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
@@ -177,7 +177,7 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
 
   // Category pill on strip (lebar tepat sama dengan pas foto agar sejajar presisi)
   const catText = (cat?.label ?? data.category ?? "KIS").toUpperCase();
-  ctx.font = "800 16px 'Segoe UI', Arial, sans-serif";
+  ctx.font = "800 19px 'Segoe UI', Arial, sans-serif";
   const catW = photoW;
   ctx.fillStyle = "#181058";
   roundRectPath(ctx, W - 34 - catW, 152, catW, 34, 6);
