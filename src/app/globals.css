@@ -511,17 +511,42 @@ select.field.field-light {
   white-space: nowrap;
 }
 
-.kis-ktp-catcode {
+.kis-ktp-catstack {
   margin-left: auto;
   width: 19.4mm;
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25mm;
   text-align: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.kis-ktp-catcode {
   font-family: var(--font-display);
-  font-size: 3.4mm;
+  font-size: 2.65mm;
   font-weight: 900;
   letter-spacing: 0.04em;
   line-height: 1;
   color: #ffffff;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.kis-ktp-catname {
+  font-family: var(--font-display);
+  font-size: 1.32mm;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #ffffff;
+  text-transform: uppercase;
+  white-space: nowrap;
   background: transparent;
   border: none;
   padding: 0;

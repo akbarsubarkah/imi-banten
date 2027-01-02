@@ -100,12 +100,10 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
     data.photo ? loadImage(data.photo).catch(() => null) : Promise.resolve(null),
   ]);
 
-  const cat = data.category ? findKisCategory(data.category) : undefined;
-  const { code: catCode } = splitKisCategory(data.category);
+  const { code: catCode, name: catName } = splitKisCategory(data.category);
   const issuedAt = data.issuedAt ? new Date(data.issuedAt) : new Date();
   const activeYear = data.issuedAt ? getKisActiveYear(issuedAt) : getKisActiveYear();
   const validUntil = data.validUntil ? new Date(data.validUntil) : new Date(getKisValidUntilYear(issuedAt), 11, 31);
-  const group = cat?.group ?? (data.category?.startsWith("C") ? "Motor" : "Mobil");
 
   ctx.save();
   roundRectPath(ctx, 0, 0, W, H, R);
@@ -141,14 +139,16 @@ export async function renderKisFrontPng(data: KisCardData): Promise<string> {
   ctx.font = "900 28px 'Segoe UI', Arial, sans-serif";
   ctx.fillText(data.kisNumber || "BELUM TERBIT", 304, 179);
 
-  // Kode kategori di kanan baris NO. KIS (tepat di atas foto peserta, teks putih tebal tanpa kotak)
+  // Kode & nama kategori di kanan baris NO. KIS (tepat di atas foto peserta, teks putih tebal tanpa kotak)
   const photoW = 224;
   const photoCenterX = W - 34 - photoW / 2;
   ctx.fillStyle = "#ffffff";
-  ctx.font = "900 40px 'Segoe UI', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(catCode, photoCenterX, 169);
+  ctx.font = "900 30px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(catCode, photoCenterX, 158);
+  ctx.font = "800 15px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(catName, photoCenterX, 183, 250);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 

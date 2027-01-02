@@ -34,12 +34,10 @@ function toDate(v?: Date | string | null) {
 }
 
 export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; cropMarks?: boolean }) {
-  const cat = data.category ? findKisCategory(data.category) : undefined;
-  const { code: catCode } = splitKisCategory(data.category);
+  const { code: catCode, name: catName } = splitKisCategory(data.category);
   const issuedAt = toDate(data.issuedAt);
   const activeYear = data.issuedAt ? getKisActiveYear(issuedAt) : getKisActiveYear();
   const validUntil = data.validUntil ? toDate(data.validUntil) : new Date(getKisValidUntilYear(issuedAt), 11, 31);
-  const group = cat?.group ?? (data.category?.startsWith("C") ? "Motor" : "Mobil");
   const fullAddress = [data.address?.trim(), data.city?.trim()].filter(Boolean).join(", ") || "—";
 
   return (
@@ -77,7 +75,10 @@ export function KisCardFront({ data, cropMarks = false }: { data: KisCardData; c
           <span className="kis-ktp-noval">
             {data.kisNumber || (data.preview ? `KIS-BTN-${activeYear}-${kisTypeCode(data.category)}-XXXX` : "BELUM TERBIT")}
           </span>
-          <span className="kis-ktp-catcode">{catCode}</span>
+          <div className="kis-ktp-catstack">
+            <span className="kis-ktp-catcode">{catCode}</span>
+            <span className="kis-ktp-catname">{catName}</span>
+          </div>
         </div>
 
         {/* Isi utama gaya KTP: QR kiri + data tengah + pas foto kanan */}
